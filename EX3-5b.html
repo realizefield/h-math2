@@ -173,6 +173,41 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 </div>
 
 <div class="card">
+  <div class="card-title">★ テキストの解き方　例題　$a_{n+1}=pa_n+qn+r$ を階差数列で解く</div>
+  <div class="point-box"><div class="pt-title">💡 テキストの解き方：$n$ を1つずらして引き、階差数列にする</div><p style="font-size:14px;line-height:1.8">$a_{n+1}=pa_n+qn+r$ は、右辺の $qn+r$ がじゃまで、このままでは特性方程式が使えません。</p><p style="font-size:14px;line-height:1.8">そこで、<b>$n$ を $n+1$ にした式 $a_{n+2}=pa_{n+1}+q(n+1)+r$ を作り、もとの式を引きます</b>。すると $qn$ と $r$ が消えて、$a_{n+2}-a_{n+1}=p(a_{n+1}-a_n)+q$ になります。</p><p style="font-size:14px;line-height:1.8">ここで <b>$b_n=a_{n+1}-a_n$（階差数列）</b>とおくと $b_{n+1}=pb_n+q$ となり、いつもの特性方程式の形になるからです。$b_n$ がわかれば、階差数列の公式 $a_n=a_1+\displaystyle\sum_{k=1}^{n-1}b_k$ で $a_n$ がもとまります。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題</div>
+    <p style="font-size:14px">$a_1=1,\ a_{n+1}=2a_n+2n-3$ で定められる数列の一般項を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <div style="text-align:center;margin:8px 0">$$\begin{aligned}a_{n+2}&=2a_{n+1}+2(n+1)-3\\-)\ \ a_{n+1}&=2a_n+2n-3\\\hline a_{n+2}-a_{n+1}&=2(a_{n+1}-a_n)+2\end{aligned}$$</div><p style="font-size:14px;line-height:1.8">$b_n=a_{n+1}-a_n$ とおくと $b_{n+1}=2b_n+2$ です。特性方程式 $c=2c+2$ より $c=-2$ なので $b_{n+1}+2=2(b_n+2)$ です。</p><p style="font-size:14px;line-height:1.8">初項を求めるには $a_2$ が必要です。$a_2=2a_1+2\times1-3=1$ なので $b_1=a_2-a_1=0$、$b_1+2=2$ です。</p><div style="text-align:center;margin:8px 0">$$b_n+2=2\cdot2^{n-1}=2^n\qquad b_n=2^n-2$$</div><p style="font-size:14px;line-height:1.8">階差数列の公式で $a_n$ にもどします（$n\geqq2$）。</p><div style="text-align:center;margin:8px 0">$$a_n=1+\sum_{k=1}^{n-1}(2^k-2)=1+(2^n-2)-2(n-1)=2^n-2n+1$$</div><p style="font-size:14px;line-height:1.8">$n=1$ のとき $2-2+1=1=a_1$ なので、$n=1$ でも成り立ちます。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$a_n=2^n-2n+1$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g11')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g11">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$a_1=1,\ a_{n+1}=2a_n+n-1$ の一般項はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g11a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g11a"><div class="hint-step" id="ht_g11a_1"><div class="hint-step-label">Step 1　ずらして引く</div><p style="font-size:13px;line-height:1.8">$a_{n+2}-a_{n+1}=2(a_{n+1}-a_n)+1$ になります。</p><button class="hint-next-btn" onclick="nextHint('ht_g11a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g11a_2"><div class="hint-step-label">Step 2　$b_n$</div><p style="font-size:13px;line-height:1.8">$b_{n+1}=2b_n+1$、$c=-1$。$a_2=2$ より $b_1=1$、$b_1+1=2$ なので $b_n=2^n-1$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g11a',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g11a_3"><div class="hint-step-label">Step 3　もどす</div><p style="font-size:13px;line-height:1.8">$a_n=1+\displaystyle\sum_{k=1}^{n-1}(2^k-1)$ を計算します。</p></div></div>
+      <div class="choices" id="ch_g11a"><button class="choice-btn" onclick="pickChoice('g11a',this,0)">① $2^n-n$</button><button class="choice-btn" onclick="pickChoice('g11a',this,1)">② $2^n-n-1$</button><button class="choice-btn" onclick="pickChoice('g11a',this,2)">③ $2^{n-1}+n-1$</button><button class="choice-btn" onclick="pickChoice('g11a',this,3)">④ $2^n-2n+1$</button></div>
+      <button class="judge-btn" id="jb_g11a" onclick="judgeQ('g11a',0,'$a_n=1+(2^n-2)-(n-1)=2^n-n$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g11a"></div>
+      <button class="retry-btn" onclick="retryQ('g11a','ht_g11a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$a_1=1,\ a_{n+1}=2a_n+n$ の一般項はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g11b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g11b"><div class="hint-step" id="ht_g11b_1"><div class="hint-step-label">Step 1　ずらして引く</div><p style="font-size:13px;line-height:1.8">$b_{n+1}=2b_n+1$（$b_n=a_{n+1}-a_n$）です。</p><button class="hint-next-btn" onclick="nextHint('ht_g11b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g11b_2"><div class="hint-step-label">Step 2　初項</div><p style="font-size:13px;line-height:1.8">$a_2=3$ なので $b_1=2$、$b_1+1=3$、$b_n=3\cdot2^{n-1}-1$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g11b',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g11b_3"><div class="hint-step-label">Step 3　もどす</div><p style="font-size:13px;line-height:1.8">$a_n=1+\displaystyle\sum_{k=1}^{n-1}(3\cdot2^{k-1}-1)$ です。</p></div></div>
+      <div class="choices" id="ch_g11b"><button class="choice-btn" onclick="pickChoice('g11b',this,0)">① $3\cdot2^{n-1}-n-1$</button><button class="choice-btn" onclick="pickChoice('g11b',this,1)">② $3\cdot2^{n}-n-1$</button><button class="choice-btn" onclick="pickChoice('g11b',this,2)">③ $2^n-n$</button><button class="choice-btn" onclick="pickChoice('g11b',this,3)">④ $3\cdot2^{n-1}-n$</button></div>
+      <button class="judge-btn" id="jb_g11b" onclick="judgeQ('g11b',0,'$a_n=1+3(2^{n-1}-1)-(n-1)=3\\cdot2^{n-1}-n-1$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g11b"></div>
+      <button class="retry-btn" onclick="retryQ('g11b','ht_g11b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
   <div class="card-title">② 例題①　等差×等比型</div>
   <div class="ex-box">
     <div class="ex-label">例題①</div>
@@ -798,6 +833,41 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
       <button class="judge-btn" id="jb_6b" onclick="judgeQ('6b',1,'$2a_n=4^n-2^n \\Rightarrow a_n=\\dfrac{4^n-2^n}{2}=2^{2n-1}-2^{n-1}$ ✅<br>$n=1$：$2-1=1=a_1$ ✅')" disabled>判定する</button>
       <div class="judge-result" id="jr_6b"></div>
       <button class="retry-btn" onclick="retryQ('6b','ht_6b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">★ テキストの解き方　例題⑦　係数が対称でない連立漸化式</div>
+  <div class="point-box"><div class="pt-title">💡 テキストの解き方：$a_{n+1}+\alpha b_{n+1}=\beta(a_n+\alpha b_n)$ の形にする</div><p style="font-size:14px;line-height:1.8">係数が対称でない連立漸化式は、足したり引いたりするだけではうまくいきません。そこで、<b>$a_n+\alpha b_n$ がちょうど公比 $\beta$ の等比数列になるような $\alpha,\ \beta$</b> を探します。</p><p style="font-size:14px;line-height:1.8">与えられた式を代入して、$a_n$ と $b_n$ の係数を比べると、$\alpha$ の2次方程式が出てきます。解が2つ出るので、等比数列が2本できます。その2本の式を連立すれば $a_n,\ b_n$ が求まるからです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">$a_1=2,\ b_1=1,\quad a_{n+1}=a_n-8b_n,\quad b_{n+1}=a_n+7b_n$ で定められる数列 $\{a_n\},\ \{b_n\}$ の一般項を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">$a_{n+1}+\alpha b_{n+1}=(a_n-8b_n)+\alpha(a_n+7b_n)=(1+\alpha)a_n+(-8+7\alpha)b_n$ です。これが $\beta(a_n+\alpha b_n)$ と等しくなるように係数を比べます。</p><div style="text-align:center;margin:8px 0">$$1+\alpha=\beta\ \cdots\text{①}\qquad \alpha\beta=-8+7\alpha\ \cdots\text{②}$$</div><p style="font-size:14px;line-height:1.8">①を②に入れて $\beta$ を消すと $\alpha^2+\alpha=-8+7\alpha$、$\alpha^2-6\alpha+8=0$、$(\alpha-2)(\alpha-4)=0$ です。</p><p style="font-size:14px;line-height:1.8">$\alpha=2$ のとき $\beta=3$：$\{a_n+2b_n\}$ は初項 $2+2=4$、公比3の等比数列なので $a_n+2b_n=4\cdot3^{n-1}$</p><p style="font-size:14px;line-height:1.8">$\alpha=4$ のとき $\beta=5$：$\{a_n+4b_n\}$ は初項 $2+4=6$、公比5の等比数列なので $a_n+4b_n=6\cdot5^{n-1}$</p><p style="font-size:14px;line-height:1.8">2つの式を引くと $2b_n=6\cdot5^{n-1}-4\cdot3^{n-1}$ です。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$a_n=8\cdot3^{n-1}-6\cdot5^{n-1}$、$b_n=3\cdot5^{n-1}-2\cdot3^{n-1}$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g12')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g12">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$a_1=3,\ b_1=1,\ a_{n+1}=2a_n+b_n,\ b_{n+1}=a_n+2b_n$ のとき、$a_n$ はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g12a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g12a"><div class="hint-step" id="ht_g12a_1"><div class="hint-step-label">Step 1　係数を比べる</div><p style="font-size:13px;line-height:1.8">$\beta=2+\alpha$、$\alpha\beta=1+2\alpha$ より $\alpha^2=1$、$\alpha=\pm1$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g12a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g12a_2"><div class="hint-step-label">Step 2　2本の等比数列</div><p style="font-size:13px;line-height:1.8">$a_n+b_n=4\cdot3^{n-1}$、$a_n-b_n=2$（公比1）です。</p><button class="hint-next-btn" onclick="nextHint('ht_g12a',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g12a_3"><div class="hint-step-label">Step 3　足して2でわる</div><p style="font-size:13px;line-height:1.8">$a_n=\dfrac{4\cdot3^{n-1}+2}{2}$ です。</p></div></div>
+      <div class="choices" id="ch_g12a"><button class="choice-btn" onclick="pickChoice('g12a',this,0)">① $2\cdot3^{n-1}+1$</button><button class="choice-btn" onclick="pickChoice('g12a',this,1)">② $2\cdot3^{n-1}-1$</button><button class="choice-btn" onclick="pickChoice('g12a',this,2)">③ $4\cdot3^{n-1}+2$</button><button class="choice-btn" onclick="pickChoice('g12a',this,3)">④ $3^n$</button></div>
+      <button class="judge-btn" id="jb_g12a" onclick="judgeQ('g12a',0,'$a_n=2\\cdot3^{n-1}+1$、$b_n=2\\cdot3^{n-1}-1$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g12a"></div>
+      <button class="retry-btn" onclick="retryQ('g12a','ht_g12a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$a_1=1,\ b_1=0,\ a_{n+1}=a_n+2b_n,\ b_{n+1}=-a_n+4b_n$ のとき、$a_n$ はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g12b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g12b"><div class="hint-step" id="ht_g12b_1"><div class="hint-step-label">Step 1　係数を比べる</div><p style="font-size:13px;line-height:1.8">$\beta=1-\alpha$、$\alpha\beta=2+4\alpha$ より $\alpha^2+3\alpha+2=0$、$\alpha=-1,\ -2$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g12b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g12b_2"><div class="hint-step-label">Step 2　2本の等比数列</div><p style="font-size:13px;line-height:1.8">$a_n-b_n=2^{n-1}$（$\beta=2$）、$a_n-2b_n=3^{n-1}$（$\beta=3$）です。</p><button class="hint-next-btn" onclick="nextHint('ht_g12b',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g12b_3"><div class="hint-step-label">Step 3　連立</div><p style="font-size:13px;line-height:1.8">1本目の2倍から2本目を引くと $a_n$ が出ます。</p></div></div>
+      <div class="choices" id="ch_g12b"><button class="choice-btn" onclick="pickChoice('g12b',this,0)">① $2^n-3^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g12b',this,1)">② $2^{n-1}-3^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g12b',this,2)">③ $3^{n-1}-2^n$</button><button class="choice-btn" onclick="pickChoice('g12b',this,3)">④ $2^n+3^{n-1}$</button></div>
+      <button class="judge-btn" id="jb_g12b" onclick="judgeQ('g12b',0,'$a_n=2\\cdot2^{n-1}-3^{n-1}=2^n-3^{n-1}$、$b_n=2^{n-1}-3^{n-1}$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g12b"></div>
+      <button class="retry-btn" onclick="retryQ('g12b','ht_g12b')">🔄 もう一度やり直す</button>
     </div>
   </div>
 </div>

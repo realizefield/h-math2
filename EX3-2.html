@@ -691,6 +691,41 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     </div>
   </div>
 </div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑦　約数の個数と約数の和</div>
+  <div class="point-box"><div class="pt-title">💡 約数の個数の考え方</div><p style="font-size:14px;line-height:1.8">72を素因数分解すると $72=2^3\times3^2$ です。72の約数は、「$2$ を何個かけるか」と「$3$ を何個かけるか」を選んでかけ合わせた数です。</p><p style="font-size:14px;line-height:1.8">$2$ のほうは $2^0,\ 2^1,\ 2^2,\ 2^3$ の<b>4通り</b>（0個から3個までなので $3+1$ 通り）、$3$ のほうは $3^0,\ 3^1,\ 3^2$ の<b>3通り</b>（$2+1$ 通り）あります。どの組み合わせも別々の約数になるので、約数の個数は $4\times3=12$ 個です。</p><p style="font-size:14px;line-height:1.8">約数の<b>総和</b>は、この表のすべての数をたしたものなので $(1+2+2^2+2^3)(1+3+3^2)$ になります。かっこの中は等比数列の和です。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">(1) 72の約数の個数を求めなさい。　(2) 72の約数の和を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">$72=2^3\times3^2$ と素因数分解します。</p><p style="font-size:14px;line-height:1.8">(1) 約数の個数：指数に1をたしてかけます。$2$ の指数は3なので4通り、$3$ の指数は2なので3通りです。</p><div style="text-align:center;margin:8px 0">$$(3+1)\times(2+1)=12\ \text{個}$$</div><p style="font-size:14px;line-height:1.8">(2) 約数の和：</p><div style="text-align:center;margin:8px 0">$$(1+2+4+8)(1+3+9)=15\times13=195$$</div><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">(1) $12$ 個　(2) $195$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g2')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g2">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">108の約数の個数はいくつですか？（$108=2^2\times3^3$）</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g2a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g2a"><div class="hint-step" id="ht_g2a_1"><div class="hint-step-label">Step 1　指数を見る</div><p style="font-size:13px;line-height:1.8">$2$ の指数は2、$3$ の指数は3です。</p><button class="hint-next-btn" onclick="nextHint('ht_g2a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g2a_2"><div class="hint-step-label">Step 2　指数に1をたしてかける</div><p style="font-size:13px;line-height:1.8">$(2+1)\times(3+1)$ を計算します。0個を選ぶ場合もあるので1をたします。</p></div></div>
+      <div class="choices" id="ch_g2a"><button class="choice-btn" onclick="pickChoice('g2a',this,0)">① $6$ 個</button><button class="choice-btn" onclick="pickChoice('g2a',this,1)">② $9$ 個</button><button class="choice-btn" onclick="pickChoice('g2a',this,2)">③ $12$ 個</button><button class="choice-btn" onclick="pickChoice('g2a',this,3)">④ $16$ 個</button></div>
+      <button class="judge-btn" id="jb_g2a" onclick="judgeQ('g2a',2,'$(2+1)(3+1)=12$ 個 ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g2a"></div>
+      <button class="retry-btn" onclick="retryQ('g2a','ht_g2a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">360の約数の個数はいくつですか？（$360=2^3\times3^2\times5$）</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g2b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g2b"><div class="hint-step" id="ht_g2b_1"><div class="hint-step-label">Step 1　指数を見る</div><p style="font-size:13px;line-height:1.8">$2$ の指数は3、$3$ の指数は2、$5$ の指数は1です。</p><button class="hint-next-btn" onclick="nextHint('ht_g2b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g2b_2"><div class="hint-step-label">Step 2　かける</div><p style="font-size:13px;line-height:1.8">$(3+1)(2+1)(1+1)$ を計算します。</p></div></div>
+      <div class="choices" id="ch_g2b"><button class="choice-btn" onclick="pickChoice('g2b',this,0)">① $12$ 個</button><button class="choice-btn" onclick="pickChoice('g2b',this,1)">② $18$ 個</button><button class="choice-btn" onclick="pickChoice('g2b',this,2)">③ $24$ 個</button><button class="choice-btn" onclick="pickChoice('g2b',this,3)">④ $30$ 個</button></div>
+      <button class="judge-btn" id="jb_g2b" onclick="judgeQ('g2b',2,'$(3+1)(2+1)(1+1)=4\\times3\\times2=24$ 個 ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g2b"></div>
+      <button class="retry-btn" onclick="retryQ('g2b','ht_g2b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
 </div><!-- /page-ex2 -->
 
 <!-- ===== 練習② ===== -->
@@ -727,6 +762,12 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
     <div class="ans-body"><div class="ans-label">解答</div>
       <p style="font-size:14px">$(1+2+4)\times(1+3+9)\times(1+5)=7\times13\times6=546$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 6</div>
+    <p style="font-size:14px">108の約数の個数と、約数の総和を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$108=2^2\times3^3$<br>個数 $(2+1)(3+1)=12$ 個<br>総和 $(1+2+4)(1+3+9+27)=7\times40=280$</p></div>
   </div>
 </div>
 </div><!-- /page-pr2 -->

@@ -3,350 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAMBA 数学B 数列 単元表</title>
+<title>数学B　数列　目次</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;background:#eff6ff;color:#1e293b;min-height:100vh;font-size:15px}
-.top-header{background:linear-gradient(135deg,#1e40af 0%,#2055b0 60%,#1565c0 100%);color:#fff;padding:16px 16px 0;text-align:center}
-.top-header h1{font-size:1.15rem;font-weight:800;letter-spacing:.04em}
-.top-header p{font-size:.78rem;margin-top:3px;opacity:.85}
-.summary-bar{background:rgba(0,0,0,.22);margin-top:12px;padding:9px 14px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.78rem;color:#fff}
-.sum-item{display:flex;align-items:center;gap:5px;white-space:nowrap}
-.sum-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.sum-dot-a{background:#4ade80}.sum-dot-b{background:#fbbf24}.sum-dot-c{background:#f87171}.sum-dot-n{background:#94a3b8}
-.sum-count{font-weight:800;font-size:1rem;min-width:18px;text-align:center}
-.tab-nav{background:rgba(255,255,255,.97);border-bottom:2px solid #bfdbfe;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:300;backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.tnav{font-family:inherit;font-size:.8em;font-weight:700;padding:7px 18px;border:2px solid #bfdbfe;border-radius:50px;background:#fff;color:#6b7a99;cursor:pointer;transition:.14s}
-.tnav:hover{border-color:#2055b0;color:#2055b0}
-.tnav.on{background:#2055b0;color:#fff;border-color:#2055b0}
-.tab-sec{display:none}.tab-sec.on{display:block}
-.wrap{max-width:960px;margin:0 auto;padding:14px 12px 70px}
-.progress-wrap{background:#fff;border-radius:14px;border:1px solid #bfdbfe;padding:13px 16px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.progress-lbl{font-size:.8rem;font-weight:800;color:#2055b0;margin-bottom:8px}
-.progress-bar-bg{background:#dbeafe;border-radius:20px;height:12px;overflow:hidden}
-.progress-bar-fill{background:linear-gradient(90deg,#2055b0,#42a5f5);height:100%;border-radius:20px;transition:.6s}
-.progress-pct{font-size:.8rem;font-weight:700;color:#2055b0;margin-top:5px;text-align:right}
-.unit{background:#fff;border-radius:14px;border:1px solid #bfdbfe;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);overflow:hidden}
-.unit-hd{padding:11px 16px;display:flex;align-items:center;gap:10px;color:#fff}
-.unit-hd.ch1{background:linear-gradient(90deg,#1e40af,#2055b0)}
-.unit-num{background:rgba(255,255,255,.2);border-radius:7px;padding:3px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
-.unit-title{font-size:1rem;font-weight:800;flex:1}
-.unit-badge{font-size:.72rem;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 9px;font-weight:700;white-space:nowrap}
-.unit-body{padding:12px 14px}
-.group-label{font-size:.75rem;font-weight:800;color:#64748b;margin:12px 0 8px;letter-spacing:.05em;padding-bottom:4px;border-bottom:1.5px dashed #bfdbfe;display:flex;align-items:center;gap:7px}
-.group-label:first-child{margin-top:0}
-.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:4px}
-.sec-card{border-radius:10px;border:1.5px solid #bfdbfe;overflow:hidden;transition:.18s;background:#fff;display:flex;flex-direction:column}
-.sec-card:hover{box-shadow:0 3px 14px rgba(32,85,176,.15);transform:translateY(-1px)}
-.sc-hd{background:#eff6ff;border-bottom:2px solid #2055b0;padding:9px 12px;display:flex;align-items:center;gap:8px}
-.sc-num{background:#2055b0;color:#fff;border-radius:7px;padding:3px 9px;font-size:.75rem;font-weight:800;flex-shrink:0}
-.sc-title{font-size:.88rem;font-weight:800;flex:1;color:#1e40af;line-height:1.3}
-.sc-status{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:50px;white-space:nowrap;flex-shrink:0;background:#e2e8f0;color:#64748b;border:1px solid #cbd5e1}
-.sc-status.done{background:#dcfce7;color:#16a34a;border-color:#16a34a}
-.sc-status.partial{background:#fef3c7;color:#92400e;border-color:#fbbf24}
-.sc-status.studying{background:#dbeafe;color:#1d4ed8;border-color:#3b82f6}
-.sc-status.pending{background:#f1f5f9;color:#94a3b8;border-color:#cbd5e1}
-.sc-body{padding:8px 12px;background:#fff;flex:1}
-.sc-topics{list-style:none;margin:0;padding:0}
-.sc-topics li{font-size:.78rem;color:#475569;padding:2px 0;border-bottom:1px solid #eff6ff;line-height:1.5}
-.sc-topics li:last-child{border-bottom:none}
-.sc-topics li::before{content:"\30FB";color:#2055b0}
-.sc-meta{display:flex;align-items:center;gap:12px;padding:4px 12px 6px;font-size:.72rem;color:#64748b;background:#f8faff;border-top:1px dashed #bfdbfe}
-.sc-meta-item{display:flex;align-items:center;gap:3px}
-.sc-meta-val{font-weight:700;color:#1e40af}
-.sc-btn-row{display:flex;gap:5px;padding:8px 12px 0;flex-wrap:wrap}
-.sc-btn{flex:1;min-width:60px;text-align:center;padding:8px 4px;border-radius:8px;font-size:.78rem;font-weight:800;text-decoration:none;transition:.13s;border:none;cursor:pointer;display:block;color:#fff;font-family:inherit;background:#2055b0}
-.sc-btn:hover{background:#1e40af}
-.sc-btn-pending{background:#94a3b8 !important;cursor:not-allowed;pointer-events:none}
-.abc-row{display:flex;gap:5px;padding:8px 12px 10px}
-.abc-lbl{font-size:.68rem;color:#64748b;font-weight:700;align-self:center;margin-right:2px;white-space:nowrap}
-.abc-btn{flex:1;padding:7px 2px;border-radius:20px;font-size:.75rem;font-weight:800;font-family:inherit;cursor:pointer;transition:.13s;border:2px solid;text-align:center;background:#fff}
-.abc-a{border-color:#16a34a;color:#16a34a}.abc-a.sel{background:#16a34a;color:#fff}
-.abc-b{border-color:#d97706;color:#d97706}.abc-b.sel{background:#d97706;color:#fff}
-.abc-c{border-color:#dc2626;color:#dc2626}.abc-c.sel{background:#dc2626;color:#fff}
-.abc-btn:hover{opacity:.8}
-.abc-btn:disabled{opacity:.35;cursor:not-allowed}
-.sec-card.s-a{border-color:#16a34a}.sec-card.s-a .sc-hd{background:#dcfce7!important;border-bottom-color:#16a34a!important}
-.sec-card.s-b{border-color:#d97706}.sec-card.s-b .sc-hd{background:#fef3c7!important;border-bottom-color:#d97706!important}
-.sec-card.s-c{border-color:#dc2626}.sec-card.s-c .sc-hd{background:#fee2e2!important;border-bottom-color:#dc2626!important}
-.record-wrap{background:#fff;border-radius:14px;border:1px solid #bfdbfe;padding:14px 16px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.record-title{font-size:.88rem;font-weight:800;color:#2055b0;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #dbeafe}
-.prog-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eff6ff}
-.prog-row:last-child{border-bottom:none}
-.prog-num{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#2055b0,#42a5f5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700}
-.prog-title{flex:1;font-size:.85rem;font-weight:700}
-.prog-grade{font-size:.73em;font-weight:700;padding:3px 10px;border-radius:50px;background:#eff6ff;color:#64748b;border:1px solid #bfdbfe}
-.prog-grade.a{background:#16a34a;color:#fff;border-color:#16a34a}
-.prog-grade.b{background:#d97706;color:#fff;border-color:#d97706}
-.prog-grade.c{background:#dc2626;color:#fff;border-color:#dc2626}
-.prog-meta{font-size:.68em;color:#64748b;white-space:nowrap}
-.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;align-items:center;justify-content:center}
-.modal-ov.open{display:flex}
-.modal-box{background:#fff;border-radius:18px;padding:34px 38px;text-align:center;max-width:340px;width:90%;box-shadow:0 16px 56px rgba(0,0,0,.22);position:relative;overflow:hidden}
-.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#2055b0,#42a5f5)}
-.modal-emoji{font-size:3em;margin-bottom:12px}
-.modal-title{font-size:1.2em;font-weight:900;margin-bottom:8px}
-.modal-sub{font-size:.87em;color:#64748b;margin-bottom:22px;line-height:1.6}
-.modal-close{font-family:inherit;font-size:.9em;font-weight:700;background:linear-gradient(135deg,#2055b0,#42a5f5);color:#fff;border:none;border-radius:50px;padding:11px 32px;cursor:pointer}
-canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:none}
-@media(max-width:480px){.unit-title{font-size:.9rem}.sec-grid{grid-template-columns:1fr}.sc-btn{font-size:.73rem;padding:7px 2px}}
+body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;background:#f8f9fa;margin:0;padding:0 16px 80px;box-sizing:border-box;color:#2c3e50}
+*{box-sizing:border-box}
+.top-header{background:#1a5276;color:#fff;padding:18px 24px;text-align:center;margin:0 -16px 20px}
+.top-header h1{margin:0;font-size:1.3em;letter-spacing:2px}
+.top-header p{margin:6px 0 0;font-size:.82em;opacity:.85}
+.container{max-width:860px;margin:0 auto}
+#reviewSection{display:none;background:#fff8f0;border:2px solid #f39c12;border-radius:10px;padding:14px 18px;margin-bottom:20px}
+#reviewSection h2{margin:0 0 12px;font-size:1em;color:#e67e22}
+#reviewList{display:flex;flex-wrap:wrap;gap:10px}
+.review-card{background:#fff;border:2px solid #f39c12;border-radius:8px;padding:8px 14px;font-size:13px;display:flex;align-items:center;gap:8px}
+.review-card a{text-decoration:none;color:#1a5276;font-weight:bold}
+.review-remove{background:none;border:none;cursor:pointer;color:#aaa;font-size:16px;padding:0 2px}
+.review-remove:hover{color:#e74c3c}
+#statsBar{background:#fff;border:1.5px solid #ddd;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.stat-item{display:flex;flex-direction:column;align-items:center;min-width:70px}
+.stat-num{font-size:1.8em;font-weight:900;color:#1a5276;line-height:1.1}
+.stat-label{font-size:11px;color:#888;margin-top:2px}
+.stat-item.green .stat-num{color:#27ae60}
+.stat-item.orange .stat-num{color:#e67e22}
+.progress-wrap{flex:1;min-width:160px}
+.progress-label{font-size:12px;color:#888;margin-bottom:4px}
+.progress-bar{height:14px;background:#eee;border-radius:7px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#27ae60,#2ecc71);border-radius:7px;transition:width .5s}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-bottom:16px;padding:10px 14px;background:#fff;border-radius:8px;border:1px solid #eee;align-items:center}
+.legend small{flex-basis:100%;color:#888;line-height:1.6}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-box{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.unit-title{font-size:1.05em;font-weight:900;padding:10px 16px;border-radius:8px 8px 0 0;margin-top:24px;display:flex;align-items:center;gap:10px;color:#fff}
+.unit-title.blue{background:#1a5276}.unit-title.teal{background:#1e8449}.unit-title.orange{background:#ca6f1e}.unit-title.red{background:#922b21}.unit-title.indigo{background:#283593}
+.page-list{background:#fff;border:2px solid #ddd;border-top:none;border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:4px}
+.page-item{display:flex;align-items:center;border-bottom:1px solid #eee;transition:background .15s}
+.page-item:last-child{border-bottom:none}
+.page-item:hover{background:#f8f9fa}
+.page-item.s1{background:#eafaf1}.page-item.s3{background:#d6eaf8}
+.page-item.sr{background:#fef9e7;border-left:4px solid #f39c12}
+.page-item.pending{opacity:.6}
+.page-num{font-weight:900;font-size:13px;padding:14px 8px;min-width:44px;text-align:center;align-self:stretch;display:flex;align-items:center;justify-content:center;border-right:1px solid #eee;color:#1a5276;background:#f4f6f8;flex-shrink:0}
+.page-info{flex:1;padding:10px 14px}
+.page-name{font-weight:bold;font-size:14px;color:#1a5276;margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.page-desc{font-size:12px;color:#777;line-height:1.5}
+.bk{font-size:11px;font-weight:900;padding:2px 7px;border-radius:10px}
+.bk-b{background:#2980b9;color:#fff}.bk-r{background:#e74c3c;color:#fff}.bk-p{background:#8e44ad;color:#fff}.bk-g{background:#95a5a6;color:#fff}
+.lv{font-size:11px;font-weight:900;padding:2px 8px;border-radius:10px}
+.lv-ki{background:#d5f5e3;color:#1e8449}.lv-hyo{background:#d6eaf8;color:#1a5276}.lv-ou{background:#fdebd0;color:#d35400}.lv-hat{background:#f9ebea;color:#c0392b}
+.sb{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:bold}
+.sb-none{background:#eee;color:#aaa}.sb-done{background:#27ae60;color:#fff}.sb-many{background:#2980b9;color:#fff}
+.sb-date{font-size:11px;color:#999}
+.rev-star{color:#f39c12;font-size:13px}
+.page-actions{display:flex;align-items:center;gap:6px;padding:0 10px;flex-shrink:0}
+.star{background:#fff;border:1.5px solid #f39c12;color:#f39c12;border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer;line-height:1}
+.star.on{background:#f39c12;color:#fff}
+.open-btn{text-decoration:none;background:#1a5276;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
+.open-btn:hover{background:#154360}
+.open-btn.done{background:#27ae60}.open-btn.many{background:#2980b9}
+.open-btn.off{background:#bdc3c7;pointer-events:none}
+.reset-btn{background:none;border:1px solid #ddd;color:#aaa;padding:7px 14px;border-radius:8px;font-size:12px;cursor:pointer;margin-top:20px}
+.reset-btn:hover{border-color:#e74c3c;color:#e74c3c}
+.footer{text-align:center;margin-top:24px;font-size:12px;color:#aaa}
+@media(max-width:520px){.page-item{flex-wrap:wrap}.page-actions{width:100%;justify-content:flex-end;padding:0 10px 10px}.page-num{min-width:38px}}
 </style>
 </head>
 <body>
-<canvas id="cnf"></canvas>
+
 <div class="top-header">
-  <h1>&#x1F4D0; GAMBA &#x6570;&#x5B66;B &#x6570;&#x5217; &#x5358;&#x5143;&#x8868;</h1>
-  <p>&#x5927;&#x5B66;&#x53D7;&#x9A13; &#x6570;&#x5B66;B &mdash; &#x7B49;&#x5DEE;&#x30FB;&#x7B49;&#x6BD4;&#x30FB;&#x03A3;&#x8A08;&#x7B97;&#x30FB;&#x968E;&#x5DEE;&#x30FB;&#x7FA4;&#x6570;&#x5217;&#x30FB;&#x6F38;&#x5316;&#x5F0F;&#x30FB;&#x6570;&#x5B66;&#x7684;&#x5E30;&#x7D0D;&#x6CD5;</p>
-  <div class="summary-bar">
-    <div class="sum-item"><span class="sum-dot sum-dot-a"></span>A &#x5B8C;&#x74A7; <span class="sum-count" id="cnt-a">0</span></div>
-    <div class="sum-item"><span class="sum-dot sum-dot-b"></span>B &#x826F;&#x597D; <span class="sum-count" id="cnt-b">0</span></div>
-    <div class="sum-item"><span class="sum-dot sum-dot-c"></span>C &#x8981;&#x5FA9;&#x7FD2; <span class="sum-count" id="cnt-c">0</span></div>
-    <div class="sum-item"><span class="sum-dot sum-dot-n"></span>&#x672A;&#x5B66;&#x7FD2; <span class="sum-count" id="cnt-n">0</span></div>
-  </div>
+  <h1>📐 数学B　数列</h1>
+  <p>等差・等比・Σ計算・階差・群数列・漸化式 — 学習したいページを選んでください（全8ページ）</p>
 </div>
-<div class="tab-nav">
-  <button class="tnav on" onclick="switchTab('tab-units',this)">&#x1F4CB; &#x5358;&#x5143;&#x8868;</button>
-  <button class="tnav"    onclick="switchTab('tab-record',this)">&#x1F4CA; &#x5B66;&#x7FD2;&#x8A18;&#x9332;</button>
-</div>
-<div class="wrap">
-<div class="tab-sec on" id="tab-units">
-  <div class="progress-wrap">
-    <div class="progress-lbl">&#x1F4CA; &#x7FD2;&#x719F;&#x5EA6;&#xFF08;&#x516C;&#x958B;&#x6E08;&#x5358;&#x5143;&#xFF09;</div>
-    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progFill" style="width:0%"></div></div>
-    <div class="progress-pct" id="progPct">0%&#x3000;A&#x8A55;&#x4FA1; <span id="progNote">0 / 7</span> &#x5358;&#x5143;</div>
-  </div>
 
-  <div class="unit">
-    <div class="unit-hd ch1">
-      <span class="unit-num">&#x7B2C;1&#x7AE0;</span>
-      <span class="unit-title">&#x6570;&#x5217;</span>
-      <span class="unit-badge">8&#x30D5;&#x30A1;&#x30A4;&#x30EB;&#xFF08;&#xFF0B;&#x6E96;&#x5099;&#x4E2D;1&#xFF09;</span>
-    </div>
-    <div class="unit-body">
-      <div class="group-label">&#x1F4D0; &#x57FA;&#x672C;&#x6570;&#x5217;&#x30FB;&Sigma;&#x8A08;&#x7B97;&#x30FB;&#x968E;&#x5DEE;&#x30FB;&#x7FA4;&#x6570;&#x5217;</div>
-      <div class="sec-grid" id="grid-basic"></div>
-      <div class="group-label">&#x1F501; &#x6F38;&#x5316;&#x5F0F;</div>
-      <div class="sec-grid" id="grid-zanka"></div>
-      <div class="group-label">&#x2705; &#x6570;&#x5B66;&#x7684;&#x5E30;&#x7D0D;&#x6CD5;</div>
-      <div class="sec-grid" id="grid-kinou"></div>
+<div class="container">
+
+  <div id="statsBar">
+    <div class="stat-item"><div class="stat-num" id="totalN">7</div><div class="stat-label">公開ページ数</div></div>
+    <div class="stat-item green"><div class="stat-num" id="studiedN">0</div><div class="stat-label">学習済み</div></div>
+    <div class="stat-item orange"><div class="stat-num" id="reviewN">0</div><div class="stat-label">復習リスト</div></div>
+    <div class="progress-wrap">
+      <div class="progress-label">学習進捗</div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+      <div style="font-size:11px;color:#888;margin-top:3px;"><span id="progPct">0</span>% 完了</div>
     </div>
   </div>
-</div>
 
-<div class="tab-sec" id="tab-record">
-  <div class="record-wrap">
-    <div class="record-title">&#x1F4CA; &#x5358;&#x5143;&#x5225;&#x3000;&#x7406;&#x89E3;&#x5EA6;&#x4E00;&#x89A7;</div>
-    <div id="record-list"></div>
+  <div id="reviewSection">
+    <h2>⭐ 復習リスト</h2>
+    <div id="reviewList"></div>
   </div>
-</div>
-</div>
 
-<div class="modal-ov" id="modal" onclick="closeModal()">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-emoji" id="modal-emoji"></div>
-    <div class="modal-title" id="modal-title"></div>
-    <div class="modal-sub"   id="modal-sub"></div>
-    <button class="modal-close" onclick="closeModal()">&#x9589;&#x3058;&#x308B;</button>
+  <div class="legend">
+    <span style="font-weight:bold;color:#555;">色の意味：</span>
+    <span class="leg-item"><span class="leg-box" style="background:#fff;border:1px solid #ddd;"></span>未学習</span>
+    <span class="leg-item"><span class="leg-box" style="background:#eafaf1;"></span>学習済み（1〜2回）</span>
+    <span class="leg-item"><span class="leg-box" style="background:#d6eaf8;"></span>しっかり学習（3回以上）</span>
+    <span class="leg-item"><span class="leg-box" style="background:#fef9e7;border-left:3px solid #f39c12;"></span>⭐ 復習リスト</span>
+    <span style="font-weight:bold;color:#555;margin-left:8px;">難易度：</span>
+    <span class="lv lv-ki">📗 基礎</span><span class="lv lv-hyo">📘 標準</span><span class="lv lv-ou">📙 応用</span><span class="lv lv-hat">📕 発展</span>
+    <small>「開く →」を押すと学習回数が1回ふえます。もう一度やりたいページは ☆ を押すと、上の「復習リスト」に入ります。</small>
   </div>
+
+  <div id="units"></div>
+
+  <button class="reset-btn" onclick="resetAll()">🗑 学習記録をすべてリセット</button>
+  <div class="footer">数学B　数列　学習教材</div>
 </div>
 
 <script>
-'use strict';
-var UNITS=[
-  {
-    id:'ex31',num:'\u2463-1',title:'\u7b49\u5dee\u6570\u5217',
-    sub:['\u4e00\u822c\u9805\u306e\u516c\u5f0f\u30fb\u548c\u306e\u516c\u5f0f','\u30ac\u30a6\u30b9\u306e\u65b9\u6cd5\u30fb\u6728\u3068\u533a\u9593\u56f3\u89e3','\u7b49\u5dee\u4e2d\u9805\u30fb\u7b49\u5dee\u6570\u5217\u306e\u5fdc\u7528'],
-    group:'basic',pending:false,
-    btns:[{label:'\u1f4d6 \u5b66\u7fd2\u3059\u308b',href:'EX3-1.html',cls:''}]
-  },
-  {
-    id:'ex32',num:'\u2463-2',title:'\u7b49\u6bd4\u6570\u5217',
-    sub:['\u4e00\u822c\u9805\u30fb\u548c\u306e\u516c\u5f0f\uff08r\u22601\u30fbr=1\uff09','\u7b49\u6bd4\u4e2d\u9805\u30fb\u7d04\u6570\u306e\u7dcf\u548c','3\u6570\u3092a/r, a, ar\u3068\u304a\u304f'],
-    group:'basic',pending:false,
-    btns:[{label:'\u1f4d6 \u5b66\u7fd2\u3059\u308b',href:'EX3-2.html',cls:''}]
-  },
-  {
-    id:'ex33',num:'\u2463-3',title:'\u6570\u5217\u306e\u03a3\u8a08\u7b97',
-    sub:['\u03a3\u8a18\u6cd5\u30fb3\u5927\u516c\u5f0f\uff08\u8a3c\u660e\u30dc\u30bf\u30f3\u4ed8\uff09','\u7b49\u6bd4\u578b\u03a3\u30fb9+99+999\u2026\u578b','2\u91cd\u548c\u30fb\u4e0a\u9650\u304cn-1\u306e\u03a3'],
-    group:'basic',pending:false,
-    btns:[{label:'\u1f4d6 \u5b66\u7fd2\u3059\u308b',href:'EX3-3.html',cls:''}]
-  },
-  {
-    id:'ex34',num:'\u2463-4',title:'\u968e\u5dee\u6570\u5217\u30fb\u7fa4\u6570\u5217\u30fb\u5206\u6570\u548c',
-    sub:['\u968e\u5dee\u6570\u5217\u30fb\u6728\u3068\u533a\u9593\u56f3\u89e3\u30bbn=1\u78ba\u8a8d','\u7fa4\u6570\u5217\u30fb\u672b\u9805\u30fb\u4f55\u756a\u76ee\u304b\uff08\u5f15\u3044\u30661\u8db3\u3059\u8aac\u660e\uff09','\u90e8\u5206\u5206\u6570\u5206\u89e3\u30fb\u6709\u7406\u5316\u30fbk\xd7r^k\u578b'],
-    group:'basic',pending:false,
-    btns:[{label:'\u1f4d6 \u5b66\u7fd2\u3059\u308b',href:'EX3-4.html',cls:''}]
-  },
-  {
-    id:'ex35',num:'\u2463-5',title:'\u6f38\u5316\u5f0f \u57fa\u672c',
-    sub:['\u7b49\u5dee\u578b\u30fb\u7b49\u6bd4\u578b\u30fb\u968e\u5dee\u578b','a_{n+1}=pa_n+q\uff08\u7279\u6027\u65b9\u7a0b\u5f0f\u306e\u3057\u304f\u307f\u8a73\u8aac\uff09','S_n\u3068a_n\u306e\u95a2\u4fc2'],
-    group:'zanka',pending:false,
-    btns:[{label:'\u1f4d6 \u5b66\u7fd2\u3059\u308b',href:'EX3-5.html',cls:''}]
-  },
-  {
-    id:'ex35b',num:'\u2463-5b',title:'\u6f38\u5316\u5f0f \u767a\u5c55',
-    sub:['\u7b49\u5dee\xd7\u7b49\u6bd4\u578b\u30fb\u53f3\u8fba\u304c2\u6b21\u5f0f\u578b','\u5206\u6570\u578b\u30fb\u9006\u6570\u578b\uff08\u306a\u305c\u305d\u306e\u5909\u63db\u304b\u8a73\u8aac\uff09','\u9023\u7acb\u6f38\u5316\u5f0f\uff08a_n+kb_n\u306e\u4f5c\u6226\uff09'],
-    group:'zanka',pending:false,
-    btns:[{label:'\u1f4d6 \u5b66\u7fd2\u3059\u308b',href:'EX3-5b.html',cls:''}]
-  },
-  {
-    id:'ex36',num:'\u2463-6',title:'\u6f38\u5316\u5f0f \u5fdc\u7528\uff08\u96a3\u63a53\u9805\u9593\uff09',
-    sub:['\u7279\u6027\u65b9\u7a0b\u5f0f\u304c\u306a\u305c\u6709\u52b9\u304b\uff08r^n\u4eee\u5b9a\u304b\u3089\u5c0e\u51fa\uff09','\u7570\u306a\u308b2\u89e3\u30fb\u91cd\u89e3\u306e\u4e00\u822c\u89e3\u516c\u5f0f','A\u30fbB\u306e\u6c7a\u3081\u65b9\u3068\u521d\u671f\u6761\u4ef6'],
-    group:'zanka',pending:false,
-    btns:[{label:'\u1f4d6 \u5b66\u7fd2\u3059\u308b',href:'EX3-6.html',cls:''}]
-  },
-  {
-    id:'ex37',num:'\u2463-7',title:'\u6570\u5b66\u7684\u5e30\u7d0d\u6cd5',
-    sub:['\u5e30\u7d0d\u6cd5\u306e2\u30b9\u30c6\u30c3\u30d7\u69cb\u9020','\u7b49\u5f0f\u30fb\u4e0d\u7b49\u5f0f\u30fb\u6574\u9664\u306e\u8a3c\u660e','\u6f38\u5316\u5f0f\u3068\u5e30\u7d0d\u6cd5\u306e\u7d44\u307f\u5408\u308f\u305b'],
-    group:'kinou',pending:true,
-    btns:[{label:'\U0001f512 \u6e96\u5099\u4e2d',href:'#',cls:'sc-btn-pending'}]
-  },
+var BASE='https://realizefield.github.io/h-math2/';
+var GROUPS=[
+  {id:'kihon', color:'blue',   title:'📖 等差数列・等比数列　〜数列の基本〜'},
+  {id:'sigma', color:'teal',   title:'🔢 Σ計算・階差数列・群数列　〜和を求める〜'},
+  {id:'zanka', color:'orange', title:'🔁 漸化式　〜となりの項との関係から一般項を求める〜'},
+  {id:'kinou', color:'indigo', title:'✅ 数学的帰納法・数列の応用'}
+];
+var LV={ki:['lv-ki','📗 基礎'],hyo:['lv-hyo','📘 標準'],ou:['lv-ou','📙 応用'],hat:['lv-hat','📕 発展']};
+var BK={b:['bk-b','説明＋練習'],r:['bk-r','演習'],p:['bk-p','応用'],g:['bk-g','準備中']};
+var PAGES=[
+  {key:'ex31',num:'①',group:'kihon',lv:'ki',bk:'b',file:'EX3-1.html',name:'等差数列',
+   desc:'一般項・和の公式　公差は「後ろ − 前」／木の間隔で一般項を理解する／倍数の和・和の最大値／等差中項・等差数列をなす3数'},
+  {key:'ex32',num:'②',group:'kihon',lv:'ki',bk:'b',file:'EX3-2.html',name:'等比数列',
+   desc:'公比は「後ろ ÷ 前」／一般項・和の公式／等比中項・3数を a/r, a, ar とおく／約数の個数と約数の和'},
+  {key:'ex33',num:'③',group:'sigma',lv:'hyo',bk:'b',file:'EX3-3.html',name:'数列のΣ計算',
+   desc:'Σの意味とルール・いろいろな数列をΣで表す／3大公式（導き方つき）／等比型Σ・9＋99＋999…型・上限が n−1 のΣ'},
+  {key:'ex34',num:'④',group:'sigma',lv:'ou',bk:'r',file:'EX3-4.html',name:'階差数列・群数列・分数和',
+   desc:'階差数列（n＝1 の確認が必要な理由）／奇数・偶数・分数の群数列／等差×等比の和・部分分数分解／和 S<sub>n</sub> から一般項'},
+  {key:'ex35',num:'⑤',group:'zanka',lv:'hyo',bk:'b',file:'EX3-5.html',name:'漸化式　基本',
+   desc:'漸化式から a<sub>2</sub>, a<sub>3</sub> を求める／等差型・等比型・階差型／a<sub>n+1</sub>＝pa<sub>n</sub>＋q（特性方程式のしくみ）／累乗でわる型・S<sub>n</sub> と a<sub>n</sub> の関係'},
+  {key:'ex35b',num:'⑥',group:'zanka',lv:'ou',bk:'p',file:'EX3-5b.html',name:'漸化式　発展',
+   desc:'a<sub>n+1</sub>＝pa<sub>n</sub>＋qn＋r（階差数列で解く）・右辺が2次式の型／分数型・逆数型／連立漸化式（a＋αb の形にする）'},
+  {key:'ex36',num:'⑦',group:'zanka',lv:'hat',bk:'p',file:'EX3-6.html',name:'漸化式　応用（隣接3項間）',
+   desc:'2本の等比数列を作って引く解き方／特性方程式がなぜ有効か／異なる2解・重解のときの解き方'},
+  {key:'ex37',num:'⑧',group:'kinou',lv:'ou',bk:'b',file:'EX3-7.html',name:'数学的帰納法・数列の応用',
+   desc:'帰納法の2ステップ／等式・倍数・不等式の証明／一般項を推定して証明／格子点の個数・確率と漸化式（入試問題つき）'}
 ];
 
-var KEY_GRADE=function(id){return 'mathb_grade_'+id;};
-var KEY_CNT  =function(id){return 'mathb_cnt_'+id;};
-var KEY_LAST =function(id){return 'mathb_last_'+id;};
-var getGrade=function(id){return localStorage.getItem(KEY_GRADE(id))||'';};
-var getCount=function(id){return parseInt(localStorage.getItem(KEY_CNT(id))||'0');};
-var getLast =function(id){return localStorage.getItem(KEY_LAST(id))||'';};
-
-function setGrade(id,g){
-  localStorage.setItem(KEY_GRADE(id),g);
-  var d=new Date().toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'});
-  localStorage.setItem(KEY_CNT(id), getCount(id)+1);
-  localStorage.setItem(KEY_LAST(id),d);
+function getData(key){
+  try{
+    var raw=localStorage.getItem('suuretsu_'+key);
+    if(raw) return JSON.parse(raw);
+    // 以前の単元表（A/B/C評価）の記録を引きつぐ
+    var g=localStorage.getItem('mathb_grade_'+key)||'';
+    var c=parseInt(localStorage.getItem('mathb_cnt_'+key)||'0');
+    var l=localStorage.getItem('mathb_last_'+key)||'';
+    return {count:c,review:g==='c',lastDate:l};
+  }catch(e){return {count:0,review:false};}
 }
+function setData(key,d){try{localStorage.setItem('suuretsu_'+key,JSON.stringify(d));}catch(e){}}
+function opened(key){
+  var d=getData(key); d.count=(d.count||0)+1;
+  d.lastDate=new Date().toLocaleDateString('ja-JP'); setData(key,d);
+}
+function toggleReview(key){var d=getData(key); d.review=!d.review; setData(key,d); render();}
 
-function buildCards(){
-  var grids={basic:'grid-basic',zanka:'grid-zanka',kinou:'grid-kinou'};
-  UNITS.forEach(function(u){
-    var el=document.createElement('div');
-    el.className='sec-card'; el.dataset.id=u.id;
-    var btnHtml=u.btns.map(function(b){return '<a href="'+b.href+'" class="sc-btn '+(b.cls||'')+'">'+ b.label+'</a>';}).join('');
-    var isPending=!!u.pending;
-    var abcDis=isPending?'disabled':'';
-    var statusCls=isPending?' pending':'';
-    var statusTxt=isPending?'\uD83D\uDD12 \u6E96\u5099\u4E2D':'\u672A\u5B66\u7FD2';
-    el.innerHTML='<div class="sc-hd">'
-      +'<span class="sc-num">'+u.num+'</span>'
-      +'<span class="sc-title">'+u.title+'</span>'
-      +'<span class="sc-status'+statusCls+'" id="st-'+u.id+'">'+statusTxt+'</span>'
-      +'</div>'
-      +'<div class="sc-body"><ul class="sc-topics">'+u.sub.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul></div>'
-      +'<div class="sc-meta">'
-      +'<div class="sc-meta-item">\uD83D\uDCD6 \u5B66\u7FD2\u56DE\u6570 <span class="sc-meta-val" id="cnt-'+u.id+'">0</span></div>'
-      +'<div class="sc-meta-item">\uD83D\uDCC5 \u6700\u7D42\u65E5 <span class="sc-meta-val" id="last-'+u.id+'">\u2015</span></div>'
-      +'</div>'
-      +'<div class="sc-btn-row">'+btnHtml+'</div>'
-      +'<div class="abc-row">'
-      +'<span class="abc-lbl">\u7406\u89E3\u5EA6\uFF1A</span>'
-      +'<button class="abc-btn abc-a" '+abcDis+' onclick="rate(\''+u.id+'\',\'a\',this)">A \u5B8C\u74A7</button>'
-      +'<button class="abc-btn abc-b" '+abcDis+' onclick="rate(\''+u.id+'\',\'b\',this)">B \u826F\u597D</button>'
-      +'<button class="abc-btn abc-c" '+abcDis+' onclick="rate(\''+u.id+'\',\'c\',this)">C \u8981\u5FA9\u7FD2</button>'
-      +'</div>';
-    document.getElementById(grids[u.group]).appendChild(el);
+function build(){
+  var box=document.getElementById('units'), h='';
+  GROUPS.forEach(function(g){
+    h+='<div class="unit-title '+g.color+'">'+g.title+'</div><div class="page-list">';
+    PAGES.filter(function(p){return p.group===g.id;}).forEach(function(p){
+      var lv=LV[p.lv], bk=BK[p.bk];
+      h+='<div class="page-item'+(p.pending?' pending':'')+'" id="item-'+p.key+'">'
+        +'<div class="page-num">'+p.num+'</div>'
+        +'<div class="page-info"><div class="page-name">'+p.name
+        +' <span class="bk '+bk[0]+'">'+bk[1]+'</span> <span class="lv '+lv[0]+'">'+lv[1]+'</span></div>'
+        +'<div class="page-desc">'+p.desc+'</div>'
+        +'<div id="info-'+p.key+'" style="margin-top:4px;"></div></div>'
+        +'<div class="page-actions">'
+        +(p.pending?'<span class="open-btn off">🔒 準備中</span>'
+          :'<button class="star" id="star-'+p.key+'" title="復習リスト" onclick="toggleReview(\''+p.key+'\')">☆</button>'
+          +'<a href="'+BASE+p.file+'" class="open-btn" id="btn-'+p.key+'" onclick="opened(\''+p.key+'\')">開く →</a>')
+        +'</div></div>';
+    });
+    h+='</div>';
   });
-}
-
-function rate(id,g,btn){
-  var u=UNITS.filter(function(u){return u.id===id;})[0];
-  if(u&&u.pending) return;
-  setGrade(id,g); render();
-  var msgs={
-    a:['\uD83C\uDF1F','\u5B8C\u74A7\uFF01','\u3053\u306E\u8ABF\u5B50\u3067\u3069\u3093\u3069\u3093\u9032\u3082\u3046\uFF01'],
-    b:['\uD83D\uDCD8','\u826F\u597D\uFF01','\u3082\u3046\u4E00\u5EA6\u5FA9\u7FD2\u3059\u308B\u3068\u3055\u3089\u306B\u5B9A\u7740\u3059\u308B\u3088\u3002'],
-    c:['\uD83D\uDCCC','\u8981\u5FA9\u7FD2','\u82E6\u624B\u90E8\u5206\u3092\u3082\u3046\u4E00\u5EA6\u78BA\u8A8D\u3057\u3066\u307F\u3088\u3046\u3002']
-  };
-  var m=msgs[g];
-  document.getElementById('modal-emoji').textContent=m[0];
-  document.getElementById('modal-title').textContent=m[1];
-  document.getElementById('modal-sub').textContent=m[2];
-  document.getElementById('modal').classList.add('open');
-  if(g==='a') launchConfetti();
+  box.innerHTML=h;
 }
 
 function render(){
-  var ca=0,cb=0,cc=0,cn=0;
-  var active=UNITS.filter(function(u){return !u.pending;});
-  UNITS.forEach(function(u){
-    if(u.pending) return;
-    var g=getGrade(u.id); var cnt=getCount(u.id); var last=getLast(u.id);
-    var card=document.querySelector('[data-id="'+u.id+'"]');
-    if(card){
-      card.classList.remove('s-a','s-b','s-c');
-      if(g) card.classList.add('s-'+g);
-      card.querySelectorAll('.abc-btn').forEach(function(b){b.classList.remove('sel');if(b.classList.contains('abc-'+g))b.classList.add('sel');});
+  var active=PAGES.filter(function(p){return !p.pending;});
+  var studied=0, rev=[];
+  active.forEach(function(p){
+    var d=getData(p.key);
+    var item=document.getElementById('item-'+p.key);
+    item.className='page-item';
+    if(d.review) item.classList.add('sr');
+    else if(d.count>=3) item.classList.add('s3');
+    else if(d.count>=1) item.classList.add('s1');
+    var ih;
+    if(!d.count){ih='<span class="sb sb-none">未学習</span>';}
+    else{
+      ih=d.count<3?'<span class="sb sb-done">✓ 学習済み '+d.count+'回</span>':'<span class="sb sb-many">★ '+d.count+'回学習</span>';
+      if(d.lastDate) ih+=' <span class="sb-date">最終：'+d.lastDate+'</span>';
+      studied++;
     }
-    var ce=document.getElementById('cnt-'+u.id);  if(ce)ce.textContent=cnt;
-    var le=document.getElementById('last-'+u.id); if(le)le.textContent=last||'\u2015';
-    var st=document.getElementById('st-'+u.id);
-    if(st){
-      if(g==='a'){st.className='sc-status done';st.textContent='\u2705 \u5B8C\u74A7';}
-      else if(g==='b'){st.className='sc-status partial';st.textContent='\uD83D\uDCD8 \u826F\u597D';}
-      else if(g==='c'){st.className='sc-status partial';st.textContent='\uD83D\uDCCC \u8981\u5FA9\u7FD2';}
-      else if(cnt>0){st.className='sc-status studying';st.textContent='\u5B66\u7FD2\u4E2D';}
-      else{st.className='sc-status';st.textContent='\u672A\u5B66\u7FD2';}
-    }
-    if(g==='a')ca++; else if(g==='b')cb++; else if(g==='c')cc++; else cn++;
+    if(d.review) ih+=' <span class="rev-star">⭐ 復習リスト</span>';
+    document.getElementById('info-'+p.key).innerHTML=ih;
+    var st=document.getElementById('star-'+p.key);
+    st.textContent=d.review?'⭐':'☆'; st.className='star'+(d.review?' on':'');
+    var btn=document.getElementById('btn-'+p.key);
+    btn.className='open-btn'+(d.count>=3?' many':d.count>=1?' done':'');
+    if(d.review) rev.push(p);
   });
-  var total=active.length;
-  document.getElementById('cnt-a').textContent=ca;
-  document.getElementById('cnt-b').textContent=cb;
-  document.getElementById('cnt-c').textContent=cc;
-  document.getElementById('cnt-n').textContent=cn;
-  var pct=total?Math.round(ca/total*100):0;
+  document.getElementById('totalN').textContent=active.length;
+  document.getElementById('studiedN').textContent=studied;
+  document.getElementById('reviewN').textContent=rev.length;
+  var pct=Math.round(studied/active.length*100);
   document.getElementById('progFill').style.width=pct+'%';
-  document.getElementById('progPct').innerHTML=pct+'%\u3000A\u8A55\u4FA1 <span id="progNote">'+ca+' / '+total+'</span> \u5358\u5143';
-  buildRecord();
+  document.getElementById('progPct').textContent=pct;
+  var sec=document.getElementById('reviewSection');
+  if(rev.length){
+    sec.style.display='block';
+    document.getElementById('reviewList').innerHTML=rev.map(function(p){
+      return '<div class="review-card"><a href="'+BASE+p.file+'" onclick="opened(\''+p.key+'\')">⭐ '+p.num+' '+p.name+'</a>'
+        +'<button class="review-remove" onclick="toggleReview(\''+p.key+'\')" title="外す">✕</button></div>';
+    }).join('');
+  }else sec.style.display='none';
 }
-
-function buildRecord(){
-  var el=document.getElementById('record-list'); el.innerHTML='';
-  UNITS.forEach(function(u){
-    var g=u.pending?'':getGrade(u.id);
-    var cnt=u.pending?0:getCount(u.id);
-    var last=u.pending?'':getLast(u.id);
-    var gradeLabel=u.pending?'\u6E96\u5099\u4E2D':(g?{a:'A \u5B8C\u74A7',b:'B \u826F\u597D',c:'C \u8981\u5FA9\u7FD2'}[g]:'\u672A\u5B66\u7FD2');
-    var gradeClass=u.pending?'':( g?' '+g:'');
-    var row=document.createElement('div'); row.className='prog-row';
-    row.innerHTML='<div class="prog-num">'+u.num+'</div><div class="prog-title">'+u.title+'</div><div class="prog-grade'+gradeClass+'">'+gradeLabel+'</div><div class="prog-meta">'+cnt+'\u56DE / '+(last||'\u2015')+'</div>';
-    el.appendChild(row);
+function resetAll(){
+  if(!confirm('学習記録をすべてリセットしますか？')) return;
+  PAGES.forEach(function(p){
+    ['suuretsu_','mathb_grade_','mathb_cnt_','mathb_last_'].forEach(function(k){try{localStorage.removeItem(k+p.key);}catch(e){}});
   });
+  render();
 }
-
-function switchTab(id,btn){
-  document.querySelectorAll('.tab-sec').forEach(function(s){s.classList.remove('on');});
-  document.querySelectorAll('.tnav').forEach(function(b){b.classList.remove('on');});
-  document.getElementById(id).classList.add('on'); btn.classList.add('on');
-}
-
-function closeModal(){document.getElementById('modal').classList.remove('open');}
-
-function launchConfetti(){
-  var cvs=document.getElementById('cnf');
-  cvs.width=innerWidth; cvs.height=innerHeight; cvs.style.display='block';
-  var ctx=cvs.getContext('2d');
-  var parts=[];
-  var cols=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa'];
-  for(var i=0;i<120;i++){
-    parts.push({x:Math.random()*innerWidth,y:-10,vx:(Math.random()-.5)*4,vy:Math.random()*4+2,r:Math.random()*6+3,color:cols[Math.floor(Math.random()*6)],rot:Math.random()*360,rv:(Math.random()-.5)*8});
-  }
-  var frame;
-  function draw(){
-    ctx.clearRect(0,0,cvs.width,cvs.height);
-    parts.forEach(function(p){
-      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
-      ctx.fillStyle=p.color;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore();
-      p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;
-    });
-    if(parts.some(function(p){return p.y<innerHeight;})){frame=requestAnimationFrame(draw);}
-    else{cvs.style.display='none';cancelAnimationFrame(frame);}
-  }
-  draw();
-  setTimeout(function(){cvs.style.display='none';cancelAnimationFrame(frame);},3500);
-}
-
-document.addEventListener('DOMContentLoaded',function(){buildCards();render();});
+window.addEventListener('pageshow',function(){render();});
+build(); render();
 </script>
 </body>
 </html>

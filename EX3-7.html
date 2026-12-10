@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EX3-7 数学的帰納法・数列の応用｜GAMBA数学B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{
+    delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+    throwOnError:false
+  });
+});
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-size:15px;line-height:1.7}
+.top-header{background:#2055b0;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top-header .brand{font-size:18px;font-weight:700;letter-spacing:2px}
+.top-header .unit-title{font-size:13px;opacity:.85}
+.tab-nav{display:flex;background:#fff;border-bottom:2px solid #e0e0e0;overflow-x:auto}
+.tab-btn{flex:1;min-width:80px;padding:10px 4px;font-size:12px;font-weight:700;border:none;background:transparent;cursor:pointer;color:#888;border-bottom:3px solid transparent;transition:.2s;white-space:nowrap}
+.tab-btn.active-ex{color:#e91e63;border-bottom-color:#e91e63}
+.tab-btn.active-pr{color:#1976d2;border-bottom-color:#1976d2}
+.tab-btn.active-cf{color:#f57c00;border-bottom-color:#f57c00}
+.page{display:none;padding:16px;max-width:680px;margin:0 auto}
+.page.active{display:block}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card-title{font-size:13px;font-weight:700;color:#2055b0;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #e8eaf6}
+.point-box{background:#fff8e1;border-left:4px solid #ffc107;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px}
+.point-box .pt-title{font-weight:700;color:#e65100;margin-bottom:6px;font-size:13px}
+.def-box{background:#e8f5e9;border-left:4px solid #43a047;border-radius:8px;padding:12px 14px;margin:12px 0}
+.def-box .def-title{font-weight:700;color:#1b5e20;margin-bottom:8px;font-size:13px}
+.formula-box{background:#e3f2fd;border:2px solid #1976d2;border-radius:10px;padding:14px;margin:12px 0;text-align:center}
+.formula-box .f-label{font-size:12px;color:#1565c0;font-weight:700;margin-bottom:6px}
+.ex-step-btn{background:#7e57c2;color:#fff;border:none;border-radius:20px;padding:6px 18px;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;margin:8px 0}
+.ex-step-btn:hover{background:#5e35b1}
+.ex-step-body{display:none;margin-top:8px;background:#f3e5f5;border-radius:8px;padding:12px;font-size:14px}
+.ex-step-body.open{display:block}
+.ex-box{background:#fce4ec;border-radius:8px;padding:12px;margin:10px 0}
+.ex-box .ex-label{font-size:12px;font-weight:700;color:#880e4f;margin-bottom:4px}
+.ptoggle-btn{display:block;width:100%;margin:12px 0 0;background:linear-gradient(90deg,#1976d2,#42a5f5);color:#fff;border:none;border-radius:24px;padding:9px 0;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;letter-spacing:.5px}
+.ptoggle-btn:hover{opacity:.88}
+.practice-set{display:none;margin-top:10px;background:#f0f4ff;border:2px solid #90caf9;border-radius:12px;padding:14px}
+.practice-set.open{display:block}
+.pq-label{font-size:11px;font-weight:700;color:#1565c0;background:#bbdefb;display:inline-block;padding:2px 10px;border-radius:10px;margin-bottom:8px}
+.pq-text{font-size:14px;font-weight:500;margin-bottom:10px;line-height:1.7}
+.hint-main-btn{background:#ff8f00;color:#fff;border:none;border-radius:16px;padding:5px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.hint-main-btn:hover{background:#e65100}
+.hint-steps{margin-top:8px;display:none}
+.hint-steps.open{display:block}
+.hint-step{display:none;background:#fff8e1;border-left:3px solid #ffc107;border-radius:6px;padding:9px 12px;margin-bottom:6px;font-size:13px}
+.hint-step.show{display:block}
+.hint-step-label{font-size:11px;font-weight:700;color:#e65100;margin-bottom:4px}
+.hint-next-btn{background:#ffc107;color:#5d4037;border:none;border-radius:14px;padding:4px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:6px;transition:.2s}
+.hint-next-btn:hover{background:#ffb300}
+.choices{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.choice-btn{width:100%;text-align:left;padding:9px 14px;border:2px solid #bbdefb;border-radius:9px;background:#fff;cursor:pointer;font-size:13px;font-family:inherit;transition:.2s}
+.choice-btn:hover:not(:disabled){border-color:#1976d2;background:#e3f2fd}
+.choice-btn.correct{background:#e8f5e9!important;border-color:#43a047!important;color:#1b5e20;font-weight:700}
+.choice-btn.wrong{background:#ffebee!important;border-color:#e53935!important;color:#b71c1c}
+.judge-btn{background:#e91e63;color:#fff;border:none;border-radius:20px;padding:8px 24px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px;transition:.2s}
+.judge-btn:hover:not(:disabled){background:#c2185b}
+.judge-btn:disabled{background:#bdbdbd;cursor:default}
+.retry-btn{background:#e0e0e0;color:#333;border:none;border-radius:16px;padding:5px 18px;font-size:12px;cursor:pointer;font-family:inherit;margin-top:8px;display:block;transition:.2s}
+.retry-btn:hover{background:#bdbdbd}
+.judge-result{display:none;margin-top:10px;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.8}
+.judge-result.show{display:block}
+.judge-result.ok{background:#e8f5e9;border-left:4px solid #43a047}
+.judge-result.ng{background:#fff8e1;border-left:4px solid #ff9800}
+.result-badge{font-weight:700;padding:2px 10px;border-radius:10px;margin-right:6px;font-size:12px}
+.badge-ok{background:#c8e6c9;color:#1b5e20}
+.badge-ng{background:#ffcdd2;color:#b71c1c}
+.result-exp{background:rgba(255,255,255,.7);border-radius:6px;padding:8px 10px;margin-top:8px;font-size:13px}
+.mini-q{margin:12px 0}
+.mini-q .q-text{font-size:14px;margin-bottom:8px;font-weight:500}
+.choice-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.choice-list li button{width:100%;text-align:left;padding:9px 12px;border:2px solid #e0e0e0;border-radius:8px;background:#fff;cursor:pointer;font-size:13px;font-family:inherit;transition:.2s}
+.choice-list li button:hover{border-color:#7e57c2;background:#f3e5f5}
+.choice-list li button.correct{background:#e8f5e9;border-color:#43a047;color:#1b5e20;font-weight:700}
+.choice-list li button.wrong{background:#ffebee;border-color:#e53935;color:#b71c1c}
+.mini-fb{font-size:13px;margin-top:6px;padding:8px 10px;border-radius:6px;display:none}
+.mini-fb.show{display:block}
+.mini-fb.ok{background:#e8f5e9;border-left:4px solid #43a047;border-radius:8px;padding:12px 14px;line-height:1.8}
+.mini-fb.ng-with-ans{background:#fff8e1;border-left:4px solid #ff9800;border-radius:8px;padding:12px 14px;line-height:1.8}
+.fb-top{margin-bottom:8px;font-size:13px}
+.fb-badge{font-weight:700;padding:2px 8px;border-radius:10px;margin-right:6px;font-size:12px}
+.fb-badge.fb-ok{background:#c8e6c9;color:#1b5e20}
+.fb-badge.fb-ng{background:#ffcdd2;color:#b71c1c}
+.fb-exp{background:rgba(255,255,255,0.7);border-radius:6px;padding:8px 10px;margin-top:6px;font-size:13px}
+.fb-exp-label{font-weight:700;color:#e65100;margin-right:6px;font-size:12px}
+.reset-btn{margin-top:8px;background:#eeeeee;border:none;border-radius:16px;padding:5px 16px;font-size:12px;cursor:pointer;font-family:inherit}
+.prob-box{background:#fff;border:2px solid #e0e0e0;border-radius:10px;padding:14px;margin:12px 0}
+.prob-box .prob-num{font-size:12px;font-weight:700;color:#1976d2;margin-bottom:6px}
+.ans-btn{background:#1976d2;color:#fff;border:none;border-radius:20px;padding:6px 18px;font-size:13px;cursor:pointer;font-family:inherit;margin-top:8px;transition:.2s}
+.ans-btn:hover{background:#1565c0}
+.ans-body{display:none;margin-top:10px;background:#e3f2fd;border-radius:8px;padding:12px;font-size:14px}
+.ans-body.open{display:block}
+.ans-body .ans-label{font-weight:700;color:#0d47a1;margin-bottom:4px;font-size:13px}
+.progress-bar{height:4px;background:#e0e0e0;border-radius:2px;margin-bottom:16px}
+.progress-fill{height:100%;border-radius:2px;transition:width .4s}
+.fill-ex{background:#e91e63}.fill-pr{background:#1976d2}.fill-cf{background:#f57c00}
+.step-list{list-style:none;padding:0;margin:8px 0}
+.step-list li{padding:5px 0 5px 20px;position:relative;font-size:14px;border-bottom:1px dashed #e0e0e0}
+.step-list li:last-child{border-bottom:none}
+.step-list li::before{content:"▶";position:absolute;left:0;color:#2055b0;font-size:11px;top:7px}
+.check-box{background:#e8f0fe;border-left:4px solid #2055b0;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+.calc-flow{background:#f3e5f5;border-radius:8px;padding:12px;margin:8px 0;font-size:14px;line-height:2.2}
+.pq-div{margin-bottom:6px}
+.naze-box{background:#fff8e1;border-left:4px solid #ffc107;border-radius:8px;padding:12px 14px;margin:12px 0}
+.naze-title{font-size:13px;font-weight:700;color:#e65100;margin-bottom:8px}
+.step-badge{display:inline-block;background:#7e57c2;color:#fff;border-radius:10px;padding:1px 10px;font-size:11px;font-weight:700;margin-right:6px}
+.link-box{background:#e8f5e9;border-left:4px solid #43a047;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top-header">
+  <div class="brand">GAMBA</div>
+  <div class="unit-title">数学B ｜ 第1章⑦ 数学的帰納法・数列の応用</div>
+</div>
+<div class="tab-nav">
+  <button class="tab-btn active-ex" onclick="switchPage('ex1')">解説①</button>
+  <button class="tab-btn" onclick="switchPage('pr1')">練習①</button>
+  <button class="tab-btn" onclick="switchPage('cf1')">確認①</button>
+  <button class="tab-btn" onclick="switchPage('ex2')">解説②</button>
+  <button class="tab-btn" onclick="switchPage('pr2')">練習②</button>
+  <button class="tab-btn" onclick="switchPage('cf2')">確認②</button>
+</div>
+
+
+<!-- ===== ex1 ===== -->
+<div class="page active" id="page-ex1">
+<div class="progress-bar"><div class="progress-fill fill-ex" style="width:25%"></div></div>
+
+<div class="card">
+  <div class="card-title">① 数学的帰納法とは　〜ドミノたおしの考え方〜</div>
+  <p style="font-size:14px;line-height:1.8">「$1+3+5+\cdots+(2n-1)=n^2$ がすべての自然数 $n$ で成り立つ」ことを示したいとします。$n=1,2,3$ と順に確かめても、自然数は無限にあるので、全部を確かめることはできません。</p><p style="font-size:14px;line-height:1.8">そこで使うのが<b>数学的帰納法</b>です。次の<b>2つのステップ</b>を示します。</p><div class="def-box" style="margin-top:8px"><div class="def-title">📖 数学的帰納法の2ステップ</div><p style="font-size:14px;line-height:1.8"><b>[Ⅰ]</b>　$n=1$ のとき成り立つことを示す。<br><b>[Ⅱ]</b>　$n=k$ のとき成り立つと<b>仮定</b>すると、$n=k+1$ のときも成り立つことを示す。</p><p style="font-size:14px;line-height:1.8">[Ⅰ]と[Ⅱ]から、すべての自然数 $n$ について成り立つ。</p></div><p style="font-size:14px;line-height:1.8">これは<b>ドミノたおし</b>と同じしくみです。[Ⅰ]は「1枚目のドミノをたおす」こと、[Ⅱ]は「どのドミノも、たおれたら次のドミノをたおす」ことにあたります。この2つがそろえば、ドミノは最後まで全部たおれます。</p>
+</div>
+
+<div class="card">
+  <div class="card-title">② なぜ[Ⅱ]で「仮定」してよいのか</div>
+  <p style="font-size:14px;line-height:1.8">[Ⅱ]では「$n=k$ で成り立つ」と仮定します。証明していないことを使うのはずるいように見えますが、そうではありません。</p><p style="font-size:14px;line-height:1.8">[Ⅰ]で $n=1$ が成り立つとわかりました。[Ⅱ]を $k=1$ で使うと $n=2$ も成り立ちます。次に $k=2$ で使うと $n=3$ も成り立ちます。このように<b>[Ⅱ]は「前が成り立てば次も成り立つ」というつながり</b>を示しているので、[Ⅰ]から順にすべての $n$ へ伝わっていくのです。</p><div class="point-box"><div class="pt-title">⚠️ 書き方のポイント</div><p style="font-size:14px;line-height:1.8">[Ⅱ]では、まず仮定の式を書いて「①」などと番号をつけます。そして、$n=k+1$ の式の左辺を、<b>①が使える形に変形</b>していきます。ゴール（$n=k+1$ のときの右辺）を先に書いておくと、何を目指して変形すればよいかがはっきりします。</p></div>
+</div>
+
+<div class="card">
+  <div class="card-title">③ 例題①　等式の証明</div>
+  
+  <div class="ex-box">
+    <div class="ex-label">例題①</div>
+    <p style="font-size:14px">すべての自然数 $n$ について、$1+3+5+\cdots+(2n-1)=n^2$ が成り立つことを、数学的帰納法で証明しなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8"><b>[Ⅰ]</b>　$n=1$ のとき、左辺 $=1$、右辺 $=1^2=1$ なので成り立ちます。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅱ]</b>　$n=k$ のとき成り立つと仮定します。</p><div style="text-align:center;margin:8px 0">$$1+3+5+\cdots+(2k-1)=k^2\quad\cdots\text{①}$$</div><p style="font-size:14px;line-height:1.8">$n=k+1$ のときに示したい式は $1+3+\cdots+(2k-1)+(2k+1)=(k+1)^2$ です。左辺は①の左辺に、次の項 $2(k+1)-1=2k+1$ をたしたものなので、①を使うと</p><div style="text-align:center;margin:8px 0">$$1+3+\cdots+(2k-1)+(2k+1)=k^2+2k+1=(k+1)^2$$</div><p style="font-size:14px;line-height:1.8">となり、$n=k+1$ のときも成り立ちます。</p><p style="font-size:14px;line-height:1.8">[Ⅰ]、[Ⅱ]から、すべての自然数 $n$ について成り立ちます。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ ポイント</div><p style="font-size:14px;line-height:1.8">$n=k+1$ の左辺は「①の左辺 ＋ 次の1項」です。次の項は、$2n-1$ に $n=k+1$ を入れた $2k+1$ です。</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_e1')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_e1">
+    <div class="pq-div">
+      <div class="pq-label">練習 1-A</div>
+      <div class="pq-text">$1+2+3+\cdots+n=\dfrac{n(n+1)}{2}$ を数学的帰納法で証明します。[Ⅱ]で、仮定の式の両辺にたす項はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_e1a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_e1a"><div class="hint-step" id="ht_e1a_1"><div class="hint-step-label">Step 1　$n=k+1$ の左辺</div><p style="font-size:13px;line-height:1.8">$1+2+\cdots+k+(k+1)$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_e1a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_e1a_2"><div class="hint-step-label">Step 2　たす項</div><p style="font-size:13px;line-height:1.8">①の左辺 $1+2+\cdots+k$ に何をたすと $n=k+1$ の左辺になるかを考えます。</p></div></div>
+      <div class="choices" id="ch_e1a"><button class="choice-btn" onclick="pickChoice('e1a',this,0)">① $k$</button><button class="choice-btn" onclick="pickChoice('e1a',this,1)">② $k+1$</button><button class="choice-btn" onclick="pickChoice('e1a',this,2)">③ $k+2$</button><button class="choice-btn" onclick="pickChoice('e1a',this,3)">④ $2k+1$</button></div>
+      <button class="judge-btn" id="jb_e1a" onclick="judgeQ('e1a',1,'$n=k+1$ の左辺は「$1+\\cdots+k$」に $k+1$ をたしたものです ✅<br>$\\dfrac{k(k+1)}{2}+(k+1)=\\dfrac{(k+1)(k+2)}{2}$')" disabled>判定する</button>
+      <div class="judge-result" id="jr_e1a"></div>
+      <button class="retry-btn" onclick="retryQ('e1a','ht_e1a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 1-B</div>
+      <div class="pq-text">$1^2+2^2+\cdots+n^2=\dfrac{n(n+1)(2n+1)}{6}$ の証明で、$n=k+1$ のときに目指す右辺はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_e1b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_e1b"><div class="hint-step" id="ht_e1b_1"><div class="hint-step-label">Step 1　$n$ に $k+1$ を入れる</div><p style="font-size:13px;line-height:1.8">$\dfrac{n(n+1)(2n+1)}{6}$ の $n$ を、すべて $k+1$ にします。</p><button class="hint-next-btn" onclick="nextHint('ht_e1b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_e1b_2"><div class="hint-step-label">Step 2　計算</div><p style="font-size:13px;line-height:1.8">$n+1\to k+2$、$2n+1\to2k+3$ になります。</p></div></div>
+      <div class="choices" id="ch_e1b"><button class="choice-btn" onclick="pickChoice('e1b',this,0)">① $\dfrac{k(k+1)(2k+1)}{6}$</button><button class="choice-btn" onclick="pickChoice('e1b',this,1)">② $\dfrac{(k+1)(k+2)(2k+3)}{6}$</button><button class="choice-btn" onclick="pickChoice('e1b',this,2)">③ $\dfrac{(k+1)(k+2)(2k+1)}{6}$</button><button class="choice-btn" onclick="pickChoice('e1b',this,3)">④ $\dfrac{(k+1)^2(2k+3)}{6}$</button></div>
+      <button class="judge-btn" id="jb_e1b" onclick="judgeQ('e1b',1,'$n=k+1$ を入れると $\\dfrac{(k+1)(k+2)(2k+3)}{6}$ です ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_e1b"></div>
+      <button class="retry-btn" onclick="retryQ('e1b','ht_e1b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">④ 例題②　倍数であることの証明</div>
+  
+  <div class="ex-box">
+    <div class="ex-label">例題②</div>
+    <p style="font-size:14px">すべての自然数 $n$ について、$n^3+2n$ は3の倍数であることを証明しなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">「3の倍数である」ことは、「<b>$3\times$（整数）の形に書ける</b>」ことです。だから仮定は「$k^3+2k=3m$（$m$ は整数）」と式で書きます。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅰ]</b>　$n=1$ のとき $1+2=3$ なので3の倍数です。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅱ]</b>　$n=k$ のとき3の倍数と仮定し、$k^3+2k=3m$（$m$ は整数）…① とおきます。$n=k+1$ のとき</p><div style="text-align:center;margin:8px 0">$$(k+1)^3+2(k+1)=k^3+3k^2+3k+1+2k+2=(k^3+2k)+3k^2+3k+3$$</div><p style="font-size:14px;line-height:1.8">①の形 $k^3+2k$ が出てくるように並べかえるのがコツです。①を使うと</p><div style="text-align:center;margin:8px 0">$$=3m+3(k^2+k+1)=3(m+k^2+k+1)$$</div><p style="font-size:14px;line-height:1.8">$m+k^2+k+1$ は整数なので、$n=k+1$ のときも3の倍数です。[Ⅰ]、[Ⅱ]から、すべての自然数 $n$ について成り立ちます。</p>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_e2')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_e2">
+    <div class="pq-div">
+      <div class="pq-label">練習 2-A</div>
+      <div class="pq-text">$4^n-1$ が3の倍数であることを証明します。$4^k-1=3m$ と仮定したとき、$4^{k+1}-1$ を変形した式はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_e2a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_e2a"><div class="hint-step" id="ht_e2a_1"><div class="hint-step-label">Step 1　$4^{k+1}$ を分ける</div><p style="font-size:13px;line-height:1.8">$4^{k+1}=4\cdot4^k$ です。仮定から $4^k=3m+1$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_e2a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_e2a_2"><div class="hint-step-label">Step 2　代入</div><p style="font-size:13px;line-height:1.8">$4(3m+1)-1$ を計算します。</p></div></div>
+      <div class="choices" id="ch_e2a"><button class="choice-btn" onclick="pickChoice('e2a',this,0)">① $3(4m+1)$</button><button class="choice-btn" onclick="pickChoice('e2a',this,1)">② $4m+3$</button><button class="choice-btn" onclick="pickChoice('e2a',this,2)">③ $3(m+1)$</button><button class="choice-btn" onclick="pickChoice('e2a',this,3)">④ $12m+4$</button></div>
+      <button class="judge-btn" id="jb_e2a" onclick="judgeQ('e2a',0,'$4^{k+1}-1=4(3m+1)-1=12m+3=3(4m+1)$ なので3の倍数です ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_e2a"></div>
+      <button class="retry-btn" onclick="retryQ('e2a','ht_e2a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 2-B</div>
+      <div class="pq-text">$5^n-1$ が4の倍数であることの証明で、[Ⅰ]として正しいものはどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_e2b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_e2b"><div class="hint-step" id="ht_e2b_1"><div class="hint-step-label">Step 1　$n=1$</div><p style="font-size:13px;line-height:1.8">$n=1$ を代入して、4の倍数かどうかを確かめます。</p></div></div>
+      <div class="choices" id="ch_e2b"><button class="choice-btn" onclick="pickChoice('e2b',this,0)">① $5^1-1=4$ で4の倍数</button><button class="choice-btn" onclick="pickChoice('e2b',this,1)">② $5^0-1=0$ で4の倍数</button><button class="choice-btn" onclick="pickChoice('e2b',this,2)">③ $5^2-1=24$ で4の倍数</button><button class="choice-btn" onclick="pickChoice('e2b',this,3)">④ [Ⅰ]は必要ない</button></div>
+      <button class="judge-btn" id="jb_e2b" onclick="judgeQ('e2b',0,'[Ⅰ]は $n=1$ のときを確かめます。$5-1=4$ なので成り立ちます ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_e2b"></div>
+      <button class="retry-btn" onclick="retryQ('e2b','ht_e2b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="card">
+  <div class="card-title">★ 追加問題　例題⑤　$1^3+2^3+\cdots+n^3$ の公式</div>
+  <div class="point-box"><div class="pt-title">💡 公式の証明にも帰納法が使えます</div><p style="font-size:14px;line-height:1.8">Σの公式 $\displaystyle\sum_{k=1}^{n}k^3=\left\{\dfrac{1}{2}n(n+1)\right\}^2$ も、帰納法で証明できます。[Ⅱ]では「①の左辺 ＋ 次の項 $(k+1)^3$」を計算します。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑤</div>
+    <p style="font-size:14px">$n$ は自然数とします。$1^3+2^3+3^3+\cdots+n^3=\left\{\dfrac{1}{2}n(n+1)\right\}^2$ を数学的帰納法で証明しなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8"><b>[Ⅰ]</b>　$n=1$ のとき、左辺 $=1$、右辺 $=\left(\dfrac{1}{2}\cdot1\cdot2\right)^2=1$ なので成り立ちます。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅱ]</b>　$n=k$ のとき $1^3+2^3+\cdots+k^3=\left\{\dfrac{1}{2}k(k+1)\right\}^2$ …① と仮定します。$n=k+1$ の左辺は、①の左辺に $(k+1)^3$ をたしたものなので</p><div style="text-align:center;margin:8px 0">$$\frac{1}{4}k^2(k+1)^2+(k+1)^3=\frac{1}{4}(k+1)^2\{k^2+4(k+1)\}=\frac{1}{4}(k+1)^2(k+2)^2$$</div><p style="font-size:14px;line-height:1.8">共通な $(k+1)^2$ を先にくくり出すのがコツです。展開してしまうと4次式になり、因数分解がたいへんになるからです。最後の式は $\left\{\dfrac{1}{2}(k+1)(k+2)\right\}^2$ で、右辺に $n=k+1$ を入れたものと同じなので、$n=k+1$ でも成り立ちます。</p>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_f1')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_f1">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$2^n\geqq n+1$ の証明で、[Ⅱ]の仮定 $2^k\geqq k+1$ の両辺を2倍したあと、示す式はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f1a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f1a"><div class="hint-step" id="ht_f1a_1"><div class="hint-step-label">Step 1　2倍する</div><p style="font-size:13px;line-height:1.8">$2^{k+1}\geqq2k+2$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_f1a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f1a_2"><div class="hint-step-label">Step 2　ゴールと比べる</div><p style="font-size:13px;line-height:1.8">目指すのは $2^{k+1}\geqq(k+1)+1=k+2$ です。$2k+2$ と $k+2$ の差を考えます。</p></div></div>
+      <div class="choices" id="ch_f1a"><button class="choice-btn" onclick="pickChoice('f1a',this,0)">① $(2k+2)-(k+2)=k>0$</button><button class="choice-btn" onclick="pickChoice('f1a',this,1)">② $(2k+2)-(k+1)=k+1>0$</button><button class="choice-btn" onclick="pickChoice('f1a',this,2)">③ $2^{k+1}-2^k>0$</button><button class="choice-btn" onclick="pickChoice('f1a',this,3)">④ $2k+2>0$</button></div>
+      <button class="judge-btn" id="jb_f1a" onclick="judgeQ('f1a',0,'$2^{k+1}\\geqq2k+2$、$(2k+2)-(k+2)=k>0$ なので $2^{k+1}\\geqq k+2$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f1a"></div>
+      <button class="retry-btn" onclick="retryQ('f1a','ht_f1a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$\dfrac{1}{1\cdot2}+\dfrac{1}{2\cdot3}+\cdots+\dfrac{1}{n(n+1)}=\dfrac{n}{n+1}$ の[Ⅱ]で、$\dfrac{k}{k+1}+\dfrac{1}{(k+1)(k+2)}$ を計算した結果はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f1b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f1b"><div class="hint-step" id="ht_f1b_1"><div class="hint-step-label">Step 1　通分</div><p style="font-size:13px;line-height:1.8">分母を $(k+1)(k+2)$ にそろえると、分子は $k(k+2)+1=k^2+2k+1$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_f1b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f1b_2"><div class="hint-step-label">Step 2　因数分解</div><p style="font-size:13px;line-height:1.8">$k^2+2k+1=(k+1)^2$ なので約分できます。</p></div></div>
+      <div class="choices" id="ch_f1b"><button class="choice-btn" onclick="pickChoice('f1b',this,0)">① $\dfrac{k+1}{k+2}$</button><button class="choice-btn" onclick="pickChoice('f1b',this,1)">② $\dfrac{k}{k+2}$</button><button class="choice-btn" onclick="pickChoice('f1b',this,2)">③ $\dfrac{k+2}{k+1}$</button><button class="choice-btn" onclick="pickChoice('f1b',this,3)">④ $\dfrac{k+1}{k+3}$</button></div>
+      <button class="judge-btn" id="jb_f1b" onclick="judgeQ('f1b',0,'$\\dfrac{(k+1)^2}{(k+1)(k+2)}=\\dfrac{k+1}{k+2}$ で、右辺に $n=k+1$ を入れた形です ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f1b"></div>
+      <button class="retry-btn" onclick="retryQ('f1b','ht_f1b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">★ 追加問題　例題⑥　累乗の和が5の倍数（徳島大）</div>
+  <div class="point-box"><div class="pt-title">💡 底がちがう累乗の和</div><p style="font-size:14px;line-height:1.8">$2^{n-1},\ 3^{3n-2},\ 7^{n-1}$ のように、底がちがう累乗の和では、$n$ を1つ上げると項ごとに2倍、27倍、7倍になります。そろっていないので、<b>仮定の式を使って1つの項を消す</b>のがコツです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑥</div>
+    <p style="font-size:14px">すべての自然数 $n$ に対して、$2^{n-1}+3^{3n-2}+7^{n-1}$ が5の倍数であることを、数学的帰納法を用いて証明しなさい。（徳島大）</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8"><b>[Ⅰ]</b>　$n=1$ のとき $2^0+3^1+7^0=1+3+1=5$ なので5の倍数です。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅱ]</b>　$n=k$ のとき $2^{k-1}+3^{3k-2}+7^{k-1}=5m$（$m$ は整数）…① と仮定します。$n=k+1$ のとき、指数を1つずつ上げると</p><div style="text-align:center;margin:8px 0">$$2^{k}+3^{3k+1}+7^{k}=2\cdot2^{k-1}+27\cdot3^{3k-2}+7\cdot7^{k-1}$$</div><p style="font-size:14px;line-height:1.8">3つの項の係数 $2,\ 27,\ 7$ がばらばらなので、①をそのまま使えません。そこで<b>①から $2^{k-1}=5m-3^{3k-2}-7^{k-1}$ として、1つの項を消します</b>。</p><div style="text-align:center;margin:8px 0">$$=2(5m-3^{3k-2}-7^{k-1})+27\cdot3^{3k-2}+7\cdot7^{k-1}=10m+25\cdot3^{3k-2}+5\cdot7^{k-1}$$</div><div style="text-align:center;margin:8px 0">$$=5(2m+5\cdot3^{3k-2}+7^{k-1})$$</div><p style="font-size:14px;line-height:1.8">かっこの中は整数なので、$n=k+1$ のときも5の倍数です。</p>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_f2')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_f2">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">例題⑥で、$3^{3(k+1)-2}$ を $3^{3k-2}$ を使って表すとどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f2a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f2a"><div class="hint-step" id="ht_f2a_1"><div class="hint-step-label">Step 1　指数の差</div><p style="font-size:13px;line-height:1.8">$3(k+1)-2=3k+1$ で、$3k-2$ より3大きいです。</p><button class="hint-next-btn" onclick="nextHint('ht_f2a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f2a_2"><div class="hint-step-label">Step 2　累乗</div><p style="font-size:13px;line-height:1.8">$3^{3k+1}=3^3\cdot3^{3k-2}$ です。</p></div></div>
+      <div class="choices" id="ch_f2a"><button class="choice-btn" onclick="pickChoice('f2a',this,0)">① $27\cdot3^{3k-2}$</button><button class="choice-btn" onclick="pickChoice('f2a',this,1)">② $3\cdot3^{3k-2}$</button><button class="choice-btn" onclick="pickChoice('f2a',this,2)">③ $9\cdot3^{3k-2}$</button><button class="choice-btn" onclick="pickChoice('f2a',this,3)">④ $3^{3k-2}+3$</button></div>
+      <button class="judge-btn" id="jb_f2a" onclick="judgeQ('f2a',0,'指数が3ふえるので $3^3=27$ 倍です ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f2a"></div>
+      <button class="retry-btn" onclick="retryQ('f2a','ht_f2a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">底がちがう累乗の和が倍数であることを証明するとき、[Ⅱ]のコツとして正しいものはどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f2b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f2b"><div class="hint-step" id="ht_f2b_1"><div class="hint-step-label">Step 1　係数がそろわない</div><p style="font-size:13px;line-height:1.8">項ごとにかかる数（底）がちがうので、そのままでは仮定が使えません。</p><button class="hint-next-btn" onclick="nextHint('ht_f2b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f2b_2"><div class="hint-step-label">Step 2　1つ消す</div><p style="font-size:13px;line-height:1.8">仮定の式を「1つの項 ＝ …」に直して代入します。</p></div></div>
+      <div class="choices" id="ch_f2b"><button class="choice-btn" onclick="pickChoice('f2b',this,0)">① 仮定の式を1つの項について解いて代入する</button><button class="choice-btn" onclick="pickChoice('f2b',this,1)">② すべての項を展開する</button><button class="choice-btn" onclick="pickChoice('f2b',this,2)">③ $n=2$ のときも確かめる</button><button class="choice-btn" onclick="pickChoice('f2b',this,3)">④ 両辺を2乗する</button></div>
+      <button class="judge-btn" id="jb_f2b" onclick="judgeQ('f2b',0,'仮定から1つの項を他で表して代入すると、全体が倍数の形にまとまります ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f2b"></div>
+      <button class="retry-btn" onclick="retryQ('f2b','ht_f2b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+</div><!-- /page-ex1 -->
+
+<!-- ===== pr1 ===== -->
+<div class="page" id="page-pr1">
+<div class="progress-bar"><div class="progress-fill fill-pr" style="width:40%"></div></div>
+<div class="card">
+  <div class="card-title">練習問題① 等式・倍数の証明</div>
+  <div class="prob-box"><div class="prob-num">問題 1</div>
+    <p style="font-size:14px">$1\cdot2+2\cdot3+\cdots+n(n+1)=\dfrac{n(n+1)(n+2)}{3}$ を証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">[Ⅰ] $n=1$：左辺 $2$、右辺 $\dfrac{1\cdot2\cdot3}{3}=2$<br>[Ⅱ] $n=k$ で成り立つと仮定。両辺に $(k+1)(k+2)$ をたすと<br>$\dfrac{k(k+1)(k+2)}{3}+(k+1)(k+2)=\dfrac{(k+1)(k+2)(k+3)}{3}$<br>よって $n=k+1$ でも成り立つ</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 2</div>
+    <p style="font-size:14px">$1+2+2^2+\cdots+2^{n-1}=2^n-1$ を証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">[Ⅰ] $n=1$：左辺 $1$、右辺 $2-1=1$<br>[Ⅱ] 仮定の両辺に $2^k$ をたすと $2^k-1+2^k=2^{k+1}-1$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 3</div>
+    <p style="font-size:14px">$7^n-1$ は6の倍数であることを証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">[Ⅰ] $7-1=6$<br>[Ⅱ] $7^k-1=6m$ とおくと $7^{k+1}-1=7(6m+1)-1=6(7m+1)$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 4</div>
+    <p style="font-size:14px">すべての自然数 $n$ に対して、$2^{n-1}+3^{3n-2}+7^{n-1}$ が5の倍数であることを証明しなさい。（徳島大）</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">[Ⅰ] $n=1$：$1+3+1=5$<br>[Ⅱ] $2^{k-1}=5m-3^{3k-2}-7^{k-1}$ を $2^k+3^{3k+1}+7^k=2\cdot2^{k-1}+27\cdot3^{3k-2}+7\cdot7^{k-1}$ に代入すると $5(2m+5\cdot3^{3k-2}+7^{k-1})$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 5</div>
+    <p style="font-size:14px">$1^3+2^3+\cdots+n^3=\left\{\dfrac{1}{2}n(n+1)\right\}^2$、$2^n\geqq n+1$ を証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">前者：$\dfrac14k^2(k+1)^2+(k+1)^3=\dfrac14(k+1)^2(k+2)^2$<br>後者：[Ⅰ] $2\geqq2$　[Ⅱ] $2^{k+1}\geqq2k+2\geqq k+2$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 6</div>
+    <p style="font-size:14px">$\dfrac{1}{1\cdot2}+\dfrac{1}{2\cdot3}+\cdots+\dfrac{1}{n(n+1)}=\dfrac{n}{n+1}$ を証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">[Ⅰ] $\dfrac12=\dfrac12$　[Ⅱ] $\dfrac{k}{k+1}+\dfrac{1}{(k+1)(k+2)}=\dfrac{(k+1)^2}{(k+1)(k+2)}=\dfrac{k+1}{k+2}$</p></div>
+  </div>
+</div>
+</div><!-- /page-pr1 -->
+
+<!-- ===== cf1 ===== -->
+<div class="page" id="page-cf1">
+<div class="progress-bar"><div class="progress-fill fill-cf" style="width:50%"></div></div>
+<div class="card">
+  <div class="card-title">確認テスト① 数学的帰納法の基本</div>
+  <p style="font-size:13px;color:#555;margin-bottom:12px">2問に挑戦しましょう。</p>
+  <div class="mini-q">
+    <div class="q-text">【Q1】数学的帰納法の[Ⅱ]で示すことはどれですか？</div>
+    <ul class="choice-list"><li><button onclick="mAns('q1cf1',0,false,'q1cf1-fb')">① $n=1$ で成り立つ</button></li><li><button onclick="mAns('q1cf1',1,true,'q1cf1-fb')">② $n=k$ で成り立つと仮定すると $n=k+1$ でも成り立つ</button></li><li><button onclick="mAns('q1cf1',2,false,'q1cf1-fb')">③ $n=k+1$ で成り立つと仮定すると $n=k$ でも成り立つ</button></li><li><button onclick="mAns('q1cf1',3,false,'q1cf1-fb')">④ $n=2$ で成り立つ</button></li></ul>
+    <div id="q1cf1-fb" class="mini-fb" data-correct="1" data-ok="[Ⅱ]は「前が成り立てば次も成り立つ」ことを示します ✅" data-ng0="[Ⅱ]は「$n=k$ で成り立つ → $n=k+1$ でも成り立つ」です。" data-ng2="[Ⅱ]は「$n=k$ で成り立つ → $n=k+1$ でも成り立つ」です。" data-ng3="[Ⅱ]は「$n=k$ で成り立つ → $n=k+1$ でも成り立つ」です。"></div>
+    <button class="reset-btn" onclick="mReset('q1cf1')">もう一度</button>
+  </div>
+  <hr style="border:none;border-top:1px solid #eee;margin:16px 0">
+  <div class="mini-q">
+    <div class="q-text">【Q2】$1+3+\cdots+(2n-1)=n^2$ の[Ⅱ]で、仮定の両辺にたす項はどれですか？</div>
+    <ul class="choice-list"><li><button onclick="mAns('q2cf1',0,false,'q2cf1-fb')">① $2k-1$</button></li><li><button onclick="mAns('q2cf1',1,false,'q2cf1-fb')">② $2k$</button></li><li><button onclick="mAns('q2cf1',2,true,'q2cf1-fb')">③ $2k+1$</button></li><li><button onclick="mAns('q2cf1',3,false,'q2cf1-fb')">④ $k+1$</button></li></ul>
+    <div id="q2cf1-fb" class="mini-fb" data-correct="2" data-ok="$2n-1$ に $n=k+1$ を入れると $2k+1$ です ✅" data-ng0="次の項は、$2n-1$ の $n$ に $k+1$ を入れたものです。" data-ng1="次の項は、$2n-1$ の $n$ に $k+1$ を入れたものです。" data-ng3="次の項は、$2n-1$ の $n$ に $k+1$ を入れたものです。"></div>
+    <button class="reset-btn" onclick="mReset('q2cf1')">もう一度</button>
+  </div>
+</div>
+</div><!-- /page-cf1 -->
+
+<!-- ===== ex2 ===== -->
+<div class="page" id="page-ex2">
+<div class="progress-bar"><div class="progress-fill fill-ex" style="width:75%"></div></div>
+
+<div class="card">
+  <div class="card-title">① 不等式の証明と「$n\geqq3$」のとき</div>
+  <p style="font-size:14px;line-height:1.8">「$n\geqq3$ のとき」のように、1からではなく途中の数から成り立つ式もあります。そのときは<b>[Ⅰ]で $n=3$ のときを確かめ</b>、[Ⅱ]では $k\geqq3$ として進めます。ドミノの1枚目が3枚目から始まるだけです。</p><p style="font-size:14px;line-height:1.8">不等式の[Ⅱ]では、「（$n=k+1$ の左辺）−（$n=k+1$ の右辺）$>0$」を示すのが基本です。仮定の不等式を使って、左辺を<b>小さめにおさえて</b>から比べると見通しがよくなります。</p>
+</div>
+
+<div class="card">
+  <div class="card-title">② 例題③　不等式の証明</div>
+  
+  <div class="ex-box">
+    <div class="ex-label">例題③</div>
+    <p style="font-size:14px">$n\geqq3$ のすべての自然数 $n$ について、$2^n>2n+1$ が成り立つことを証明しなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8"><b>[Ⅰ]</b>　$n=3$ のとき、左辺 $2^3=8$、右辺 $2\cdot3+1=7$ なので成り立ちます。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅱ]</b>　$k\geqq3$ として、$n=k$ のとき $2^k>2k+1$ …① が成り立つと仮定します。$n=k+1$ のときに示したいのは $2^{k+1}>2k+3$ です。</p><p style="font-size:14px;line-height:1.8">①の両辺を2倍すると $2^{k+1}>4k+2$ です。そこで $4k+2$ と $2k+3$ を比べます。</p><div style="text-align:center;margin:8px 0">$$(4k+2)-(2k+3)=2k-1>0\quad(k\geqq3\text{ なので})$$</div><p style="font-size:14px;line-height:1.8">よって $2^{k+1}>4k+2>2k+3$ となり、$n=k+1$ のときも成り立ちます。[Ⅰ]、[Ⅱ]から、$n\geqq3$ のすべての自然数で成り立ちます。</p>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_e3')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_e3">
+    <div class="pq-div">
+      <div class="pq-label">練習 3-A</div>
+      <div class="pq-text">「$n\geqq4$ のとき成り立つ」という不等式を数学的帰納法で証明するとき、[Ⅰ]で確かめるのはどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_e3a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_e3a"><div class="hint-step" id="ht_e3a_1"><div class="hint-step-label">Step 1　出発点</div><p style="font-size:13px;line-height:1.8">ドミノの1枚目は、問題の条件の最小の $n$ です。</p></div></div>
+      <div class="choices" id="ch_e3a"><button class="choice-btn" onclick="pickChoice('e3a',this,0)">① $n=1$</button><button class="choice-btn" onclick="pickChoice('e3a',this,1)">② $n=2$</button><button class="choice-btn" onclick="pickChoice('e3a',this,2)">③ $n=4$</button><button class="choice-btn" onclick="pickChoice('e3a',this,3)">④ $n=k$</button></div>
+      <button class="judge-btn" id="jb_e3a" onclick="judgeQ('e3a',2,'$n\\geqq4$ なので、[Ⅰ]は $n=4$ のときを確かめます ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_e3a"></div>
+      <button class="retry-btn" onclick="retryQ('e3a','ht_e3a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 3-B</div>
+      <div class="pq-text">$n\geqq2$ のとき $3^n>2n+1$ を証明します。仮定 $3^k>2k+1$ の両辺を3倍したあと、示す式はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_e3b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_e3b"><div class="hint-step" id="ht_e3b_1"><div class="hint-step-label">Step 1　3倍する</div><p style="font-size:13px;line-height:1.8">$3^{k+1}>6k+3$ になります。</p><button class="hint-next-btn" onclick="nextHint('ht_e3b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_e3b_2"><div class="hint-step-label">Step 2　ゴールと比べる</div><p style="font-size:13px;line-height:1.8">目指すのは $3^{k+1}>2(k+1)+1=2k+3$ です。$6k+3$ と $2k+3$ の差を考えます。</p></div></div>
+      <div class="choices" id="ch_e3b"><button class="choice-btn" onclick="pickChoice('e3b',this,0)">① $(6k+3)-(2k+3)=4k>0$</button><button class="choice-btn" onclick="pickChoice('e3b',this,1)">② $(6k+3)-(2k+1)=4k+2>0$</button><button class="choice-btn" onclick="pickChoice('e3b',this,2)">③ $3^{k+1}-3^k>0$</button><button class="choice-btn" onclick="pickChoice('e3b',this,3)">④ $6k+3>0$</button></div>
+      <button class="judge-btn" id="jb_e3b" onclick="judgeQ('e3b',0,'$3^{k+1}>6k+3$、$(6k+3)-(2k+3)=4k>0$ なので $3^{k+1}>2k+3$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_e3b"></div>
+      <button class="retry-btn" onclick="retryQ('e3b','ht_e3b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">③ 漸化式と数学的帰納法</div>
+  <p style="font-size:14px;line-height:1.8">漸化式によっては、特性方程式などの解き方が使えないものがあります。そのときは、<b>はじめのいくつかの項を計算して一般項を推測し、その推測が正しいことを数学的帰納法で証明</b>します。</p><p style="font-size:14px;line-height:1.8">推測しただけでは「たまたま最初の数個だけ合っている」かもしれません。だから帰納法で、すべての $n$ で正しいことを確かめる必要があるのです。</p>
+</div>
+
+<div class="card">
+  <div class="card-title">④ 例題④　推測して帰納法で証明する</div>
+  
+  <div class="ex-box">
+    <div class="ex-label">例題④</div>
+    <p style="font-size:14px">$a_1=\dfrac{1}{2},\ a_{n+1}=\dfrac{1}{2-a_n}$ で定められる数列 $\{a_n\}$ の一般項を推測し、数学的帰納法で証明しなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">$a_2=\dfrac{1}{2-\frac{1}{2}}=\dfrac{2}{3}$、$a_3=\dfrac{1}{2-\frac{2}{3}}=\dfrac{3}{4}$ です。分母が分子より1大きいので、$a_n=\dfrac{n}{n+1}$ と推測できます。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅰ]</b>　$n=1$ のとき $a_1=\dfrac{1}{2}$ なので成り立ちます。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅱ]</b>　$n=k$ のとき $a_k=\dfrac{k}{k+1}$ と仮定します。漸化式に代入すると</p><div style="text-align:center;margin:8px 0">$$a_{k+1}=\frac{1}{2-\frac{k}{k+1}}=\frac{1}{\frac{2(k+1)-k}{k+1}}=\frac{k+1}{k+2}$$</div><p style="font-size:14px;line-height:1.8">これは $\dfrac{n}{n+1}$ に $n=k+1$ を入れた形なので、$n=k+1$ のときも成り立ちます。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$a_n=\dfrac{n}{n+1}$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_e4')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_e4">
+    <div class="pq-div">
+      <div class="pq-label">練習 4-A</div>
+      <div class="pq-text">$a_1=1,\ a_{n+1}=\dfrac{a_n}{a_n+1}$ のとき、$a_2,\ a_3$ から推測できる一般項はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_e4a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_e4a"><div class="hint-step" id="ht_e4a_1"><div class="hint-step-label">Step 1　計算</div><p style="font-size:13px;line-height:1.8">$a_2=\dfrac{1}{2}$、$a_3=\dfrac{\frac{1}{2}}{\frac{3}{2}}=\dfrac{1}{3}$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_e4a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_e4a_2"><div class="hint-step-label">Step 2　推測</div><p style="font-size:13px;line-height:1.8">$1,\ \dfrac{1}{2},\ \dfrac{1}{3}$ と並びます。</p></div></div>
+      <div class="choices" id="ch_e4a"><button class="choice-btn" onclick="pickChoice('e4a',this,0)">① $\dfrac{1}{n}$</button><button class="choice-btn" onclick="pickChoice('e4a',this,1)">② $\dfrac{1}{n+1}$</button><button class="choice-btn" onclick="pickChoice('e4a',this,2)">③ $\dfrac{n}{n+1}$</button><button class="choice-btn" onclick="pickChoice('e4a',this,3)">④ $\dfrac{1}{2^{n-1}}$</button></div>
+      <button class="judge-btn" id="jb_e4a" onclick="judgeQ('e4a',0,'$a_n=\\dfrac{1}{n}$ と推測できます ✅<br>（$a_{k+1}=\\dfrac{\\frac1k}{\\frac1k+1}=\\dfrac{1}{k+1}$ で証明できます）')" disabled>判定する</button>
+      <div class="judge-result" id="jr_e4a"></div>
+      <button class="retry-btn" onclick="retryQ('e4a','ht_e4a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 4-B</div>
+      <div class="pq-text">例題④の[Ⅱ]で、$\dfrac{1}{2-\frac{k}{k+1}}$ を計算した結果はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_e4b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_e4b"><div class="hint-step" id="ht_e4b_1"><div class="hint-step-label">Step 1　分母を通分</div><p style="font-size:13px;line-height:1.8">$2-\dfrac{k}{k+1}=\dfrac{2(k+1)-k}{k+1}=\dfrac{k+2}{k+1}$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_e4b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_e4b_2"><div class="hint-step-label">Step 2　逆数</div><p style="font-size:13px;line-height:1.8">1をこれでわると、逆数になります。</p></div></div>
+      <div class="choices" id="ch_e4b"><button class="choice-btn" onclick="pickChoice('e4b',this,0)">① $\dfrac{k+1}{k+2}$</button><button class="choice-btn" onclick="pickChoice('e4b',this,1)">② $\dfrac{k+2}{k+1}$</button><button class="choice-btn" onclick="pickChoice('e4b',this,2)">③ $\dfrac{k}{k+1}$</button><button class="choice-btn" onclick="pickChoice('e4b',this,3)">④ $\dfrac{1}{k+2}$</button></div>
+      <button class="judge-btn" id="jb_e4b" onclick="judgeQ('e4b',0,'分母は $\\dfrac{k+2}{k+1}$ なので、逆数をとって $\\dfrac{k+1}{k+2}$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_e4b"></div>
+      <button class="retry-btn" onclick="retryQ('e4b','ht_e4b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="card">
+  <div class="card-title">★ 追加問題　例題⑤　分数の和の不等式</div>
+  <div class="point-box"><div class="pt-title">💡 「左辺に1項たす」→「右辺と比べる」</div><p style="font-size:14px;line-height:1.8">$n=k+1$ の左辺を作るために、仮定の両辺に次の項をたします。すると右辺は目指す形と少しちがう式になるので、<b>引き算して0より大きいことを示し</b>、つなげます。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑤</div>
+    <p style="font-size:14px">$n$ が自然数のとき、$1+\dfrac{1}{2}+\dfrac{1}{3}+\cdots+\dfrac{1}{n}\geqq\dfrac{2n}{n+1}$ が成り立つことを証明しなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8"><b>[Ⅰ]</b>　$n=1$ のとき、左辺 $=1$、右辺 $=\dfrac{2}{2}=1$ なので成り立ちます。</p><p style="font-size:14px;line-height:1.8"><b>[Ⅱ]</b>　$1+\dfrac{1}{2}+\cdots+\dfrac{1}{k}\geqq\dfrac{2k}{k+1}$ …① と仮定します。両辺に $\dfrac{1}{k+1}$ をたすと、左辺は $n=k+1$ の左辺になります。</p><div style="text-align:center;margin:8px 0">$$1+\frac{1}{2}+\cdots+\frac{1}{k+1}\geqq\frac{2k}{k+1}+\frac{1}{k+1}=\frac{2k+1}{k+1}$$</div><p style="font-size:14px;line-height:1.8">目指すのは右辺 $\dfrac{2(k+1)}{k+2}$ です。そこで、$\dfrac{2k+1}{k+1}$ がそれ以上であることを、引き算で確かめます。</p><div style="text-align:center;margin:8px 0">$$\frac{2k+1}{k+1}-\frac{2(k+1)}{k+2}=\frac{(2k+1)(k+2)-2(k+1)^2}{(k+1)(k+2)}=\frac{k}{(k+1)(k+2)}>0$$</div><p style="font-size:14px;line-height:1.8">よって $1+\cdots+\dfrac{1}{k+1}\geqq\dfrac{2k+1}{k+1}>\dfrac{2(k+1)}{k+2}$ となり、$n=k+1$ でも成り立ちます。</p>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_f3')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_f3">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">例題⑤の差 $\dfrac{2k+1}{k+1}-\dfrac{2(k+1)}{k+2}$ の分子 $(2k+1)(k+2)-2(k+1)^2$ を計算するといくつですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f3a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f3a"><div class="hint-step" id="ht_f3a_1"><div class="hint-step-label">Step 1　展開</div><p style="font-size:13px;line-height:1.8">$(2k+1)(k+2)=2k^2+5k+2$、$2(k+1)^2=2k^2+4k+2$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_f3a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f3a_2"><div class="hint-step-label">Step 2　引く</div><p style="font-size:13px;line-height:1.8">2つを引きます。</p></div></div>
+      <div class="choices" id="ch_f3a"><button class="choice-btn" onclick="pickChoice('f3a',this,0)">① $k$</button><button class="choice-btn" onclick="pickChoice('f3a',this,1)">② $k+1$</button><button class="choice-btn" onclick="pickChoice('f3a',this,2)">③ $-k$</button><button class="choice-btn" onclick="pickChoice('f3a',this,3)">④ $2k+1$</button></div>
+      <button class="judge-btn" id="jb_f3a" onclick="judgeQ('f3a',0,'$2k^2+5k+2-(2k^2+4k+2)=k$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f3a"></div>
+      <button class="retry-btn" onclick="retryQ('f3a','ht_f3a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$\dfrac{1}{1^2}+\dfrac{1}{2^2}+\cdots+\dfrac{1}{n^2}\leqq2-\dfrac{1}{n}$ の[Ⅱ]で、最後に示す不等式はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f3b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f3b"><div class="hint-step" id="ht_f3b_1"><div class="hint-step-label">Step 1　仮定に $\dfrac{1}{(k+1)^2}$ をたす</div><p style="font-size:13px;line-height:1.8">左辺 $\leqq2-\dfrac{1}{k}+\dfrac{1}{(k+1)^2}$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_f3b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f3b_2"><div class="hint-step-label">Step 2　ゴール</div><p style="font-size:13px;line-height:1.8">これが $2-\dfrac{1}{k+1}$ 以下であればよいので、$\dfrac{1}{(k+1)^2}\leqq\dfrac{1}{k}-\dfrac{1}{k+1}=\dfrac{1}{k(k+1)}$ を示します。</p></div></div>
+      <div class="choices" id="ch_f3b"><button class="choice-btn" onclick="pickChoice('f3b',this,0)">① $\dfrac{1}{(k+1)^2}\leqq\dfrac{1}{k(k+1)}$</button><button class="choice-btn" onclick="pickChoice('f3b',this,1)">② $\dfrac{1}{(k+1)^2}\geqq\dfrac{1}{k(k+1)}$</button><button class="choice-btn" onclick="pickChoice('f3b',this,2)">③ $\dfrac{1}{k^2}\leqq\dfrac{1}{k}$</button><button class="choice-btn" onclick="pickChoice('f3b',this,3)">④ $2-\dfrac{1}{k}\leqq2$</button></div>
+      <button class="judge-btn" id="jb_f3b" onclick="judgeQ('f3b',0,'$k(k+1)<(k+1)^2$ なので $\\dfrac{1}{(k+1)^2}<\\dfrac{1}{k(k+1)}$。よって成り立ちます ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f3b"></div>
+      <button class="retry-btn" onclick="retryQ('f3b','ht_f3b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">★ 追加問題　例題⑥　一般項を推定して証明する</div>
+  <div class="point-box"><div class="pt-title">💡 推定のコツ</div><p style="font-size:14px;line-height:1.8">分数の数列は、<b>分母がそろうように書きかえる</b>と規則が見えやすくなります。$1$ を $\dfrac{1}{1}$、$-1$ を $-\dfrac{2}{2}$ のように書くのがポイントです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑥</div>
+    <p style="font-size:14px">$a_1=1,\ a_{n+1}=\dfrac{4-a_n}{3-a_n}$ で表される数列について、(1) $a_2,\ a_3,\ a_4$ を求めなさい。(2) 一般項を推定しなさい。(3) (2)の推定が正しいことを数学的帰納法で示しなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">(1) 漸化式に順に代入します。$a_2=\dfrac{4-1}{3-1}=\dfrac{3}{2}$、$a_3=\dfrac{4-\frac32}{3-\frac32}=\dfrac{5}{3}$、$a_4=\dfrac{4-\frac53}{3-\frac53}=\dfrac{7}{4}$ です。</p><p style="font-size:14px;line-height:1.8">(2) $a_1=\dfrac{1}{1}$ と書くと、$\dfrac{1}{1},\ \dfrac{3}{2},\ \dfrac{5}{3},\ \dfrac{7}{4}$ と並びます。分母は $1,2,3,4$（$n$）、分子は $1,3,5,7$（$2n-1$）なので、$a_n=\dfrac{2n-1}{n}$ と推定できます。</p><p style="font-size:14px;line-height:1.8">(3) [Ⅰ] $a_1=1$ で成り立ちます。[Ⅱ] $a_k=\dfrac{2k-1}{k}$ と仮定すると、分母・分子に $k$ をかけて</p><div style="text-align:center;margin:8px 0">$$a_{k+1}=\frac{4-\frac{2k-1}{k}}{3-\frac{2k-1}{k}}=\frac{4k-(2k-1)}{3k-(2k-1)}=\frac{2k+1}{k+1}=\frac{2(k+1)-1}{k+1}$$</div><p style="font-size:14px;line-height:1.8">となり、$n=k+1$ でも成り立ちます。</p>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_f4')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_f4">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$a_1=-1,\ a_{n+1}=\dfrac{5a_n+9}{-a_n+11}$ のとき、$a_2,\ a_3,\ a_4$ はどれですか？（県立広島大）</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f4a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f4a"><div class="hint-step" id="ht_f4a_1"><div class="hint-step-label">Step 1　$a_2$</div><p style="font-size:13px;line-height:1.8">$\dfrac{-5+9}{1+11}=\dfrac{4}{12}=\dfrac{1}{3}$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_f4a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f4a_2"><div class="hint-step-label">Step 2　$a_3,\ a_4$</div><p style="font-size:13px;line-height:1.8">$a_3=\dfrac{\frac53+9}{-\frac13+11}=\dfrac{\frac{32}{3}}{\frac{32}{3}}$、$a_4=\dfrac{5+9}{-1+11}$ です。</p></div></div>
+      <div class="choices" id="ch_f4a"><button class="choice-btn" onclick="pickChoice('f4a',this,0)">① $\dfrac{1}{3},\ 1,\ \dfrac{7}{5}$</button><button class="choice-btn" onclick="pickChoice('f4a',this,1)">② $\dfrac{1}{3},\ \dfrac{2}{3},\ 1$</button><button class="choice-btn" onclick="pickChoice('f4a',this,2)">③ $\dfrac{1}{2},\ 1,\ \dfrac{3}{2}$</button><button class="choice-btn" onclick="pickChoice('f4a',this,3)">④ $\dfrac{1}{3},\ 1,\ \dfrac{5}{3}$</button></div>
+      <button class="judge-btn" id="jb_f4a" onclick="judgeQ('f4a',0,'$a_2=\\dfrac13$、$a_3=1$、$a_4=\\dfrac{14}{10}=\\dfrac75$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f4a"></div>
+      <button class="retry-btn" onclick="retryQ('f4a','ht_f4a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">練習★-Aの数列 $-1,\ \dfrac{1}{3},\ 1,\ \dfrac{7}{5},\ \ldots$ の一般項の推定はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f4b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f4b"><div class="hint-step" id="ht_f4b_1"><div class="hint-step-label">Step 1　分母をそろえる</div><p style="font-size:13px;line-height:1.8">$-\dfrac{2}{2},\ \dfrac{1}{3},\ \dfrac{4}{4},\ \dfrac{7}{5}$ と書きかえると、分母は $n+1$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_f4b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f4b_2"><div class="hint-step-label">Step 2　分子</div><p style="font-size:13px;line-height:1.8">分子は $-2,\ 1,\ 4,\ 7$ で、公差3の等差数列です。</p></div></div>
+      <div class="choices" id="ch_f4b"><button class="choice-btn" onclick="pickChoice('f4b',this,0)">① $\dfrac{3n-5}{n+1}$</button><button class="choice-btn" onclick="pickChoice('f4b',this,1)">② $\dfrac{3n-4}{n+1}$</button><button class="choice-btn" onclick="pickChoice('f4b',this,2)">③ $\dfrac{2n-3}{n}$</button><button class="choice-btn" onclick="pickChoice('f4b',this,3)">④ $\dfrac{3n-5}{n+2}$</button></div>
+      <button class="judge-btn" id="jb_f4b" onclick="judgeQ('f4b',0,'$a_n=\\dfrac{3n-5}{n+1}$ ✅<br>[Ⅱ]では $a_{k+1}=\\dfrac{24k-16}{8k+16}=\\dfrac{3k-2}{k+2}$ となり成り立ちます')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f4b"></div>
+      <button class="retry-btn" onclick="retryQ('f4b','ht_f4b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">★ 追加問題　例題⑦　数列の応用（格子点の個数）</div>
+  <div class="point-box"><div class="pt-title">💡 1つの文字を固定して数える</div><p style="font-size:14px;line-height:1.8">点の個数は、<b>$y$ の値を1つ決めて、そのときの $x$ の個数を数え</b>、最後にΣでたします。直線 $y=k$ の上にある点を、1列ずつ数えるイメージです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">座標平面上で、$x,\ y$ が0以上の整数である点 $(x,\ y)$ を考えます。$n$ は自然数とします。(1) $x+y\leqq n$ をみたす点の個数　(2) $\dfrac{x}{2}+y\leqq n$ をみたす点の個数を、$n$ で表しなさい。（中央大）</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">(1) $y$ の値で分けて数えます。$y=k$（$k=0,1,\ldots,n$）のとき、$x\leqq n-k$ なので $x=0,1,\ldots,n-k$ の $n-k+1$ 個です。</p><div style="text-align:center;margin:8px 0">$$\sum_{k=0}^{n}(n-k+1)=(n+1)+n+\cdots+1=\frac{(n+1)(n+2)}{2}$$</div><p style="font-size:14px;line-height:1.8">(2) $\dfrac{x}{2}+y\leqq n$ は $x\leqq2n-2y$ です。$y=k$ のとき $x=0,1,\ldots,2n-2k$ の $2n-2k+1$ 個です。</p><div style="text-align:center;margin:8px 0">$$\sum_{k=0}^{n}(2n-2k+1)=(2n+1)+(2n-1)+\cdots+1=(n+1)^2$$</div><p style="font-size:14px;line-height:1.8">奇数を $1$ から $2n+1$ まで $n+1$ 個たした和なので $(n+1)^2$ になります。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">(1) $\dfrac{(n+1)(n+2)}{2}$ 個　(2) $(n+1)^2$ 個</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_f5')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_f5">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$x,\ y$ が0以上の整数で $x+y\leqq3$ をみたす点 $(x,\ y)$ は何個ですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f5a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f5a"><div class="hint-step" id="ht_f5a_1"><div class="hint-step-label">Step 1　$y$ で分ける</div><p style="font-size:13px;line-height:1.8">$y=0$ のとき4個、$y=1$ のとき3個、$y=2$ のとき2個、$y=3$ のとき1個です。</p></div></div>
+      <div class="choices" id="ch_f5a"><button class="choice-btn" onclick="pickChoice('f5a',this,0)">① $9$ 個</button><button class="choice-btn" onclick="pickChoice('f5a',this,1)">② $10$ 個</button><button class="choice-btn" onclick="pickChoice('f5a',this,2)">③ $12$ 個</button><button class="choice-btn" onclick="pickChoice('f5a',this,3)">④ $16$ 個</button></div>
+      <button class="judge-btn" id="jb_f5a" onclick="judgeQ('f5a',1,'$4+3+2+1=10$ 個 ✅（$\\dfrac{4\\cdot5}{2}=10$）')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f5a"></div>
+      <button class="retry-btn" onclick="retryQ('f5a','ht_f5a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$\dfrac{x}{2}+y\leqq n$ で $y=k$ のとき、$x$ は何個ありますか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f5b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f5b"><div class="hint-step" id="ht_f5b_1"><div class="hint-step-label">Step 1　不等式を直す</div><p style="font-size:13px;line-height:1.8">両辺を2倍して $x\leqq2n-2k$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_f5b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f5b_2"><div class="hint-step-label">Step 2　0から数える</div><p style="font-size:13px;line-height:1.8">$0$ から $2n-2k$ までの整数の個数です。</p></div></div>
+      <div class="choices" id="ch_f5b"><button class="choice-btn" onclick="pickChoice('f5b',this,0)">① $2n-2k+1$ 個</button><button class="choice-btn" onclick="pickChoice('f5b',this,1)">② $2n-2k$ 個</button><button class="choice-btn" onclick="pickChoice('f5b',this,2)">③ $n-k+1$ 個</button><button class="choice-btn" onclick="pickChoice('f5b',this,3)">④ $2n-k$ 個</button></div>
+      <button class="judge-btn" id="jb_f5b" onclick="judgeQ('f5b',0,'$0,1,\\ldots,2n-2k$ なので $2n-2k+1$ 個 ✅（0も数えるので1をたします）')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f5b"></div>
+      <button class="retry-btn" onclick="retryQ('f5b','ht_f5b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">★ 追加問題　例題⑧　数列の応用（確率と漸化式）</div>
+  <div class="point-box"><div class="pt-title">💡 確率の漸化式は「1回前」から考える</div><p style="font-size:14px;line-height:1.8">「$n$ 回目にAにいる」場合を、<b>$n-1$ 回目にどこにいたか</b>で分けて考えると、$a_n$ と $a_{n-1}$ の関係（漸化式）が作れます。あとは $a_{n+1}=pa_n+q$ 型の解き方で一般項が求まります。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑧</div>
+    <p style="font-size:14px">△ABCの頂点A、B、Cは反時計回りに並んでいます。点Pはいずれかの頂点にあり、1枚の硬貨を1回投げるごとに、表が出れば時計回りに、裏が出れば反時計回りにとなりの頂点へ移動します。Pは最初Aにあります。硬貨を $n$ 回投げたとき、PがAにある確率を $a_n$ とします。(1) $n\geqq2$ に対し $a_n$ を $a_{n-1}$ で表しなさい。(2) $a_n$ を求めなさい。（大阪市大）</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">(1) $n$ 回目のあとにAにいるのは、$n-1$ 回目のあとに<b>A以外</b>（BかC）にいて、そこからAへ動く場合だけです。Aにいたら、必ずとなりへ動くので、Aにとどまることはありません。</p><p style="font-size:14px;line-height:1.8">$n-1$ 回目のあとA以外にいる確率は $1-a_{n-1}$ です。B（またはC）からAへは、硬貨の表・裏のどちらか一方で動くので確率 $\dfrac{1}{2}$ です。</p><div style="text-align:center;margin:8px 0">$$a_n=\frac{1}{2}(1-a_{n-1})=-\frac{1}{2}a_{n-1}+\frac{1}{2}$$</div><p style="font-size:14px;line-height:1.8">(2) 特性方程式 $c=-\dfrac{1}{2}c+\dfrac{1}{2}$ より $c=\dfrac{1}{3}$ なので、$a_n-\dfrac{1}{3}=-\dfrac{1}{2}\left(a_{n-1}-\dfrac{1}{3}\right)$ です。1回投げるとAから必ず離れるので $a_1=0$、初項は $a_1-\dfrac{1}{3}=-\dfrac{1}{3}$ です。</p><div style="text-align:center;margin:8px 0">$$a_n=\frac{1}{3}-\frac{1}{3}\left(-\frac{1}{2}\right)^{n-1}$$</div><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">(1) $a_n=-\dfrac{1}{2}a_{n-1}+\dfrac{1}{2}$　(2) $a_n=\dfrac{1}{3}-\dfrac{1}{3}\left(-\dfrac{1}{2}\right)^{n-1}$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_f6')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_f6">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">例題⑧で、硬貨を2回投げたあとPがAにいる確率 $a_2$ はいくつですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f6a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f6a"><div class="hint-step" id="ht_f6a_1"><div class="hint-step-label">Step 1　1回目</div><p style="font-size:13px;line-height:1.8">1回目でPは必ずBかCに動きます。</p><button class="hint-next-btn" onclick="nextHint('ht_f6a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f6a_2"><div class="hint-step-label">Step 2　2回目</div><p style="font-size:13px;line-height:1.8">BまたはCから、Aにもどる向きの面が出る確率は $\dfrac12$ です。</p></div></div>
+      <div class="choices" id="ch_f6a"><button class="choice-btn" onclick="pickChoice('f6a',this,0)">① $0$</button><button class="choice-btn" onclick="pickChoice('f6a',this,1)">② $\dfrac{1}{4}$</button><button class="choice-btn" onclick="pickChoice('f6a',this,2)">③ $\dfrac{1}{2}$</button><button class="choice-btn" onclick="pickChoice('f6a',this,3)">④ $\dfrac{1}{3}$</button></div>
+      <button class="judge-btn" id="jb_f6a" onclick="judgeQ('f6a',2,'$a_2=\\dfrac12(1-a_1)=\\dfrac12(1-0)=\\dfrac12$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f6a"></div>
+      <button class="retry-btn" onclick="retryQ('f6a','ht_f6a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$a_n$ は $n$ が大きくなると、どの値に近づきますか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_f6b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_f6b"><div class="hint-step" id="ht_f6b_1"><div class="hint-step-label">Step 1　式を見る</div><p style="font-size:13px;line-height:1.8">$a_n=\dfrac{1}{3}-\dfrac{1}{3}\left(-\dfrac{1}{2}\right)^{n-1}$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_f6b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_f6b_2"><div class="hint-step-label">Step 2　小さくなる部分</div><p style="font-size:13px;line-height:1.8">$\left(-\dfrac12\right)^{n-1}$ は0に近づきます。</p></div></div>
+      <div class="choices" id="ch_f6b"><button class="choice-btn" onclick="pickChoice('f6b',this,0)">① $0$</button><button class="choice-btn" onclick="pickChoice('f6b',this,1)">② $\dfrac{1}{3}$</button><button class="choice-btn" onclick="pickChoice('f6b',this,2)">③ $\dfrac{1}{2}$</button><button class="choice-btn" onclick="pickChoice('f6b',this,3)">④ $1$</button></div>
+      <button class="judge-btn" id="jb_f6b" onclick="judgeQ('f6b',1,'$\\left(-\\dfrac12\\right)^{n-1}\\to0$ なので $\\dfrac13$ に近づきます ✅（3つの頂点に同じくらいの確率でいる、ということです）')" disabled>判定する</button>
+      <div class="judge-result" id="jr_f6b"></div>
+      <button class="retry-btn" onclick="retryQ('f6b','ht_f6b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+</div><!-- /page-ex2 -->
+
+<!-- ===== pr2 ===== -->
+<div class="page" id="page-pr2">
+<div class="progress-bar"><div class="progress-fill fill-pr" style="width:85%"></div></div>
+<div class="card">
+  <div class="card-title">練習問題② 不等式・漸化式と帰納法</div>
+  <div class="prob-box"><div class="prob-num">問題 1</div>
+    <p style="font-size:14px">$n\geqq5$ のとき $2^n>n^2$ を証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">[Ⅰ] $n=5$：$32>25$<br>[Ⅱ] $2^k>k^2$（$k\geqq5$）と仮定。$2^{k+1}>2k^2$<br>$2k^2-(k+1)^2=k^2-2k-1=(k-1)^2-2>0$（$k\geqq5$）<br>よって $2^{k+1}>(k+1)^2$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 2</div>
+    <p style="font-size:14px">$a_1=1,\ a_{n+1}=\dfrac{a_n}{2a_n+1}$ の一般項を推測し、証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$a_2=\dfrac{1}{3}$、$a_3=\dfrac{1}{5}$ より $a_n=\dfrac{1}{2n-1}$ と推測<br>[Ⅱ] $a_{k+1}=\dfrac{\frac{1}{2k-1}}{\frac{2}{2k-1}+1}=\dfrac{1}{2k+1}$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 3</div>
+    <p style="font-size:14px">$\dfrac{1}{1^2}+\dfrac{1}{2^2}+\cdots+\dfrac{1}{n^2}\leqq2-\dfrac{1}{n}$ を証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">[Ⅰ] $1\leqq1$<br>[Ⅱ] 左辺 $\leqq2-\dfrac1k+\dfrac{1}{(k+1)^2}$。$\left(2-\dfrac{1}{k+1}\right)-\left(2-\dfrac1k+\dfrac{1}{(k+1)^2}\right)=\dfrac{1}{k(k+1)}-\dfrac{1}{(k+1)^2}=\dfrac{1}{k(k+1)^2}>0$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 4</div>
+    <p style="font-size:14px">$a_1=-1,\ a_{n+1}=\dfrac{5a_n+9}{-a_n+11}$ の一般項を推定し、数学的帰納法で証明しなさい。（県立広島大）</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$a_2=\dfrac13,\ a_3=1,\ a_4=\dfrac75$ より $a_n=\dfrac{3n-5}{n+1}$<br>[Ⅱ] $a_{k+1}=\dfrac{5(3k-5)+9(k+1)}{-(3k-5)+11(k+1)}=\dfrac{24k-16}{8k+16}=\dfrac{3k-2}{k+2}$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 5</div>
+    <p style="font-size:14px">$b$ を正の定数とします。$a_1=b,\ (a_n+1)a_{n+1}=ba_n$ である数列の一般項を推定し、証明しなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$a_2=\dfrac{b^2}{b+1}$、$a_3=\dfrac{b^3}{b^2+b+1}$ より $a_n=\dfrac{b^n}{1+b+\cdots+b^{n-1}}$ と推定<br>[Ⅱ] $S_k=1+\cdots+b^{k-1}$ とすると $a_{k+1}=\dfrac{b\cdot b^k/S_k}{b^k/S_k+1}=\dfrac{b^{k+1}}{b^k+S_k}=\dfrac{b^{k+1}}{S_{k+1}}$<br>（$b\neq1$ なら $\dfrac{b^n(b-1)}{b^n-1}$、$b=1$ なら $\dfrac1n$）</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 6</div>
+    <p style="font-size:14px">(格子点) $x,\ y$ が0以上の整数で $\dfrac{x}{2}+y\leqq n$ をみたす点の個数を求めなさい。（中央大）</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$\displaystyle\sum_{k=0}^{n}(2n-2k+1)=(n+1)^2$ 個</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 7</div>
+    <p style="font-size:14px">例題⑧（大阪市大）で、$a_n$ を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$a_n=\dfrac12(1-a_{n-1})$、$a_1=0$ より $a_n=\dfrac13-\dfrac13\left(-\dfrac12\right)^{n-1}$</p></div>
+  </div>
+</div>
+</div><!-- /page-pr2 -->
+
+<!-- ===== cf2 ===== -->
+<div class="page" id="page-cf2">
+<div class="progress-bar"><div class="progress-fill fill-cf" style="width:100%"></div></div>
+<div class="card">
+  <div class="card-title">確認テスト② 不等式・漸化式と帰納法</div>
+  <p style="font-size:13px;color:#555;margin-bottom:12px">2問に挑戦しましょう。</p>
+  <div class="mini-q">
+    <div class="q-text">【Q1】$n\geqq3$ で成り立つ不等式を証明するとき、[Ⅰ]で確かめるのはどれですか？</div>
+    <ul class="choice-list"><li><button onclick="mAns('q1cf2',0,false,'q1cf2-fb')">① $n=0$</button></li><li><button onclick="mAns('q1cf2',1,false,'q1cf2-fb')">② $n=1$</button></li><li><button onclick="mAns('q1cf2',2,true,'q1cf2-fb')">③ $n=3$</button></li><li><button onclick="mAns('q1cf2',3,false,'q1cf2-fb')">④ $n=k+1$</button></li></ul>
+    <div id="q1cf2-fb" class="mini-fb" data-correct="2" data-ok="条件の最小の数 $n=3$ から始めます ✅" data-ng0="「$n\geqq3$」なので、出発点は $n=3$ です。" data-ng1="「$n\geqq3$」なので、出発点は $n=3$ です。" data-ng3="「$n\geqq3$」なので、出発点は $n=3$ です。"></div>
+    <button class="reset-btn" onclick="mReset('q1cf2')">もう一度</button>
+  </div>
+  <hr style="border:none;border-top:1px solid #eee;margin:16px 0">
+  <div class="mini-q">
+    <div class="q-text">【Q2】$a_1=1,\ a_{n+1}=\dfrac{a_n}{2a_n+1}$ のとき、$a_3$ はいくつですか？</div>
+    <ul class="choice-list"><li><button onclick="mAns('q2cf2',0,false,'q2cf2-fb')">① $\dfrac{1}{2}$</button></li><li><button onclick="mAns('q2cf2',1,false,'q2cf2-fb')">② $\dfrac{1}{3}$</button></li><li><button onclick="mAns('q2cf2',2,false,'q2cf2-fb')">③ $\dfrac{1}{4}$</button></li><li><button onclick="mAns('q2cf2',3,true,'q2cf2-fb')">④ $\dfrac{1}{5}$</button></li></ul>
+    <div id="q2cf2-fb" class="mini-fb" data-correct="3" data-ok="$a_2=\dfrac{1}{3}$、$a_3=\dfrac{\frac13}{\frac23+1}=\dfrac{1}{5}$ ✅" data-ng0="$a_2=\dfrac{1}{3}$ を代入して計算しましょう。" data-ng1="$a_2=\dfrac{1}{3}$ を代入して計算しましょう。" data-ng2="$a_2=\dfrac{1}{3}$ を代入して計算しましょう。"></div>
+    <button class="reset-btn" onclick="mReset('q2cf2')">もう一度</button>
+  </div>
+</div>
+<div class="card" style="background:#e8f5e9;border:1.5px solid #43a047">
+  <p style="font-size:14px;font-weight:700;color:#1b5e20;margin-bottom:4px">🎉 EX3-7 完了！</p>
+  <p style="font-size:13px;color:#2e7d32">数学的帰納法の2ステップで、等式・倍数・不等式・漸化式の推測を証明できるようになりました。</p>
+</div>
+</div><!-- /page-cf2 -->
+
+<script>
+function switchPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active-ex','active-pr','active-cf');});
+  document.getElementById('page-'+id).classList.add('active');
+  var tabs=['ex1','pr1','cf1','ex2','pr2','cf2'];
+  var idx=tabs.indexOf(id);
+  var cls=id.indexOf('ex')===0?'active-ex':id.indexOf('pr')===0?'active-pr':'active-cf';
+  document.querySelectorAll('.tab-btn')[idx].classList.add(cls);
+  window.scrollTo(0,0);
+  if(typeof nekoUpdatePage==='function') nekoUpdatePage(id);
+}
+function toggleExStep(btn){
+  var body=btn.nextElementSibling;
+  var isOpen=body.classList.toggle('open');
+  btn.textContent=isOpen?'▼ 閉じる':'▶ 解き方を見る';
+  if(isOpen&&typeof renderMathInElement!=='undefined') renderMathInElement(body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+}
+function togglePS(btn,id){
+  var el=document.getElementById(id);
+  var isOpen=el.classList.toggle('open');
+  btn.textContent=isOpen?'📝 練習を閉じる ▲':'📝 練習してみよう（2問）';
+  if(isOpen&&typeof renderMathInElement!=='undefined') renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+}
+function openHints(hid){
+  var container=document.getElementById(hid);
+  container.classList.add('open');
+  var btn=container.previousElementSibling;
+  btn.style.display='none';
+  var step1=document.getElementById(hid+'_1');
+  if(step1){step1.classList.add('show');if(typeof renderMathInElement!=='undefined') renderMathInElement(step1,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}
+}
+function nextHint(hid,num){
+  var el=document.getElementById(hid+'_'+num);
+  if(el){el.classList.add('show');if(typeof renderMathInElement!=='undefined') renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}
+}
+var selectedChoice={};
+function pickChoice(qid,btn,idx){
+  selectedChoice[qid]=idx;
+  var btns=document.querySelectorAll('#ch_'+qid+' .choice-btn');
+  btns.forEach(function(b,i){b.style.borderColor=i===idx?'#1976d2':'';b.style.background=i===idx?'#e3f2fd':'#fff';b.style.fontWeight=i===idx?'700':'';});
+  document.getElementById('jb_'+qid).disabled=false;
+}
+function judgeQ(qid,correctIdx,explanation){
+  var chosen=selectedChoice[qid];
+  if(chosen===undefined) return;
+  var btns=document.querySelectorAll('#ch_'+qid+' .choice-btn');
+  btns.forEach(function(b){b.disabled=true;b.style.borderColor='';b.style.background='';b.style.fontWeight='';});
+  btns[correctIdx].classList.add('correct');
+  var isOK=(chosen===correctIdx);
+  if(!isOK) btns[chosen].classList.add('wrong');
+  document.getElementById('jb_'+qid).disabled=true;
+  var jr=document.getElementById('jr_'+qid);
+  if(isOK){jr.className='judge-result show ok';jr.innerHTML='<span class="result-badge badge-ok">✅ 正解！</span><div class="result-exp">'+explanation+'</div>';launchConfetti();}
+  else{jr.className='judge-result show ng';jr.innerHTML='<span class="result-badge badge-ng">❌ 不正解</span><div class="result-exp">'+explanation+'</div>';}
+  if(typeof renderMathInElement!=='undefined') renderMathInElement(jr,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+}
+function retryQ(qid,hid){
+  var btns=document.querySelectorAll('#ch_'+qid+' .choice-btn');
+  btns.forEach(function(b){b.disabled=false;b.classList.remove('correct','wrong');b.style.borderColor='';b.style.background='';b.style.fontWeight='';});
+  delete selectedChoice[qid];
+  document.getElementById('jb_'+qid).disabled=true;
+  var jr=document.getElementById('jr_'+qid);jr.className='judge-result';jr.innerHTML='';
+  if(hid){var c=document.getElementById(hid);c.classList.remove('open');c.querySelectorAll('.hint-step').forEach(function(s){s.classList.remove('show');});var mb=c.previousElementSibling;if(mb&&mb.classList.contains('hint-main-btn'))mb.style.display='';}
+}
+function toggleAns(btn){
+  var body=btn.nextElementSibling;var isOpen=body.classList.toggle('open');
+  btn.textContent=isOpen?'閉じる':'答えを見る';
+  if(isOpen&&typeof renderMathInElement!=='undefined') renderMathInElement(body);
+}
+function mAns(mid,idx,correct,fbId){
+  var fb=document.getElementById(fbId||mid+'-fb');
+  var btns=fb.closest('.mini-q').querySelectorAll('.choice-list button');
+  btns.forEach(function(b){b.disabled=true;});
+  btns[idx].classList.add(correct?'correct':'wrong');
+  var correctIdx=fb.dataset.correct;
+  if(!correct&&correctIdx!==undefined) btns[correctIdx].classList.add('correct');
+  var topMsg=correct?'<span class="fb-badge fb-ok">✅ 正解！</span>':'<span class="fb-badge fb-ng">❌ 不正解</span> '+(fb.dataset['ng'+idx]||'もう一度確認しましょう。');
+  fb.classList.add('show',correct?'ok':'ng-with-ans');
+  fb.innerHTML='<div class="fb-top">'+topMsg+'</div><div class="fb-exp"><span class="fb-exp-label">📝 解説</span>'+(fb.dataset.ok||'')+'</div>';
+  if(typeof renderMathInElement!=='undefined') renderMathInElement(fb,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  if(correct) launchConfetti();
+}
+function mReset(mid){
+  var fb=document.getElementById(mid+'-fb');
+  var btns=fb.closest('.mini-q').querySelectorAll('.choice-list button');
+  btns.forEach(function(b){b.disabled=false;b.classList.remove('correct','wrong');});
+  fb.className='mini-fb';fb.innerHTML='';
+}
+function launchConfetti(){
+  var colors=['#e91e63','#1976d2','#f57c00','#7b5ea7','#43a047','#ffc107','#00bcd4'];
+  var canvas=document.createElement('canvas');
+  canvas.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  document.body.appendChild(canvas);
+  var ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  var particles=[];
+  for(var i=0;i<120;i++){particles.push({x:Math.random()*canvas.width,y:-20,r:Math.random()*6+3,color:colors[Math.floor(Math.random()*colors.length)],speed:Math.random()*4+2,angle:Math.random()*360,spin:(Math.random()-.5)*6,wobble:Math.random()*3});}
+  var frame=0;
+  function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(function(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore();p.y+=p.speed;p.x+=Math.sin(frame*.05+p.wobble)*1.5;p.angle+=p.spin;});frame++;if(frame<120)requestAnimationFrame(draw);else canvas.remove();}
+  draw();
+}
+</script>
+<script>
+window.NEKO_CONFIG={
+  subject:'数学B',chapter:'EX3-7',title:'数学的帰納法',
+  catSrc:'https://api.dicebear.com/7.x/fun-emoji/svg?seed=neko',
+  greeting:'数学的帰納法について何でも聞いてね🐱 ドミノたおしをイメージしよう！',
+  quickBtns:['なぜ仮定してよいの？','[Ⅱ]の変形のコツは？','n≧3のときはどうする？','推測はどうやるの？'],
+  pageMap:{
+    'ex1':'解説①「数学的帰納法のしくみ・等式・倍数の証明」を学習中',
+    'pr1':'練習問題①「等式・倍数の証明」に取り組み中',
+    'cf1':'確認テスト①「数学的帰納法の基本」に取り組み中',
+    'ex2':'解説②「不等式の証明・漸化式と帰納法」を学習中',
+    'pr2':'練習問題②「不等式・漸化式と帰納法」に取り組み中',
+    'cf2':'確認テスト②「不等式・漸化式と帰納法」に取り組み中'
+  }
+};
+</script>
+<script src="neko.js"></script>
+</body>
+</html>

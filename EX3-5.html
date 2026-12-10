@@ -254,6 +254,41 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 </div>
 
 <div class="card">
+  <div class="card-title">★ テキストの型　例題　漸化式から $a_2,\ a_3,\ a_4$ を求める</div>
+  <div class="point-box"><div class="pt-title">💡 漸化式に $n=1,2,3$ を順に入れる</div><p style="font-size:14px;line-height:1.8">漸化式 $a_{n+1}=\cdots$ は、<b>$n$ に数を入れると、その次の項がわかる式</b>です。$n=1$ を入れると $a_2$、$n=2$ を入れると $a_3$ が出ます。</p><p style="font-size:14px;line-height:1.8">右辺に $3^n$ のように $n$ が入っているときは、<b>$n$ の値も忘れずに入れる</b>ことが大切です。$a_n$ の値だけ入れて $n$ を入れ忘れるまちがいが多いからです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題</div>
+    <p style="font-size:14px">$a_1=1,\ a_{n+1}=a_n+2$ で定められる数列について、$a_2,\ a_3,\ a_4$ を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">$n=1$ を入れると $a_2=a_1+2=1+2=3$ です。</p><p style="font-size:14px;line-height:1.8">$n=2$ を入れると $a_3=a_2+2=3+2=5$ です。</p><p style="font-size:14px;line-height:1.8">$n=3$ を入れると $a_4=a_3+2=5+2=7$ です。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$a_2=3,\ a_3=5,\ a_4=7$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g8')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g8">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$a_1=1,\ a_{n+1}=2a_n+3^n$ のとき、$a_3$ はいくつですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g8a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g8a"><div class="hint-step" id="ht_g8a_1"><div class="hint-step-label">Step 1　$n=1$ を入れる</div><p style="font-size:13px;line-height:1.8">$a_2=2a_1+3^1=2+3=5$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g8a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g8a_2"><div class="hint-step-label">Step 2　$n=2$ を入れる</div><p style="font-size:13px;line-height:1.8">$a_3=2a_2+3^2$ です。$3^n$ の $n$ も2にします。</p></div></div>
+      <div class="choices" id="ch_g8a"><button class="choice-btn" onclick="pickChoice('g8a',this,0)">① $13$</button><button class="choice-btn" onclick="pickChoice('g8a',this,1)">② $19$</button><button class="choice-btn" onclick="pickChoice('g8a',this,2)">③ $16$</button><button class="choice-btn" onclick="pickChoice('g8a',this,3)">④ $46$</button></div>
+      <button class="judge-btn" id="jb_g8a" onclick="judgeQ('g8a',1,'$a_2=5$、$a_3=2\\times5+9=19$ ✅（$a_4=2\\times19+27=65$）')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g8a"></div>
+      <button class="retry-btn" onclick="retryQ('g8a','ht_g8a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$a_1=2,\ a_{n+1}=3a_n-1$ のとき、$a_4$ はいくつですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g8b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g8b"><div class="hint-step" id="ht_g8b_1"><div class="hint-step-label">Step 1　順に求める</div><p style="font-size:13px;line-height:1.8">$a_2=3\times2-1=5$、$a_3=3\times5-1=14$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g8b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g8b_2"><div class="hint-step-label">Step 2　もう1回</div><p style="font-size:13px;line-height:1.8">$a_4=3\times14-1$ を計算します。</p></div></div>
+      <div class="choices" id="ch_g8b"><button class="choice-btn" onclick="pickChoice('g8b',this,0)">① $40$</button><button class="choice-btn" onclick="pickChoice('g8b',this,1)">② $41$</button><button class="choice-btn" onclick="pickChoice('g8b',this,2)">③ $42$</button><button class="choice-btn" onclick="pickChoice('g8b',this,3)">④ $43$</button></div>
+      <button class="judge-btn" id="jb_g8b" onclick="judgeQ('g8b',1,'$a_2=5$、$a_3=14$、$a_4=41$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g8b"></div>
+      <button class="retry-btn" onclick="retryQ('g8b','ht_g8b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
   <div class="card-title">② 等差型・等比型</div>
   <div class="formula-box">
     <div class="f-label">【等差型】$a_{n+1}=a_n+d$</div>
@@ -503,6 +538,41 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
       <button class="judge-btn" id="jb_3b" onclick="judgeQ('3b',1,'$b_n=5\\times2^{n-1}$ → $a_n=5\\times2^{n-1}-3$ ✅<br>$n=1$：$5-3=2=a_1$ ✅　$n=2$：$10-3=7=a_2$（$2\\times2+3=7$）✅')" disabled>判定する</button>
       <div class="judge-result" id="jr_3b"></div>
       <button class="retry-btn" onclick="retryQ('3b','ht_3b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑦　$a_{n+1}$ に係数がつく形・100以上となる $n$</div>
+  <div class="point-box"><div class="pt-title">💡 $a_{n+1}$ に係数がついているとき</div><p style="font-size:14px;line-height:1.8">$3a_{n+1}-a_n-6=0$ のような形は、まず <b>$a_{n+1}=pa_n+q$ の形に直します</b>。両辺を3でわって $a_{n+1}=\dfrac{1}{3}a_n+2$ にすれば、いつもの特性方程式の解き方が使えるからです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">$a_1=1,\ 3a_{n+1}-a_n-6=0$ で定められる数列の一般項を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">両辺を3でわって整理すると $a_{n+1}=\dfrac{1}{3}a_n+2$ です。</p><p style="font-size:14px;line-height:1.8">特性方程式 $c=\dfrac{1}{3}c+2$ を解くと $c=3$ なので、$a_{n+1}-3=\dfrac{1}{3}(a_n-3)$ と変形できます。</p><p style="font-size:14px;line-height:1.8">数列 $\{a_n-3\}$ は初項 $a_1-3=1-3=-2$、公比 $\dfrac{1}{3}$ の等比数列です。</p><div style="text-align:center;margin:8px 0">$$a_n-3=-2\left(\frac{1}{3}\right)^{n-1}$$</div><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$a_n=3-2\left(\dfrac{1}{3}\right)^{n-1}$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g9')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g9">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$a_1=3,\ a_{n+1}=2a_n+1$ のとき、$a_n$ が100以上となる最小の $n$ はいくつですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g9a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g9a"><div class="hint-step" id="ht_g9a_1"><div class="hint-step-label">Step 1　一般項</div><p style="font-size:13px;line-height:1.8">特性方程式 $c=2c+1$ より $c=-1$。$a_{n+1}+1=2(a_n+1)$、初項 $a_1+1=4$ なので $a_n+1=4\cdot2^{n-1}=2^{n+1}$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g9a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g9a_2"><div class="hint-step-label">Step 2　不等式</div><p style="font-size:13px;line-height:1.8">$2^{n+1}-1\geqq100$ より $2^{n+1}\geqq101$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g9a',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g9a_3"><div class="hint-step-label">Step 3　代入</div><p style="font-size:13px;line-height:1.8">$2^6=64$、$2^7=128$ です。</p></div></div>
+      <div class="choices" id="ch_g9a"><button class="choice-btn" onclick="pickChoice('g9a',this,0)">① $5$</button><button class="choice-btn" onclick="pickChoice('g9a',this,1)">② $6$</button><button class="choice-btn" onclick="pickChoice('g9a',this,2)">③ $7$</button><button class="choice-btn" onclick="pickChoice('g9a',this,3)">④ $8$</button></div>
+      <button class="judge-btn" id="jb_g9a" onclick="judgeQ('g9a',1,'$a_n=2^{n+1}-1$、$2^{n+1}\\geqq101$ となる最小は $n+1=7$、つまり $n=6$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g9a"></div>
+      <button class="retry-btn" onclick="retryQ('g9a','ht_g9a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$a_1=1,\ 3a_{n+1}-a_n-6=0$ の一般項はどれですか？（山形大）</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g9b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g9b"><div class="hint-step" id="ht_g9b_1"><div class="hint-step-label">Step 1　形を直す</div><p style="font-size:13px;line-height:1.8">$a_{n+1}=\dfrac{1}{3}a_n+2$ にします。</p><button class="hint-next-btn" onclick="nextHint('ht_g9b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g9b_2"><div class="hint-step-label">Step 2　特性方程式</div><p style="font-size:13px;line-height:1.8">$c=\dfrac{1}{3}c+2$ より $c=3$。初項は $1-3=-2$ です。</p></div></div>
+      <div class="choices" id="ch_g9b"><button class="choice-btn" onclick="pickChoice('g9b',this,0)">① $3-2\left(\dfrac{1}{3}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,1)">② $3+2\left(\dfrac{1}{3}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,2)">③ $3-\left(\dfrac{1}{3}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,3)">④ $2-\left(\dfrac{1}{3}\right)^{n}$</button></div>
+      <button class="judge-btn" id="jb_g9b" onclick="judgeQ('g9b',0,'$a_n-3=-2\\left(\\dfrac{1}{3}\\right)^{n-1}$ より $a_n=3-2\\left(\\dfrac{1}{3}\\right)^{n-1}$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g9b"></div>
+      <button class="retry-btn" onclick="retryQ('g9b','ht_g9b')">🔄 もう一度やり直す</button>
     </div>
   </div>
 </div>
@@ -823,6 +893,41 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     </div>
   </div>
 </div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑦　累乗でわる型（$n\geqq2$ で書かれた漸化式）</div>
+  <div class="point-box"><div class="pt-title">💡 $a_n=pa_{n-1}+\cdots$（$n\geqq2$）の形</div><p style="font-size:14px;line-height:1.8">$a_n=2a_{n-1}+3^{n-1}$ は、番号が1つずれているだけで、$a_{n+1}=2a_n+3^n$ と同じ意味の式です。右辺に $3^n$ のような累乗があるときは、<b>両辺を $3^n$ でわって $\dfrac{a_n}{3^n}=b_n$ とおきます</b>。そうすると $b_n$ の漸化式が $b_n=pb_{n-1}+q$ の形になり、特性方程式が使えるからです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">$a_1=1,\ a_n=2a_{n-1}+3^{n-1}\ (n\geqq2)$ で定められる数列の一般項を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">両辺を $3^n$ でわります。$\dfrac{2a_{n-1}}{3^n}=\dfrac{2}{3}\cdot\dfrac{a_{n-1}}{3^{n-1}}$ と書けることがポイントです。</p><div style="text-align:center;margin:8px 0">$$\frac{a_n}{3^n}=\frac{2}{3}\cdot\frac{a_{n-1}}{3^{n-1}}+\frac{1}{3}$$</div><p style="font-size:14px;line-height:1.8">$b_n=\dfrac{a_n}{3^n}$ とおくと $b_n=\dfrac{2}{3}b_{n-1}+\dfrac{1}{3}$ です。特性方程式 $c=\dfrac{2}{3}c+\dfrac{1}{3}$ より $c=1$ なので</p><div style="text-align:center;margin:8px 0">$$b_n-1=\frac{2}{3}(b_{n-1}-1),\qquad b_1-1=\frac{1}{3}-1=-\frac{2}{3}$$</div><p style="font-size:14px;line-height:1.8">$b_n-1=-\dfrac{2}{3}\left(\dfrac{2}{3}\right)^{n-1}=-\left(\dfrac{2}{3}\right)^n$ なので $b_n=1-\left(\dfrac{2}{3}\right)^n$ です。最後に $3^n$ をかけてもどします。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$a_n=3^n-2^n$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g10')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g10">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$a_1=4,\ a_{n+1}=2a_n+3\cdot2^{n+1}$ の一般項はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g10a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g10a"><div class="hint-step" id="ht_g10a_1"><div class="hint-step-label">Step 1　$2^{n+1}$ でわる</div><p style="font-size:13px;line-height:1.8">$\dfrac{a_{n+1}}{2^{n+1}}=\dfrac{a_n}{2^n}+3$ になります。</p><button class="hint-next-btn" onclick="nextHint('ht_g10a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g10a_2"><div class="hint-step-label">Step 2　$b_n$ は等差数列</div><p style="font-size:13px;line-height:1.8">$b_n=\dfrac{a_n}{2^n}$ は初項 $b_1=2$、公差3なので $b_n=3n-1$ です。</p></div></div>
+      <div class="choices" id="ch_g10a"><button class="choice-btn" onclick="pickChoice('g10a',this,0)">① $2^n(3n-1)$</button><button class="choice-btn" onclick="pickChoice('g10a',this,1)">② $2^n(3n+1)$</button><button class="choice-btn" onclick="pickChoice('g10a',this,2)">③ $2^{n+1}(3n-1)$</button><button class="choice-btn" onclick="pickChoice('g10a',this,3)">④ $3n\cdot2^n$</button></div>
+      <button class="judge-btn" id="jb_g10a" onclick="judgeQ('g10a',0,'$b_n=3n-1$ より $a_n=2^n(3n-1)$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g10a"></div>
+      <button class="retry-btn" onclick="retryQ('g10a','ht_g10a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$a_1=6,\ a_{n+1}=2a_n+3^{n+1}$ の一般項はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g10b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g10b"><div class="hint-step" id="ht_g10b_1"><div class="hint-step-label">Step 1　$3^{n+1}$ でわる</div><p style="font-size:13px;line-height:1.8">$\dfrac{a_{n+1}}{3^{n+1}}=\dfrac{2}{3}\cdot\dfrac{a_n}{3^n}+1$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g10b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g10b_2"><div class="hint-step-label">Step 2　特性方程式</div><p style="font-size:13px;line-height:1.8">$c=\dfrac{2}{3}c+1$ より $c=3$。$b_1-3=2-3=-1$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g10b',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g10b_3"><div class="hint-step-label">Step 3　もどす</div><p style="font-size:13px;line-height:1.8">$b_n=3-\left(\dfrac{2}{3}\right)^{n-1}$ に $3^n$ をかけます。</p></div></div>
+      <div class="choices" id="ch_g10b"><button class="choice-btn" onclick="pickChoice('g10b',this,0)">① $3^{n+1}-3\cdot2^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g10b',this,1)">② $3^{n+1}-3\cdot2^{n}$</button><button class="choice-btn" onclick="pickChoice('g10b',this,2)">③ $3^{n+1}-2^{n}$</button><button class="choice-btn" onclick="pickChoice('g10b',this,3)">④ $2\cdot3^n$</button></div>
+      <button class="judge-btn" id="jb_g10b" onclick="judgeQ('g10b',0,'$a_n=3^n\\left\\{3-\\left(\\dfrac{2}{3}\\right)^{n-1}\\right\\}=3^{n+1}-3\\cdot2^{n-1}$ ✅<br>（$n=1$ で $9-3=6$ になり合っています）')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g10b"></div>
+      <button class="retry-btn" onclick="retryQ('g10b','ht_g10b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
 </div><!-- /page-ex2 -->
 
 <!-- ===== 練習② ===== -->
@@ -867,6 +972,12 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
       $b_n=\dfrac{a_n}{2^n}$ とおくと $b_{n+1}=b_n+\dfrac{1}{2}$（等差型）、$b_1=\dfrac{1}{2}$<br>
       $b_n=\dfrac{1}{2}+(n-1)\cdot\dfrac{1}{2}=\dfrac{n}{2}$<br>
       $a_n=\dfrac{n}{2}\cdot2^n=n\cdot2^{n-1}$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 5</div>
+    <p style="font-size:14px">$a_1=6,\ a_{n+1}=3a_n+2\cdot3^{n+1}$ の一般項を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">両辺を $3^{n+1}$ でわると $b_{n+1}=b_n+2$（$b_n=\dfrac{a_n}{3^n}$、$b_1=2$）<br>$b_n=2n$ より $a_n=2n\cdot3^n$</p></div>
   </div>
 </div>
 </div><!-- /page-pr2 -->

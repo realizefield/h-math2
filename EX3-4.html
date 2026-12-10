@@ -506,6 +506,76 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     </div>
   </div>
 </div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑦　奇数・偶数の群数列</div>
+  <div class="point-box"><div class="pt-title">💡 群数列の考え方</div><p style="font-size:14px;line-height:1.8">第 $n$ 群に $n$ 個の数が入るように区切った数列を<b>群数列</b>といいます。群数列では、まず「<b>その数がもとの数列の何番目か</b>」を考えます。番号さえわかれば、もとの数列の一般項に代入するだけで値がわかるからです。</p><p style="font-size:14px;line-height:1.8">第4群の終わりまでには $1+2+3+4=10$ 個の数があります。だから第5群の最初の数は<b>11番目</b>です。</p><p style="font-size:14px;line-height:1.8">11番目から5個並べると、最後は $11+5-1=15$ 番目です。$11+5=16$ としないのは、11番目そのものも1個に数えるからです（11, 12, 13, 14, 15 の5個です）。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">奇数の列を $1\ |\ 3,\ 5\ |\ 7,\ 9,\ 11\ |\ 13,\ 15,\ 17,\ 19\ |\ 21,\ \ldots$ のように、第 $n$ 群が $n$ 個になるように区切ります。(1) 第5群の初項を求めなさい。(2) 第5群のすべての数の和を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">もとの数列 $1,\ 3,\ 5,\ 7,\ \ldots$ は奇数の列なので、一般項は $a_m=2m-1$ です。</p><p style="font-size:14px;line-height:1.8">(1) 第4群までの個数は $\dfrac{4\times5}{2}=10$ 個なので、第5群の初項は11番目です。</p><div style="text-align:center;margin:8px 0">$$a_{11}=2\times11-1=21$$</div><p style="font-size:14px;line-height:1.8">(2) 第5群には5個あるので、末項は $11+5-1=15$ 番目、$a_{15}=29$ です。初項21、末項29、項数5の等差数列の和なので</p><div style="text-align:center;margin:8px 0">$$S=\frac{5(21+29)}{2}=125$$</div><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">(1) $21$　(2) $125$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g4')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g4">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">偶数 $2\ |\ 4,6\ |\ 8,10,12\ |\ \cdots$ を第 $n$ 群が $n$ 個になるように区切ります。第10群の初項はいくつですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g4a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g4a"><div class="hint-step" id="ht_g4a_1"><div class="hint-step-label">Step 1　何番目か</div><p style="font-size:13px;line-height:1.8">第9群までの個数は $\dfrac{9\times10}{2}=45$ 個なので、第10群の初項は46番目です。</p><button class="hint-next-btn" onclick="nextHint('ht_g4a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g4a_2"><div class="hint-step-label">Step 2　一般項に代入</div><p style="font-size:13px;line-height:1.8">偶数の列の一般項は $2m$ なので、$2\times46$ を計算します。</p></div></div>
+      <div class="choices" id="ch_g4a"><button class="choice-btn" onclick="pickChoice('g4a',this,0)">① $90$</button><button class="choice-btn" onclick="pickChoice('g4a',this,1)">② $92$</button><button class="choice-btn" onclick="pickChoice('g4a',this,2)">③ $94$</button><button class="choice-btn" onclick="pickChoice('g4a',this,3)">④ $110$</button></div>
+      <button class="judge-btn" id="jb_g4a" onclick="judgeQ('g4a',1,'第10群の初項は46番目、$2\\times46=92$ ✅<br>（末項は55番目の110、和は $\\dfrac{10(92+110)}{2}=1010$）')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g4a"></div>
+      <button class="retry-btn" onclick="retryQ('g4a','ht_g4a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">数列 $1,\ 2,\ 2,\ 3,\ 3,\ 3,\ 4,\ 4,\ 4,\ 4,\ 5,\ \ldots$ の第321項はいくつですか？（神奈川大）</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g4b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g4b"><div class="hint-step" id="ht_g4b_1"><div class="hint-step-label">Step 1　群に分ける</div><p style="font-size:13px;line-height:1.8">同じ数を1つの群にすると、第 $n$ 群は $n$ が $n$ 個です。第 $n$ 群までの個数は $\dfrac{n(n+1)}{2}$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g4b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g4b_2"><div class="hint-step-label">Step 2　代入して予想する</div><p style="font-size:13px;line-height:1.8">方程式を解くのは大変なので代入します。$n=24$ で300個、$n=25$ で325個です。</p><button class="hint-next-btn" onclick="nextHint('ht_g4b',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g4b_3"><div class="hint-step-label">Step 3　結論</div><p style="font-size:13px;line-height:1.8">321番目は第25群の中にあります。第25群の数はすべて25です。</p></div></div>
+      <div class="choices" id="ch_g4b"><button class="choice-btn" onclick="pickChoice('g4b',this,0)">① $24$</button><button class="choice-btn" onclick="pickChoice('g4b',this,1)">② $25$</button><button class="choice-btn" onclick="pickChoice('g4b',this,2)">③ $26$</button><button class="choice-btn" onclick="pickChoice('g4b',this,3)">④ $21$</button></div>
+      <button class="judge-btn" id="jb_g4b" onclick="judgeQ('g4b',1,'第24群までで300個、第25群までで325個なので、第321項は第25群の数で $25$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g4b"></div>
+      <button class="retry-btn" onclick="retryQ('g4b','ht_g4b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑧　分数の群数列</div>
+  <div class="point-box"><div class="pt-title">💡 分数の群数列は「分母」で区切る</div><p style="font-size:14px;line-height:1.8">$\dfrac{1}{2},\ \dfrac{1}{3},\ \dfrac{2}{3},\ \dfrac{1}{4},\ \dfrac{2}{4},\ \dfrac{3}{4},\ \ldots$ のような数列は、<b>分母が同じ分数を1つの群</b>にします。すると第1群は分母2が1個、第2群は分母3が2個…と、第 $n$ 群は分母が $n+1$ の分数が $n$ 個になり、ふつうの群数列として考えられるからです。</p><p style="font-size:14px;line-height:1.8">第 $n$ 群の $m$ 番目の分数は $\dfrac{m}{n+1}$ です。分母から群の番号、分子から群の中の何番目かがわかります。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑧</div>
+    <p style="font-size:14px">数列 $\dfrac{1}{2},\ \dfrac{1}{3},\ \dfrac{2}{3},\ \dfrac{1}{4},\ \dfrac{2}{4},\ \dfrac{3}{4},\ \dfrac{1}{5},\ \ldots$ について、① $\dfrac{15}{19}$ は第何項ですか。② 第421項を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">① $\dfrac{15}{19}$ は分母が19なので第18群、分子が15なので第18群の15番目です。</p><p style="font-size:14px;line-height:1.8">第17群までの個数は $\dfrac{17\times18}{2}=153$ 個なので、$153+15=168$ 番目です。</p><p style="font-size:14px;line-height:1.8">② 第421項が第 $n$ 群に入るとすると、第 $n-1$ 群までの個数 $<421\leqq$ 第 $n$ 群までの個数 なので</p><div style="text-align:center;margin:8px 0">$$\frac{n(n-1)}{2}<421\leqq\frac{n(n+1)}{2}\quad\Longrightarrow\quad n(n-1)<842\leqq n(n+1)$$</div><p style="font-size:14px;line-height:1.8">2乗して842に近い数をさがすと $29^2=841$ です。$n=29$ のとき $812<842\leqq870$ なので第29群です。第28群までに406個あるので、第29群の初項は407番目、$421-407+1=15$ 番目です。</p><div style="text-align:center;margin:8px 0">$$\frac{15}{29+1}=\frac{15}{30}=\frac{1}{2}$$</div><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">① $168$ 番目　② $\dfrac{1}{2}$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g5')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g5">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">同じ数列 $\dfrac{1}{2},\ \dfrac{1}{3},\ \dfrac{2}{3},\ \dfrac{1}{4},\ \ldots$ で、$\dfrac{37}{81}$ は第何項ですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g5a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g5a"><div class="hint-step" id="ht_g5a_1"><div class="hint-step-label">Step 1　群と順番</div><p style="font-size:13px;line-height:1.8">分母81なので第80群、分子37なので37番目です。</p><button class="hint-next-btn" onclick="nextHint('ht_g5a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g5a_2"><div class="hint-step-label">Step 2　前の群までの個数</div><p style="font-size:13px;line-height:1.8">第79群までに $\dfrac{79\times80}{2}=3160$ 個あります。</p><button class="hint-next-btn" onclick="nextHint('ht_g5a',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g5a_3"><div class="hint-step-label">Step 3　たす</div><p style="font-size:13px;line-height:1.8">$3160+37$ を計算します。</p></div></div>
+      <div class="choices" id="ch_g5a"><button class="choice-btn" onclick="pickChoice('g5a',this,0)">① $3160$</button><button class="choice-btn" onclick="pickChoice('g5a',this,1)">② $3196$</button><button class="choice-btn" onclick="pickChoice('g5a',this,2)">③ $3197$</button><button class="choice-btn" onclick="pickChoice('g5a',this,3)">④ $3240$</button></div>
+      <button class="judge-btn" id="jb_g5a" onclick="judgeQ('g5a',2,'第79群までに3160個、$3160+37=3197$ 番目 ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g5a"></div>
+      <button class="retry-btn" onclick="retryQ('g5a','ht_g5a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">数列 $\dfrac{1}{1},\ \dfrac{1}{2},\ \dfrac{2}{2},\ \dfrac{1}{3},\ \dfrac{2}{3},\ \dfrac{3}{3},\ \dfrac{1}{4},\ \ldots$ の第200項はどれですか？（日本大）</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g5b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g5b"><div class="hint-step" id="ht_g5b_1"><div class="hint-step-label">Step 1　区切り方</div><p style="font-size:13px;line-height:1.8">こちらは第 $n$ 群の分母が $n$ で、$n$ 個入ります。</p><button class="hint-next-btn" onclick="nextHint('ht_g5b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g5b_2"><div class="hint-step-label">Step 2　何群か</div><p style="font-size:13px;line-height:1.8">$n(n-1)<400\leqq n(n+1)$ をみたすのは $n=20$（$380<400\leqq420$）です。</p><button class="hint-next-btn" onclick="nextHint('ht_g5b',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g5b_3"><div class="hint-step-label">Step 3　何番目か</div><p style="font-size:13px;line-height:1.8">第19群までに190個なので、第200項は第20群の10番目です。</p></div></div>
+      <div class="choices" id="ch_g5b"><button class="choice-btn" onclick="pickChoice('g5b',this,0)">① $\dfrac{10}{20}$</button><button class="choice-btn" onclick="pickChoice('g5b',this,1)">② $\dfrac{9}{20}$</button><button class="choice-btn" onclick="pickChoice('g5b',this,2)">③ $\dfrac{10}{21}$</button><button class="choice-btn" onclick="pickChoice('g5b',this,3)">④ $\dfrac{11}{20}$</button></div>
+      <button class="judge-btn" id="jb_g5b" onclick="judgeQ('g5b',0,'第20群の10番目なので $\\dfrac{10}{20}\\left(=\\dfrac{1}{2}\\right)$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g5b"></div>
+      <button class="retry-btn" onclick="retryQ('g5b','ht_g5b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
 </div><!-- /page-ex1 -->
 
 <!-- ===== 練習① ===== -->
@@ -553,6 +623,24 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
       正しくは差が $2,3,5,7,9$ → $b_n=n+1\ (n\geqq1)$<br>
       $a_n=1+\displaystyle\sum_{k=1}^{n-1}(k+1)=1+\dfrac{(n-1)n}{2}+(n-1)=\dfrac{n^2+n}{2}=\dfrac{n(n+1)}{2}$<br>
       $n=1$：$1$ ✅　$n=2$：$3$ ✅　$n=3$：$6$ ✅</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 6</div>
+    <p style="font-size:14px">奇数の列を $1\ |\ 3,5\ |\ 7,9,11\ |\ \cdots$ と第 $n$ 群が $n$ 個になるように区切ります。①第 $n$ 群の最初の数　②第 $n$ 群の和　③539は第何群の何番目か、を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">① 第 $n-1$ 群までに $\dfrac{n(n-1)}{2}$ 個なので、最初の数は $2\left\{\dfrac{n(n-1)}{2}+1\right\}-1=n^2-n+1$<br>② 初項 $n^2-n+1$、公差2、項数 $n$ の和 $\dfrac{n\{2(n^2-n+1)+2(n-1)\}}{2}=n^3$<br>③ $n=23$ で最初の数507、$n=24$ で553なので第23群。$539=507+2(m-1)$ より $m=17$。<b>第23群の17番目</b></p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 7</div>
+    <p style="font-size:14px">$3\ |\ 5,7\ |\ 9,11,13\ |\ \cdots$ の第8群の初項と、第8群の数の和を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">第7群までに28個、第8群の初項は29番目。一般項 $2m+1$ より $a_{29}=59$、末項は36番目の $a_{36}=73$<br>和 $\dfrac{8(59+73)}{2}=528$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 8</div>
+    <p style="font-size:14px">数列 $\dfrac{1}{2},\ \dfrac{1}{3},\ \dfrac{2}{3},\ \dfrac{1}{4},\ \ldots$ の第800項を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$n(n-1)<1600\leqq n(n+1)$ より $n=40$（第40群）。第39群までに780個なので $800-781+1=20$ 番目。分母は41なので $\dfrac{20}{41}$</p></div>
   </div>
 </div>
 </div><!-- /page-pr1 -->
@@ -838,6 +926,76 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     </div>
   </div>
 </div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑦　等差数列×等比数列の和</div>
+  <div class="point-box"><div class="pt-title">💡 なぜ公比をかけて引くのか</div><p style="font-size:14px;line-height:1.8">$1\times1+3\times3+5\times3^2+\cdots$ は、等差数列 $1,3,5,\ldots$ と等比数列 $1,3,3^2,\ldots$ をかけた数列の和です。このままでは公式が使えません。</p><p style="font-size:14px;line-height:1.8">そこで、<b>両辺に等比数列の公比3をかけて、1つずらして引き算</b>します。すると等差数列の部分の差（いつも2）だけが残り、ふつうの<b>等比数列の和</b>に変わるからです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">$S_n=1\times1+3\times3+5\times3^2+\cdots+(2n-1)\times3^{n-1}$ を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <div style="text-align:center;margin:8px 0">$$\begin{aligned}S_n&=1\cdot1+3\cdot3+5\cdot3^2+\cdots+(2n-1)3^{n-1}\\3S_n&=\phantom{1\cdot1+}1\cdot3+3\cdot3^2+\cdots+(2n-3)3^{n-1}+(2n-1)3^n\end{aligned}$$</div><p style="font-size:14px;line-height:1.8">上から下を引くと、同じ $3^k$ どうしの差はすべて2になります。</p><div style="text-align:center;margin:8px 0">$$-2S_n=1+2(3+3^2+\cdots+3^{n-1})-(2n-1)3^n$$</div><p style="font-size:14px;line-height:1.8">かっこの中は初項3、公比3、項数 $n-1$ の等比数列の和なので $\dfrac{3(3^{n-1}-1)}{2}$ です。</p><div style="text-align:center;margin:8px 0">$$-2S_n=1+3^n-3-(2n-1)3^n=-2-(2n-2)3^n$$</div><p style="font-size:14px;line-height:1.8">両辺を $-2$ でわります。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$S_n=(n-1)3^n+1$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g6')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g6">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$S_n=1\cdot1+2\cdot3+3\cdot3^2+\cdots+n\cdot3^{n-1}$ はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g6a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g6a"><div class="hint-step" id="ht_g6a_1"><div class="hint-step-label">Step 1　3をかけてずらす</div><p style="font-size:13px;line-height:1.8">$3S_n=1\cdot3+2\cdot3^2+\cdots+n\cdot3^n$ を作ります。</p><button class="hint-next-btn" onclick="nextHint('ht_g6a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g6a_2"><div class="hint-step-label">Step 2　引く</div><p style="font-size:13px;line-height:1.8">$-2S_n=(1+3+\cdots+3^{n-1})-n\cdot3^n=\dfrac{3^n-1}{2}-n\cdot3^n$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g6a',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g6a_3"><div class="hint-step-label">Step 3　整理</div><p style="font-size:13px;line-height:1.8">両辺を $-2$ でわります。</p></div></div>
+      <div class="choices" id="ch_g6a"><button class="choice-btn" onclick="pickChoice('g6a',this,0)">① $\dfrac{(2n-1)3^n+1}{4}$</button><button class="choice-btn" onclick="pickChoice('g6a',this,1)">② $\dfrac{(2n+1)3^n-1}{4}$</button><button class="choice-btn" onclick="pickChoice('g6a',this,2)">③ $(n-1)3^n+1$</button><button class="choice-btn" onclick="pickChoice('g6a',this,3)">④ $\dfrac{n\cdot3^n}{2}$</button></div>
+      <button class="judge-btn" id="jb_g6a" onclick="judgeQ('g6a',0,'$S_n=\\dfrac{n\\cdot3^n}{2}-\\dfrac{3^n-1}{4}=\\dfrac{(2n-1)3^n+1}{4}$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g6a"></div>
+      <button class="retry-btn" onclick="retryQ('g6a','ht_g6a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$S_n=1\cdot2+3\cdot2^2+5\cdot2^3+\cdots+(2n-1)\cdot2^n$ はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g6b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g6b"><div class="hint-step" id="ht_g6b_1"><div class="hint-step-label">Step 1　2をかけてずらす</div><p style="font-size:13px;line-height:1.8">$2S_n=1\cdot2^2+3\cdot2^3+\cdots+(2n-1)2^{n+1}$ を作ります。</p><button class="hint-next-btn" onclick="nextHint('ht_g6b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g6b_2"><div class="hint-step-label">Step 2　引く</div><p style="font-size:13px;line-height:1.8">$-S_n=2+2(2^2+\cdots+2^n)-(2n-1)2^{n+1}$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g6b',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g6b_3"><div class="hint-step-label">Step 3　等比数列の和</div><p style="font-size:13px;line-height:1.8">$2^2+\cdots+2^n=2^{n+1}-4$ を使います。</p></div></div>
+      <div class="choices" id="ch_g6b"><button class="choice-btn" onclick="pickChoice('g6b',this,0)">① $(2n-3)2^{n+1}+6$</button><button class="choice-btn" onclick="pickChoice('g6b',this,1)">② $(2n-1)2^{n+1}-2$</button><button class="choice-btn" onclick="pickChoice('g6b',this,2)">③ $(2n-3)2^n+6$</button><button class="choice-btn" onclick="pickChoice('g6b',this,3)">④ $(n-1)2^{n+1}+2$</button></div>
+      <button class="judge-btn" id="jb_g6b" onclick="judgeQ('g6b',0,'$-S_n=2+2^{n+2}-8-(2n-1)2^{n+1}=(3-2n)2^{n+1}-6$<br>$S_n=(2n-3)2^{n+1}+6$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g6b"></div>
+      <button class="retry-btn" onclick="retryQ('g6b','ht_g6b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑧　和 $S_n$ から一般項を求める</div>
+  <div class="point-box"><div class="pt-title">💡 $S_n-S_{n-1}=a_n$ のしくみ</div><p style="font-size:14px;line-height:1.8">$S_n=a_1+a_2+\cdots+a_{n-1}+a_n$、$S_{n-1}=a_1+a_2+\cdots+a_{n-1}$ なので、引くと最後の $a_n$ だけが残ります。</p><p style="font-size:14px;line-height:1.8">ただし $S_{n-1}$ は $n\geqq2$ のときしか考えられません（$n=1$ だと $S_0$ になってしまいます）。だから<b>$a_1$ は別に $a_1=S_1$ で求めて、式が $n=1$ でも合うか確かめます</b>。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑧</div>
+    <p style="font-size:14px">初項から第 $n$ 項までの和 $S_n$ が $S_n=n^2+4n$ である数列の一般項 $a_n$ を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">$n\geqq2$ のとき</p><div style="text-align:center;margin:8px 0">$$a_n=S_n-S_{n-1}=(n^2+4n)-\{(n-1)^2+4(n-1)\}=2n+3$$</div><p style="font-size:14px;line-height:1.8">$n=1$ のとき $a_1=S_1=1+4=5$ です。$2n+3$ に $n=1$ を入れても5なので、この式は $n=1$ でも成り立ちます。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$a_n=2n+3$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g7')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g7">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$S_n=4n-3n^2$ のとき、一般項 $a_n$ はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g7a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g7a"><div class="hint-step" id="ht_g7a_1"><div class="hint-step-label">Step 1　引き算</div><p style="font-size:13px;line-height:1.8">$a_n=(4n-3n^2)-\{4(n-1)-3(n-1)^2\}$ を計算します（$n\geqq2$）。</p><button class="hint-next-btn" onclick="nextHint('ht_g7a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g7a_2"><div class="hint-step-label">Step 2　$n=1$ の確認</div><p style="font-size:13px;line-height:1.8">$a_1=S_1=1$ です。式に $n=1$ を入れて合うか確かめます。</p></div></div>
+      <div class="choices" id="ch_g7a"><button class="choice-btn" onclick="pickChoice('g7a',this,0)">① $-6n+7$</button><button class="choice-btn" onclick="pickChoice('g7a',this,1)">② $-6n+1$</button><button class="choice-btn" onclick="pickChoice('g7a',this,2)">③ $4-6n$</button><button class="choice-btn" onclick="pickChoice('g7a',this,3)">④ $-3n+4$</button></div>
+      <button class="judge-btn" id="jb_g7a" onclick="judgeQ('g7a',0,'$a_n=-6n+7$、$a_1=1$ も合うので $a_n=-6n+7$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g7a"></div>
+      <button class="retry-btn" onclick="retryQ('g7a','ht_g7a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$S_n=n^2-2n+3$ のとき、正しいものはどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g7b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g7b"><div class="hint-step" id="ht_g7b_1"><div class="hint-step-label">Step 1　$n\geqq2$</div><p style="font-size:13px;line-height:1.8">$a_n=S_n-S_{n-1}=2n-3$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g7b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g7b_2"><div class="hint-step-label">Step 2　$n=1$</div><p style="font-size:13px;line-height:1.8">$a_1=S_1=1-2+3=2$ です。$2n-3$ に $n=1$ を入れると $-1$ なので合いません。</p></div></div>
+      <div class="choices" id="ch_g7b"><button class="choice-btn" onclick="pickChoice('g7b',this,0)">① $a_n=2n-3$（すべての $n$）</button><button class="choice-btn" onclick="pickChoice('g7b',this,1)">② $a_1=2$、$n\geqq2$ で $a_n=2n-3$</button><button class="choice-btn" onclick="pickChoice('g7b',this,2)">③ $a_n=2n-1$</button><button class="choice-btn" onclick="pickChoice('g7b',this,3)">④ $a_1=-1$、$a_n=2n-3$</button></div>
+      <button class="judge-btn" id="jb_g7b" onclick="judgeQ('g7b',1,'$n=1$ だけ式が合わないので、$a_1=2$、$n\\geqq2$ のとき $a_n=2n-3$ と分けて答えます ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g7b"></div>
+      <button class="retry-btn" onclick="retryQ('g7b','ht_g7b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
 </div><!-- /page-ex2 -->
 
 <!-- ===== 練習② ===== -->
@@ -872,6 +1030,18 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
     <div class="ans-body"><div class="ans-label">解答</div>
       <p style="font-size:14px">$\dfrac{1}{2}\left(\dfrac{1}{1\cdot2}-\dfrac{1}{(n+1)(n+2)}\right)=\dfrac{1}{4}-\dfrac{1}{2(n+1)(n+2)}=\dfrac{n(n+3)}{4(n+1)(n+2)}$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 5</div>
+    <p style="font-size:14px">$S_n=1\cdot1+3\cdot3+5\cdot3^2+\cdots+(2n-1)3^{n-1}$ を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$S_n-3S_n$ を計算して $S_n=(n-1)3^n+1$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 6</div>
+    <p style="font-size:14px">$S_n=n^2-2n+3$ である数列の一般項を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$a_1=S_1=2$、$n\geqq2$ のとき $a_n=S_n-S_{n-1}=2n-3$<br>（$n=1$ では合わないので分けて書きます）</p></div>
   </div>
 </div>
 </div><!-- /page-pr2 -->

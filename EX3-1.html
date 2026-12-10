@@ -726,6 +726,41 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     </div>
   </div>
 </div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑦　等差中項・等差数列をなす3つの数</div>
+  <div class="point-box"><div class="pt-title">💡 等差中項とは</div><p style="font-size:14px;line-height:1.8">3つの数 $a,\ b,\ c$ がこの順に等差数列になっているとき、となり同士の差（公差）は等しいので $b-a=c-b$ です。これを整理すると $2b=a+c$ になります。つまり、<b>まん中の $b$ は、両はしの $a$ と $c$ をたして2でわった数</b>です。この $b$ を<b>等差中項</b>といいます。</p><p style="font-size:14px;line-height:1.8">等差数列をなす3つの数を求める問題では、3つの数を<b>$a-d,\ a,\ a+d$</b> とおくと便利です。たすと $d$ が消えて $3a$ になるので、和の条件からすぐにまん中の数が決まるからです。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">等差数列をなす3つの数があります。その和は15で、平方の和は93です。この3つの数を求めなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8"><b>解法1（等差中項を使う）</b>　3つの数を $a,\ b,\ c$ とします。等差中項より $2b=a+c$ です。</p><div style="text-align:center;margin:8px 0">$$a+b+c=15\ \cdots\text{①}\qquad 2b=a+c\ \cdots\text{②}\qquad a^2+b^2+c^2=93\ \cdots\text{③}$$</div><p style="font-size:14px;line-height:1.8">①に②を入れると $3b=15$ なので $b=5$ です。②より $a+c=10$、③より $a^2+c^2=68$ です。$a+c=10$ の両辺を2乗すると $a^2+2ac+c^2=100$ なので、$68+2ac=100$、$ac=16$ となります。</p><p style="font-size:14px;line-height:1.8">$c=10-a$ を $ac=16$ に入れると $a^2-10a+16=0$、$(a-2)(a-8)=0$ なので $a=2,\ 8$ です。</p><p style="font-size:14px;line-height:1.8"><b>解法2（$a-d,\ a,\ a+d$ とおく）</b>　和は $(a-d)+a+(a+d)=3a=15$ なので $a=5$ です。平方の和は</p><div style="text-align:center;margin:8px 0">$$(5-d)^2+5^2+(5+d)^2=75+2d^2=93$$</div><p style="font-size:14px;line-height:1.8">となるので $d^2=9$、$d=\pm3$ です。どちらの符号でも、3つの数は $2,\ 5,\ 8$ になります。</p><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">$2,\ 5,\ 8$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g1')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g1">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">等差数列をなす3つの数があります。和が15、積が105のとき、3つの数はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g1a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g1a"><div class="hint-step" id="ht_g1a_1"><div class="hint-step-label">Step 1　まん中の数を決める</div><p style="font-size:13px;line-height:1.8">3つの数を $5-d,\ 5,\ 5+d$ とおけます。和が15なので、まん中は $15\div3=5$ だからです。</p><button class="hint-next-btn" onclick="nextHint('ht_g1a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g1a_2"><div class="hint-step-label">Step 2　積の式を立てる</div><p style="font-size:13px;line-height:1.8">$(5-d)\times5\times(5+d)=105$ より $5(25-d^2)=105$、$25-d^2=21$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g1a',3)">Step 3 へ ▶</button></div><div class="hint-step" id="ht_g1a_3"><div class="hint-step-label">Step 3　$d$ を求める</div><p style="font-size:13px;line-height:1.8">$d^2=4$ なので $d=\pm2$ です。</p></div></div>
+      <div class="choices" id="ch_g1a"><button class="choice-btn" onclick="pickChoice('g1a',this,0)">① $1,\ 5,\ 9$</button><button class="choice-btn" onclick="pickChoice('g1a',this,1)">② $2,\ 5,\ 8$</button><button class="choice-btn" onclick="pickChoice('g1a',this,2)">③ $3,\ 5,\ 7$</button><button class="choice-btn" onclick="pickChoice('g1a',this,3)">④ $4,\ 5,\ 6$</button></div>
+      <button class="judge-btn" id="jb_g1a" onclick="judgeQ('g1a',2,'まん中は $5$、$5(25-d^2)=105$ より $d=\\pm2$<br>3つの数は $3,\\ 5,\\ 7$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g1a"></div>
+      <button class="retry-btn" onclick="retryQ('g1a','ht_g1a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$3,\ x,\ 11$ がこの順に等差数列になるとき、$x$ はいくつですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g1b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g1b"><div class="hint-step" id="ht_g1b_1"><div class="hint-step-label">Step 1　等差中項の式</div><p style="font-size:13px;line-height:1.8">まん中の数は、両はしをたして2でわった数です。$2x=3+11$ となります。</p><button class="hint-next-btn" onclick="nextHint('ht_g1b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g1b_2"><div class="hint-step-label">Step 2　計算</div><p style="font-size:13px;line-height:1.8">$2x=14$ なので $x=7$ です。</p></div></div>
+      <div class="choices" id="ch_g1b"><button class="choice-btn" onclick="pickChoice('g1b',this,0)">① $5$</button><button class="choice-btn" onclick="pickChoice('g1b',this,1)">② $6$</button><button class="choice-btn" onclick="pickChoice('g1b',this,2)">③ $7$</button><button class="choice-btn" onclick="pickChoice('g1b',this,3)">④ $8$</button></div>
+      <button class="judge-btn" id="jb_g1b" onclick="judgeQ('g1b',2,'等差中項より $2x=3+11=14$、$x=7$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g1b"></div>
+      <button class="retry-btn" onclick="retryQ('g1b','ht_g1b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
 </div><!-- /page-ex2 -->
 
 <!-- ===== 練習② ===== -->
@@ -756,6 +791,18 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
     <div class="ans-body"><div class="ans-label">解答</div>
       <p style="font-size:14px">$S_n=-4(n-25)^2+2500$　$n=25$ のとき最大値 $\mathbf{2500}$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 5</div>
+    <p style="font-size:14px">第7項が49、第40項が $-50$ の等差数列について、①第15項　②はじめて負になるのは第何項か　③正の項の和だけ、を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$a+6d=49$、$a+39d=-50$ を引くと $33d=-99$、$d=-3$、$a=67$<br>$a_n=-3n+70$<br>① $a_{15}=-45+70=25$<br>② $-3n+70<0$ より $n>23.3\cdots$ なので<b>第24項</b><br>③ 正の項は第1項〜第23項（$a_{23}=1$）なので $S_{23}=\dfrac{23(67+1)}{2}=782$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 6</div>
+    <p style="font-size:14px">等差数列をなす3つの数があります。和が15、積が105のとき、この3つの数を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">$5-d,\ 5,\ 5+d$ とおくと $5(25-d^2)=105$、$d=\pm2$<br>答え $3,\ 5,\ 7$</p></div>
   </div>
 </div>
 </div><!-- /page-pr2 -->

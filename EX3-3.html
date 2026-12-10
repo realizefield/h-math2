@@ -461,6 +461,41 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     </div>
   </div>
 </div>
+
+<div class="card">
+  <div class="card-title">★ テキストの型　例題⑦　いろいろな数列をΣで表す・公差が負の和</div>
+  <div class="point-box"><div class="pt-title">💡 Σで表すときの手順</div><p style="font-size:14px;line-height:1.8">Σで表すには、まず<b>第 $k$ 項を $k$ の式で表す</b>ことが大切です。1番目、2番目、3番目…の数を並べて、番号 $k$ とどんな関係があるかを見つけます。</p><p style="font-size:14px;line-height:1.8">かけ算の形 $1\times1+2\times3+3\times5+\cdots$ は、左の数と右の数を<b>別々に</b>見ます。左は $1,2,3,\ldots$ なので $k$、右は $1,3,5,\ldots$ なので $2k-1$ です。だから第 $k$ 項は $k(2k-1)$ になります。</p></div>
+  <div class="ex-box">
+    <div class="ex-label">例題⑦</div>
+    <p style="font-size:14px">(1) $1+3+3^2+\cdots+3^{n-1}$ をΣで表しなさい。<br>(2) $1\times1+2\times3+3\times5+\cdots+10\times19$ をΣで表しなさい。<br>(3) $7+5+3+\cdots+(-2n+9)$ を計算しなさい。</p>
+  </div>
+  <button class="ex-step-btn" onclick="toggleExStep(this)">▶ 解き方を見る</button>
+  <div class="ex-step-body">
+    <p style="font-size:14px;line-height:1.8">(1) $1,\ 3,\ 3^2,\ \ldots$ は、1番目が $3^0$、2番目が $3^1$ なので、第 $k$ 項は $3^{k-1}$ です。最後の $3^{n-1}$ は第 $n$ 項です。</p><div style="text-align:center;margin:8px 0">$$1+3+3^2+\cdots+3^{n-1}=\sum_{k=1}^{n}3^{k-1}$$</div><p style="font-size:14px;line-height:1.8">(2) 左の数は $k$、右の数は $1,3,5,\ldots$ なので $2k-1$ です。$10\times19$ は $k=10$ のときです。</p><div style="text-align:center;margin:8px 0">$$\sum_{k=1}^{10}k(2k-1)$$</div><p style="font-size:14px;line-height:1.8">(3) $7,\ 5,\ 3,\ \ldots$ は初項7、公差 $-2$ なので、第 $k$ 項は $7+(k-1)\times(-2)=-2k+9$ です。</p><div style="text-align:center;margin:8px 0">$$\sum_{k=1}^{n}(-2k+9)=-2\cdot\frac{n(n+1)}{2}+9n=-n^2+8n$$</div><div class="def-box" style="margin-top:8px"><div class="def-title">✅ 答え</div><p style="font-size:14px;line-height:1.8">(1) $\displaystyle\sum_{k=1}^{n}3^{k-1}$　(2) $\displaystyle\sum_{k=1}^{10}k(2k-1)$　(3) $-n^2+8n$</p></div>
+  </div>
+  <button class="ptoggle-btn" onclick="togglePS(this,'ps_g3')">📝 練習してみよう（2問）</button>
+  <div class="practice-set" id="ps_g3">
+    <div class="pq-div">
+      <div class="pq-label">練習 ★-A</div>
+      <div class="pq-text">$2+5+8+11+\cdots+(3n-1)$ を計算した結果はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g3a')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g3a"><div class="hint-step" id="ht_g3a_1"><div class="hint-step-label">Step 1　Σで表す</div><p style="font-size:13px;line-height:1.8">初項2、公差3なので第 $k$ 項は $3k-1$ です。$\displaystyle\sum_{k=1}^{n}(3k-1)$ を計算します。</p><button class="hint-next-btn" onclick="nextHint('ht_g3a',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g3a_2"><div class="hint-step-label">Step 2　公式を使う</div><p style="font-size:13px;line-height:1.8">$3\cdot\dfrac{n(n+1)}{2}-n$ を通分して整理します。</p></div></div>
+      <div class="choices" id="ch_g3a"><button class="choice-btn" onclick="pickChoice('g3a',this,0)">① $\dfrac{n(3n+1)}{2}$</button><button class="choice-btn" onclick="pickChoice('g3a',this,1)">② $\dfrac{n(3n-1)}{2}$</button><button class="choice-btn" onclick="pickChoice('g3a',this,2)">③ $\dfrac{3n(n+1)}{2}$</button><button class="choice-btn" onclick="pickChoice('g3a',this,3)">④ $n(3n+1)$</button></div>
+      <button class="judge-btn" id="jb_g3a" onclick="judgeQ('g3a',0,'$3\\cdot\\dfrac{n(n+1)}{2}-n=\\dfrac{3n^2+3n-2n}{2}=\\dfrac{n(3n+1)}{2}$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g3a"></div>
+      <button class="retry-btn" onclick="retryQ('g3a','ht_g3a')">🔄 もう一度やり直す</button>
+    </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
+      <div class="pq-label">練習 ★-B</div>
+      <div class="pq-text">$7+5+3+1+\cdots+(-2n+9)$ を計算した結果はどれですか？</div>
+      <button class="hint-main-btn" onclick="openHints('ht_g3b')">💡 ヒントを見る（Step 1）</button>
+      <div class="hint-steps" id="ht_g3b"><div class="hint-step" id="ht_g3b_1"><div class="hint-step-label">Step 1　第 $k$ 項</div><p style="font-size:13px;line-height:1.8">初項7、公差 $-2$ なので第 $k$ 項は $-2k+9$ です。</p><button class="hint-next-btn" onclick="nextHint('ht_g3b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g3b_2"><div class="hint-step-label">Step 2　Σの公式</div><p style="font-size:13px;line-height:1.8">$-2\cdot\dfrac{n(n+1)}{2}+9n$ を整理します。</p></div></div>
+      <div class="choices" id="ch_g3b"><button class="choice-btn" onclick="pickChoice('g3b',this,0)">① $-n^2+8n$</button><button class="choice-btn" onclick="pickChoice('g3b',this,1)">② $-n^2+9n$</button><button class="choice-btn" onclick="pickChoice('g3b',this,2)">③ $n^2-8n$</button><button class="choice-btn" onclick="pickChoice('g3b',this,3)">④ $-2n^2+9n$</button></div>
+      <button class="judge-btn" id="jb_g3b" onclick="judgeQ('g3b',0,'$-n(n+1)+9n=-n^2+8n$ ✅')" disabled>判定する</button>
+      <div class="judge-result" id="jr_g3b"></div>
+      <button class="retry-btn" onclick="retryQ('g3b','ht_g3b')">🔄 もう一度やり直す</button>
+    </div>
+  </div>
+</div>
 </div><!-- /page-ex1 -->
 
 <!-- ===== 練習① ===== -->
@@ -501,6 +536,12 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
     <div class="ans-body"><div class="ans-label">解答</div>
       <p style="font-size:14px">$\dfrac{n(n+1)(2n+1)}{2}-\dfrac{7n(n+1)}{2}+4n = n(n-1)^2$</p></div>
+  </div>
+  <div class="prob-box"><div class="prob-num">問題 6</div>
+    <p style="font-size:14px">$1\cdot3+2\cdot4+3\cdot5+\cdots+10\cdot12$ をΣで表し、その値を求めなさい。</p>
+    <button class="ans-btn" onclick="toggleAns(this)">答えを見る</button>
+    <div class="ans-body"><div class="ans-label">解答</div>
+      <p style="font-size:14px;line-height:1.8">第 $k$ 項は $k(k+2)$<br>$\displaystyle\sum_{k=1}^{10}(k^2+2k)=385+110=495$</p></div>
   </div>
 </div>
 </div><!-- /page-pr1 -->
