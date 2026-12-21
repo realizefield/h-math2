@@ -506,26 +506,26 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   </div>
   <div class="card">
     <div class="clabel pr">問 1</div>
-    <p class="q-text">$f(x) = 4^x - 5(2^x + 2^{-x}) + 4^{-x}$ の最小値を求めよ。〈中部工大〉</p>
+    <p class="q-text">$f(x) = 9^x - 6(3^x + 3^{-x}) + 9^{-x} + 5$ の最小値を求めよ。〈中部工業大学類題〉</p>
     <div class="choices" id="ch-p3q1">
-      <button class="ch" onclick="ans2('p3q1','pr3',3,0)"><span class="cnum">①</span>最小値 $-2$（$x = 0$）</button>
-      <button class="ch" onclick="ans2('p3q1','pr3',3,1)"><span class="cnum">②</span>最小値 $-\dfrac{21}{4}$（$x = \pm 1$）</button>
-      <button class="ch" onclick="ans2('p3q1','pr3',3,2)"><span class="cnum">③</span>最小値 $-10$（$t = 2$）</button>
-      <button class="ch" onclick="ans2('p3q1','pr3',3,3)"><span class="cnum">④</span>最小値 $-\dfrac{33}{4}$（$x = \pm 1$）</button>
+      <button class="ch" onclick="ans2('p3q1','pr3',3,0)"><span class="cnum">①</span>最小値 $-5$（$x = 0$）</button>
+      <button class="ch" onclick="ans2('p3q1','pr3',3,1)"><span class="cnum">②</span>最小値 $-11$（$t = 3$）</button>
+      <button class="ch" onclick="ans2('p3q1','pr3',3,2)"><span class="cnum">③</span>最小値 $-2$（$t = 2$）</button>
+      <button class="ch" onclick="ans2('p3q1','pr3',3,3)"><span class="cnum">④</span>最小値 $-6$（$t = 3$）</button>
     </div>
-    <div class="fb-ok" id="fb-ok-p3q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$t = 2^x + 2^{-x}$（$t \geqq 2$）、$4^x + 4^{-x} = t^2 - 2$</div><div class="fb-step">$f = t^2 - 2 - 5t = (t - \frac{5}{2})^2 - \frac{33}{4}$</div><div class="fb-step fb-ans">頂点 $t = \frac{5}{2} \geqq 2$ → 最小値 $-\frac{33}{4}$（$x = \pm 1$）</div></div></div></div>
-    <div class="fb-ng" id="fb-ng-p3q1"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$f = (t^2-2) - 5t = t^2 - 5t - 2 = (t-\frac{5}{2})^2 - \frac{33}{4}$<br>頂点 $t=\frac{5}{2}$ が変域 $t\geqq 2$ 内</div><div class="fb-step fb-ans">最小値 $-\frac{33}{4}$（$t = \frac{5}{2}$、$x = \pm 1$）</div></div></div><button class="reset-btn" onclick="resetQ2('p3q1','pr3')">🔄 もう一度</button></div>
+    <div class="fb-ok" id="fb-ok-p3q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$t = 3^x + 3^{-x}$（$t \geqq 2$）、$9^x + 9^{-x} = t^2 - 2$</div><div class="fb-step">$f = t^2 - 2 - 6t + 5 = (t - 3)^2 - 6$</div><div class="fb-step fb-ans">頂点 $t = 3 \geqq 2$ → 最小値 $-6$（$t = 3$ のとき）</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p3q1"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$f = (t^2-2) - 6t + 5 = t^2 - 6t + 3 = (t-3)^2 - 6$<br>頂点 $t=3$ が変域 $t\geqq 2$ 内</div><div class="fb-step fb-ans">最小値 $-6$（$t = 3$ のとき）</div></div></div><button class="reset-btn" onclick="resetQ2('p3q1','pr3')">🔄 もう一度</button></div>
     <hr class="prob-divider">
     <div class="clabel pr">問 2</div>
-    <p class="q-text">$y = -(4^x + 4^{-x}) + 3(2^x + 2^{-x})$ の最大値を求めよ。〈青山学院大〉</p>
+    <p class="q-text">$y = -(9^x + 9^{-x}) + 5(3^x + 3^{-x})$ の最大値を求めよ。〈青山学院大学類題〉</p>
     <div class="choices" id="ch-p3q2">
-      <button class="ch" onclick="ans2('p3q2','pr3',3,0)"><span class="cnum">①</span>最大値 $\dfrac{17}{4}$</button>
-      <button class="ch" onclick="ans2('p3q2','pr3',3,1)"><span class="cnum">②</span>最大値 $2$</button>
-      <button class="ch" onclick="ans2('p3q2','pr3',3,2)"><span class="cnum">③</span>最大値 $6$</button>
-      <button class="ch" onclick="ans2('p3q2','pr3',3,3)"><span class="cnum">④</span>最大値 $4$</button>
+      <button class="ch" onclick="ans2('p3q2','pr3',3,0)"><span class="cnum">①</span>最大値 $8$</button>
+      <button class="ch" onclick="ans2('p3q2','pr3',3,1)"><span class="cnum">②</span>最大値 $4$</button>
+      <button class="ch" onclick="ans2('p3q2','pr3',3,2)"><span class="cnum">③</span>最大値 $\dfrac{25}{4}$</button>
+      <button class="ch" onclick="ans2('p3q2','pr3',3,3)"><span class="cnum">④</span>最大値 $\dfrac{33}{4}$</button>
     </div>
-    <div class="fb-ok" id="fb-ok-p3q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$t = 2^x + 2^{-x}$（$t \geqq 2$）、$4^x+4^{-x} = t^2-2$</div><div class="fb-step">$y = -(t^2-2)+3t = -t^2+3t+2 = -(t-\frac{3}{2})^2 + \frac{17}{4}$</div><div class="fb-step">頂点 $t = \frac{3}{2} < 2$（変域外）→ $t \geqq 2$ で単調減少</div><div class="fb-step fb-ans">$t = 2$ で最大：$y = -4+6+2 = 4$（$x = 0$）</div></div></div></div>
-    <div class="fb-ng" id="fb-ng-p3q2"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">頂点 $t=\frac{3}{2} < 2$ → 変域 $t\geqq 2$ では $t=2$ が最大に近い端点<br>$t=2$：$y=-4+6+2=4$</div></div></div><button class="reset-btn" onclick="resetQ2('p3q2','pr3')">🔄 もう一度</button></div>
+    <div class="fb-ok" id="fb-ok-p3q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$t = 3^x + 3^{-x}$（$t \geqq 2$）、$9^x+9^{-x} = t^2-2$</div><div class="fb-step">$y = -(t^2-2)+5t = -t^2+5t+2 = -(t-\frac{5}{2})^2 + \frac{33}{4}$</div><div class="fb-step">頂点 $t = \frac{5}{2} \geqq 2$（変域内）</div><div class="fb-step fb-ans">$t = \frac{5}{2}$ で最大：$y = \frac{33}{4}$（$3^x = 2$ または $\frac{1}{2}$、つまり $x = \pm\log_3 2$）</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p3q2"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$y=-(t-\frac{5}{2})^2+\frac{33}{4}$、頂点 $t=\frac{5}{2}$ は変域 $t\geqq 2$ の中にあります<br>$t=2$ の $y=8$ は最大ではありません</div><div class="fb-step fb-ans">最大値 $\frac{33}{4}$（$t=\frac{5}{2}$）</div></div></div><button class="reset-btn" onclick="resetQ2('p3q2','pr3')">🔄 もう一度</button></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2.html" class="mini-nav-btn index">📋 単元表に戻る</a>

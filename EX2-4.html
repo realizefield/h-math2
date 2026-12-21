@@ -243,37 +243,37 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     <div class="pr-q">
       <div class="pr-label">問1　次の方程式を解きなさい。</div>
       <p style="font-size:14px;margin-top:8px">(1) $\log_2(x+3) = 3$</p>
-      <p style="font-size:14px;margin-top:6px">(2) $\log_{\frac{1}{2}}(x-2) = 2$　〈久留米工業大〉</p>
-      <p style="font-size:14px;margin-top:6px">(3) $\log_2 x + \log_2(x-2) = 3$　〈福井工業大〉</p>
+      <p style="font-size:14px;margin-top:6px">(2) $\log_{\frac{1}{3}}(x-1) = 2$　〈久留米工業大学類題〉</p>
+      <p style="font-size:14px;margin-top:6px">(3) $\log_3 x + \log_3(x-2) = 1$　〈福井工業大学類題〉</p>
       <button class="toggle-ans-btn" onclick="toggleAns('pa1')">答えを見る</button>
       <div class="ans-body" id="pa1">
         (1) 真数条件：$x + 3 > 0$ より $x > -3$<br>
         $3 = \log_2 8$ と変形 → $\log_2(x+3) = \log_2 8$ → $x + 3 = 8$<br>
         $x = 5$（真数条件を満たす ✅）<br><br>
-        (2) 真数条件：$x - 2 > 0$ より $x > 2$<br>
-        $2 = 2\log_{\frac{1}{2}} \frac{1}{2} = \log_{\frac{1}{2}} \left(\frac{1}{2}\right)^2 = \log_{\frac{1}{2}} \frac{1}{4}$<br>
-        $\log_{\frac{1}{2}}(x-2) = \log_{\frac{1}{2}} \frac{1}{4}$ → $x - 2 = \frac{1}{4}$<br>
-        $x = \frac{9}{4}$（真数条件を満たす ✅）<br><br>
+        (2) 真数条件：$x - 1 > 0$ より $x > 1$<br>
+        $2 = 2\log_{\frac{1}{3}} \frac{1}{3} = \log_{\frac{1}{3}} \left(\frac{1}{3}\right)^2 = \log_{\frac{1}{3}} \frac{1}{9}$<br>
+        $\log_{\frac{1}{3}}(x-1) = \log_{\frac{1}{3}} \frac{1}{9}$ → $x - 1 = \frac{1}{9}$<br>
+        $x = \frac{10}{9}$（真数条件を満たす ✅）<br><br>
         (3) 真数条件：$x > 0$ かつ $x - 2 > 0$ より $x > 2$<br>
-        $\log_2 x(x-2) = \log_2 8$ → $x(x-2) = 8$ → $x^2 - 2x - 8 = 0$<br>
-        $(x-4)(x+2) = 0$ → $x = 4$ または $x = -2$<br>
-        $x > 2$ より $x = 4$ ✅
+        $\log_3 x(x-2) = \log_3 3$ → $x(x-2) = 3$ → $x^2 - 2x - 3 = 0$<br>
+        $(x-3)(x+1) = 0$ → $x = 3$ または $x = -1$<br>
+        $x > 2$ より $x = 3$ ✅
       </div>
     </div>
 
     <div class="pr-q">
       <div class="pr-label">問2　次の方程式を解きなさい。</div>
-      <p style="font-size:14px;margin-top:8px">$\log_3 x - \log_9(x+6) = 0$　〈城西大〉</p>
+      <p style="font-size:14px;margin-top:8px">$\log_2 x - \log_4(x+2) = 0$　〈城西大学類題〉</p>
       <button class="toggle-ans-btn" onclick="toggleAns('pa2')">答えを見る</button>
       <div class="ans-body" id="pa2">
-        真数条件：$x > 0$ かつ $x + 6 > 0$ より $x > 0$<br><br>
-        $\log_9(x+6) = \dfrac{\log_3(x+6)}{\log_3 9} = \dfrac{\log_3(x+6)}{2}$<br><br>
-        方程式は $\log_3 x - \dfrac{\log_3(x+6)}{2} = 0$<br>
-        両辺 $\times 2$：$2\log_3 x = \log_3(x+6)$<br>
-        $\log_3 x^2 = \log_3(x+6)$<br>
-        $x^2 = x + 6$ → $x^2 - x - 6 = 0$ → $(x-3)(x+2) = 0$<br>
-        $x = 3$ または $x = -2$<br>
-        $x > 0$ より $x = 3$ ✅
+        真数条件：$x > 0$ かつ $x + 2 > 0$ より $x > 0$<br><br>
+        $\log_4(x+2) = \dfrac{\log_2(x+2)}{\log_2 4} = \dfrac{\log_2(x+2)}{2}$<br><br>
+        方程式は $\log_2 x - \dfrac{\log_2(x+2)}{2} = 0$<br>
+        両辺 $\times 2$：$2\log_2 x = \log_2(x+2)$<br>
+        $\log_2 x^2 = \log_2(x+2)$<br>
+        $x^2 = x + 2$ → $x^2 - x - 2 = 0$ → $(x-2)(x+1) = 0$<br>
+        $x = 2$ または $x = -1$<br>
+        $x > 0$ より $x = 2$ ✅
       </div>
     </div>
   </div>
@@ -373,21 +373,21 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 
     <div class="ex-box">
       <div class="ex-label">📝 例題３</div>
-      <p style="font-size:14px">方程式 $\log_2 x + 2 - \dfrac{3}{\log_2 x} = 0$ を解きなさい。　〈流通科学大〉</p>
+      <p style="font-size:14px">方程式 $\log_2 x - 1 - \dfrac{6}{\log_2 x} = 0$ を解きなさい。　〈流通科学大学類題〉</p>
       <div class="step-wrap">
         <button class="step-btn" onclick="toggleStep('sol3')">解答を見る</button>
         <div class="step-body" id="sol3">
           <div class="calc-step">
             <div class="cs-label">$\log_2 x = t$ とおく（$x > 0$、$x \neq 1$ より $t \neq 0$）</div>
-            <p style="margin-bottom:4px">$t + 2 - \dfrac{3}{t} = 0$　両辺に $t$ をかけて</p>
-            <p style="margin-bottom:4px">$t^2 + 2t - 3 = 0$ → $(t+3)(t-1) = 0$</p>
-            <p>$t = -3$ または $t = 1$</p>
+            <p style="margin-bottom:4px">$t - 1 - \dfrac{6}{t} = 0$　両辺に $t$ をかけて</p>
+            <p style="margin-bottom:4px">$t^2 - t - 6 = 0$ → $(t-3)(t+2) = 0$</p>
+            <p>$t = 3$ または $t = -2$</p>
           </div>
           <div class="calc-step">
             <div class="cs-label">$t$ を $x$ に戻す</div>
-            <p style="margin-bottom:4px">$t = -3$ のとき $\log_2 x = -3$ → $x = 2^{-3} = \dfrac{1}{8}$</p>
-            <p>$t = 1$ のとき $\log_2 x = 1$ → $x = 2$</p>
-            <p style="margin-top:6px">答え：$x = \dfrac{1}{8},\ x = 2$</p>
+            <p style="margin-bottom:4px">$t = 3$ のとき $\log_2 x = 3$ → $x = 2^{3} = 8$</p>
+            <p>$t = -2$ のとき $\log_2 x = -2$ → $x = 2^{-2} = \dfrac{1}{4}$</p>
+            <p style="margin-top:6px">答え：$x = \dfrac{1}{4},\ x = 8$</p>
           </div>
         </div>
       </div>
@@ -441,37 +441,37 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 
     <div class="pr-q">
       <div class="pr-label">問1　次の方程式を解きなさい。</div>
-      <p style="font-size:14px;margin-top:8px">(1) $\log_2 x + 2 - \dfrac{3}{\log_2 x} = 0$　〈流通科学大〉</p>
-      <p style="font-size:14px;margin-top:6px">(2) $\log_x 4 - \log_4 x^2 - 1 = 0$　〈岐阜薬科大〉</p>
+      <p style="font-size:14px;margin-top:8px">(1) $\log_2 x - 1 - \dfrac{6}{\log_2 x} = 0$　〈流通科学大学類題〉</p>
+      <p style="font-size:14px;margin-top:6px">(2) $\log_x 9 - \log_9 x^2 - 1 = 0$　〈岐阜薬科大学類題〉</p>
       <button class="toggle-ans-btn" onclick="toggleAns('pb1')">答えを見る</button>
       <div class="ans-body" id="pb1">
         (1) $\log_2 x = t$（$x > 0$、$x \neq 1$ より $t \neq 0$）とおく<br>
-        $t + 2 - \dfrac{3}{t} = 0$ → $t^2 + 2t - 3 = 0$ → $(t+3)(t-1) = 0$<br>
-        $t = -3$ → $x = 2^{-3} = \dfrac{1}{8}$<br>
-        $t = 1$ → $x = 2$<br>
-        答え：$x = \dfrac{1}{8},\ x = 2$<br><br>
-        (2) 真数条件：$x > 0$、$x \neq 1$<br>
-        底の変換：$\log_x 4 = \dfrac{\log_2 4}{\log_2 x} = \dfrac{2}{\log_2 x}$、$\log_4 x^2 = \dfrac{2\log_2 x}{\log_2 4} = \dfrac{2\log_2 x}{2} = \log_2 x$<br>
-        $\log_2 x = t$（$t \neq 0$）とおくと<br>
-        $\dfrac{2}{t} - t - 1 = 0$ → $2 - t^2 - t = 0$ → $t^2 + t - 2 = 0$ → $(t+2)(t-1) = 0$<br>
+        $t - 1 - \dfrac{6}{t} = 0$ → $t^2 - t - 6 = 0$ → $(t-3)(t+2) = 0$<br>
+        $t = 3$ → $x = 2^{3} = 8$<br>
         $t = -2$ → $x = 2^{-2} = \dfrac{1}{4}$<br>
-        $t = 1$ → $x = 2$<br>
-        答え：$x = \dfrac{1}{4},\ x = 2$
+        答え：$x = \dfrac{1}{4},\ x = 8$<br><br>
+        (2) 真数条件：$x > 0$、$x \neq 1$<br>
+        底の変換：$\log_x 9 = \dfrac{\log_3 9}{\log_3 x} = \dfrac{2}{\log_3 x}$、$\log_9 x^2 = \dfrac{2\log_3 x}{\log_3 9} = \dfrac{2\log_3 x}{2} = \log_3 x$<br>
+        $\log_3 x = t$（$t \neq 0$）とおくと<br>
+        $\dfrac{2}{t} - t - 1 = 0$ → $2 - t^2 - t = 0$ → $t^2 + t - 2 = 0$ → $(t+2)(t-1) = 0$<br>
+        $t = -2$ → $x = 3^{-2} = \dfrac{1}{9}$<br>
+        $t = 1$ → $x = 3$<br>
+        答え：$x = \dfrac{1}{9},\ x = 3$
       </div>
     </div>
 
     <div class="pr-q">
-      <div class="pr-label">問2（入試）　$\log_2(x^2 - 10x + 17) = 3$ の解を $\alpha,\ \beta$ とするとき、$\alpha\beta$ の値を求めよ。　〈自治医科大〉</div>
+      <div class="pr-label">問2（入試類題）　$\log_3(x^2 - 8x + 10) = 1$ の解を $\alpha,\ \beta$ とするとき、$\alpha\beta$ の値を求めよ。　〈自治医科大学類題〉</div>
       <button class="toggle-ans-btn" onclick="toggleAns('pb2')">答えを見る</button>
       <div class="ans-body" id="pb2">
-        真数条件：$x^2 - 10x + 17 > 0$ … ①<br><br>
-        $3 = \log_2 8$ と変形 → $\log_2(x^2 - 10x + 17) = \log_2 8$<br>
-        $x^2 - 10x + 17 = 8$<br>
-        $x^2 - 10x + 9 = 0$ → $(x-1)(x-9) = 0$<br>
-        $x = 1$ または $x = 9$<br><br>
-        $x = 1$ のとき：$1 - 10 + 17 = 8 > 0$ ✅<br>
-        $x = 9$ のとき：$81 - 90 + 17 = 8 > 0$ ✅<br><br>
-        両方が真数条件を満たすので $\alpha\beta = 1 \times 9 = 9$
+        真数条件：$x^2 - 8x + 10 > 0$ … ①<br><br>
+        $1 = \log_3 3$ と変形 → $\log_3(x^2 - 8x + 10) = \log_3 3$<br>
+        $x^2 - 8x + 10 = 3$<br>
+        $x^2 - 8x + 7 = 0$ → $(x-1)(x-7) = 0$<br>
+        $x = 1$ または $x = 7$<br><br>
+        $x = 1$ のとき：$1 - 8 + 10 = 3 > 0$ ✅<br>
+        $x = 7$ のとき：$49 - 56 + 10 = 3 > 0$ ✅<br><br>
+        両方が真数条件を満たすので $\alpha\beta = 1 \times 7 = 7$
       </div>
     </div>
   </div>

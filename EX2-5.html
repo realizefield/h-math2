@@ -367,27 +367,27 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 
     <div class="ex-box">
       <div class="ex-label">📝 例題２</div>
-      <p style="font-size:14px">$\log_2(x+2) \leqq 1 + \log_4(x+3)$ を解きなさい。　〈愛知工大〉</p>
+      <p style="font-size:14px">$\log_2(x+1) \leqq 1 + \log_4(x+4)$ を解きなさい。　〈愛知工業大学類題〉</p>
       <div class="step-wrap">
         <button class="step-btn" onclick="toggleStep('sol2')">解答を見る</button>
         <div class="step-body" id="sol2">
           <div class="calc-step">
             <div class="cs-label">真数条件を確認する</div>
-            <p><span class="shinsu-badge">真数条件</span>$x + 2 > 0$ かつ $x + 3 > 0$ より $x > -2$ … ①</p>
+            <p><span class="shinsu-badge">真数条件</span>$x + 1 > 0$ かつ $x + 4 > 0$ より $x > -1$ … ①</p>
           </div>
           <div class="calc-step">
             <div class="cs-label">$\log_4$ を底 2 に変換して整理</div>
-            <p style="margin-bottom:4px">$\log_4(x+3) = \dfrac{\log_2(x+3)}{\log_2 4} = \dfrac{\log_2(x+3)}{2}$</p>
-            <p style="margin-bottom:4px">$\log_2(x+2) \leqq \log_2 2 + \dfrac{\log_2(x+3)}{2}$</p>
-            <p>両辺 $\times 2$：$2\log_2(x+2) \leqq 2 + \log_2(x+3)$</p>
+            <p style="margin-bottom:4px">$\log_4(x+4) = \dfrac{\log_2(x+4)}{\log_2 4} = \dfrac{\log_2(x+4)}{2}$</p>
+            <p style="margin-bottom:4px">$\log_2(x+1) \leqq \log_2 2 + \dfrac{\log_2(x+4)}{2}$</p>
+            <p>両辺 $\times 2$：$2\log_2(x+1) \leqq 2 + \log_2(x+4)$</p>
           </div>
           <div class="calc-step">
             <div class="cs-label">真数の比較（底 $2 > 1$、増加関数）</div>
-            <p style="margin-bottom:4px">$\log_2(x+2)^2 \leqq \log_2 4(x+3)$</p>
-            <p style="margin-bottom:4px">$(x+2)^2 \leqq 4(x+3)$</p>
-            <p style="margin-bottom:4px">$x^2 - 8 \leqq 0$ → $-2\sqrt{2} \leqq x \leqq 2\sqrt{2}$ … ②</p>
-            <p>①と②の共通範囲より　$-2 < x \leqq 2\sqrt{2}$</p>
-            <button class="pop-graph-btn" onclick="openPopGraph('gt1','解説：底 $a=2>1$ は増加関数','$(x+2)^2 \leqq 4(x+3)$ のように、不等号の向きはそのまま真数を比較できます。')">📈 グラフで確認</button>
+            <p style="margin-bottom:4px">$\log_2(x+1)^2 \leqq \log_2 4(x+4)$</p>
+            <p style="margin-bottom:4px">$(x+1)^2 \leqq 4(x+4)$</p>
+            <p style="margin-bottom:4px">$x^2 - 2x - 15 \leqq 0$ → $(x+3)(x-5) \leqq 0$ → $-3 \leqq x \leqq 5$ … ②</p>
+            <p>①と②の共通範囲より　$-1 < x \leqq 5$</p>
+            <button class="pop-graph-btn" onclick="openPopGraph('gt1','解説：底 $a=2>1$ は増加関数','$(x+1)^2 \leqq 4(x+4)$ のように、不等号の向きはそのまま真数を比較できます。')">📈 グラフで確認</button>
           </div>
         </div>
       </div>
@@ -395,20 +395,20 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 
     <div class="ex-box">
       <div class="ex-label">📝 例題３</div>
-      <p style="font-size:14px">$2\log_{\frac{1}{2}}(x-3) < \log_{\frac{1}{2}}(2x-1)$ を解きなさい。　〈帝京大〉</p>
+      <p style="font-size:14px">$2\log_{\frac{1}{2}}(x-2) < \log_{\frac{1}{2}}(x+10)$ を解きなさい。　〈帝京大学類題〉</p>
       <div class="step-wrap">
         <button class="step-btn" onclick="toggleStep('sol3')">解答を見る</button>
         <div class="step-body" id="sol3">
           <div class="calc-step">
             <div class="cs-label">真数条件</div>
-            <p><span class="shinsu-badge">真数条件</span>$x - 3 > 0$ かつ $2x - 1 > 0$ より $x > 3$ … ①</p>
+            <p><span class="shinsu-badge">真数条件</span>$x - 2 > 0$ かつ $x + 10 > 0$ より $x > 2$ … ①</p>
           </div>
           <div class="calc-step">
             <div class="cs-label">底 $\frac{1}{2} < 1$（減少関数）→ 真数比較で不等号逆転</div>
-            <p style="margin-bottom:4px">$\log_{\frac{1}{2}}(x-3)^2 < \log_{\frac{1}{2}}(2x-1)$</p>
-            <p style="margin-bottom:4px">減少関数なので逆転：$(x-3)^2 > 2x-1$</p>
-            <p style="margin-bottom:4px">$x^2 - 8x + 10 > 0$ → $x < 4 - \sqrt{6}$ または $x > 4 + \sqrt{6}$ … ②</p>
-            <p>①と②の共通範囲より　$x > 4 + \sqrt{6}$<br>（$4 + \sqrt{6} \approx 6.4$、$x > 3$ との共通部分）</p>
+            <p style="margin-bottom:4px">$\log_{\frac{1}{2}}(x-2)^2 < \log_{\frac{1}{2}}(x+10)$</p>
+            <p style="margin-bottom:4px">減少関数なので逆転：$(x-2)^2 > x+10$</p>
+            <p style="margin-bottom:4px">$x^2 - 5x - 6 > 0$ → $(x+1)(x-6) > 0$ → $x < -1$ または $x > 6$ … ②</p>
+            <p>①と②の共通範囲より　$x > 6$</p>
             <button class="pop-graph-btn" onclick="openPopGraph('lt1','解説：底 $a=\\frac{1}{2}<1$ は減少関数','減少関数では大小関係が逆転します。\n$\log$ の不等号が $<$ なら、真数の不等号は $>$ になります。')">📉 グラフで確認</button>
           </div>
         </div>
@@ -463,24 +463,25 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 
     <div class="pr-q">
       <div class="pr-label">問1　次の不等式を解きなさい。</div>
-      <p style="font-size:14px;margin-top:8px">(1) $2\log_2(x-3) < \log_2 4x$　〈神奈川大〉</p>
-      <p style="font-size:14px;margin-top:6px">(2) $\log_2(x+2) \leqq 1 + \log_4(x+3)$　〈愛知工大〉</p>
-      <p style="font-size:14px;margin-top:6px">(3) $2\log_{\frac{1}{2}}(x-2) > \log_{\frac{1}{2}}(2x-1)$　〈帝京大〉</p>
+      <p style="font-size:14px;margin-top:8px">(1) $2\log_2(x-2) < \log_2 2x$　〈神奈川大学類題〉</p>
+      <p style="font-size:14px;margin-top:6px">(2) $\log_2(x+1) \leqq 1 + \log_4(x+4)$　〈愛知工業大学類題〉</p>
+      <p style="font-size:14px;margin-top:6px">(3) $2\log_{\frac{1}{2}}(x-1) > \log_{\frac{1}{2}}(x+5)$　〈帝京大学類題〉</p>
       <button class="toggle-ans-btn" onclick="toggleAns('pb1')">答えを見る</button>
       <div class="ans-body" id="pb1">
-        (1) 真数条件：$x > 3$ … ①<br>
-        底 $2>1$（増加）→ $(x-3)^2 < 4x$ → $x^2-10x+9 < 0$ → $(x-1)(x-9)<0$ → $1 < x < 9$ … ②<br>
-        ①と②の共通範囲より　$3 < x < 9$<br><br>
-        (2) 真数条件：$x > -2$ … ①<br>
-        $\log_4(x+3) = \frac{\log_2(x+3)}{2}$ と変換<br>
-        両辺 $\times 2$：$2\log_2(x+2) \leqq 2 + \log_2(x+3)$<br>
-        $\log_2(x+2)^2 \leqq \log_2 4(x+3)$<br>
-        底 $2>1$（増加）→ $(x+2)^2 \leqq 4(x+3)$ → $x^2 - 8 \leqq 0$ → $-2\sqrt{2} \leqq x \leqq 2\sqrt{2}$ … ②<br>
-        ①と②の共通範囲より　$-2 < x \leqq 2\sqrt{2}$<br><br>
-        (3) 真数条件：$x > 3$ … ①（$x-2>0$ かつ $2x-1>0$ の共通部分）<br>
-        底 $\frac{1}{2}<1$（減少）→ $(x-2)^2 < 2x-1$ ← 不等号逆転<br>
-        $x^2 - 6x + 5 < 0$ → $(x-1)(x-5) < 0$ → $1 < x < 5$ … ②<br>
-        ①と②の共通範囲より　$3 < x < 5$
+        (1) 真数条件：$x - 2 > 0$ かつ $2x > 0$ より $x > 2$ … ①<br>
+        $2\log_2(x-2) = \log_2(x-2)^2$ なので $\log_2(x-2)^2 < \log_2 2x$<br>
+        底 $2>1$（増加）→ $(x-2)^2 < 2x$ → $x^2-6x+4 < 0$ → $3-\sqrt{5} < x < 3+\sqrt{5}$ … ②<br>
+        ①と②の共通範囲より　$2 < x < 3+\sqrt{5}$（$3-\sqrt{5} \approx 0.76$ は $2$ より小さい）<br><br>
+        (2) 真数条件：$x > -1$ … ①<br>
+        $\log_4(x+4) = \frac{\log_2(x+4)}{2}$ と変換<br>
+        両辺 $\times 2$：$2\log_2(x+1) \leqq 2 + \log_2(x+4)$<br>
+        $\log_2(x+1)^2 \leqq \log_2 4(x+4)$<br>
+        底 $2>1$（増加）→ $(x+1)^2 \leqq 4(x+4)$ → $x^2 - 2x - 15 \leqq 0$ → $-3 \leqq x \leqq 5$ … ②<br>
+        ①と②の共通範囲より　$-1 < x \leqq 5$<br><br>
+        (3) 真数条件：$x > 1$ … ①（$x-1>0$ かつ $x+5>0$ の共通部分）<br>
+        底 $\frac{1}{2}<1$（減少）→ $(x-1)^2 < x+5$ ← 不等号逆転<br>
+        $x^2 - 3x - 4 < 0$ → $(x+1)(x-4) < 0$ → $-1 < x < 4$ … ②<br>
+        ①と②の共通範囲より　$1 < x < 4$
       </div>
     </div>
   </div>

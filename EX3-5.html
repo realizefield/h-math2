@@ -566,11 +566,11 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
       <button class="retry-btn" onclick="retryQ('g9a','ht_g9a')">🔄 もう一度やり直す</button>
     </div><hr style="border:none;border-top:1px dashed #90caf9;margin:14px 0"><div class="pq-div">
       <div class="pq-label">練習 ★-B</div>
-      <div class="pq-text">$a_1=1,\ 3a_{n+1}-a_n-6=0$ の一般項はどれですか？（山形大）</div>
+      <div class="pq-text">$a_1=2,\ 2a_{n+1}-a_n-4=0$ の一般項はどれですか？（山形大学類題）</div>
       <button class="hint-main-btn" onclick="openHints('ht_g9b')">💡 ヒントを見る（Step 1）</button>
-      <div class="hint-steps" id="ht_g9b"><div class="hint-step" id="ht_g9b_1"><div class="hint-step-label">Step 1　形を直す</div><p style="font-size:13px;line-height:1.8">$a_{n+1}=\dfrac{1}{3}a_n+2$ にします。</p><button class="hint-next-btn" onclick="nextHint('ht_g9b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g9b_2"><div class="hint-step-label">Step 2　特性方程式</div><p style="font-size:13px;line-height:1.8">$c=\dfrac{1}{3}c+2$ より $c=3$。初項は $1-3=-2$ です。</p></div></div>
-      <div class="choices" id="ch_g9b"><button class="choice-btn" onclick="pickChoice('g9b',this,0)">① $3-2\left(\dfrac{1}{3}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,1)">② $3+2\left(\dfrac{1}{3}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,2)">③ $3-\left(\dfrac{1}{3}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,3)">④ $2-\left(\dfrac{1}{3}\right)^{n}$</button></div>
-      <button class="judge-btn" id="jb_g9b" onclick="judgeQ('g9b',0,'$a_n-3=-2\\left(\\dfrac{1}{3}\\right)^{n-1}$ より $a_n=3-2\\left(\\dfrac{1}{3}\\right)^{n-1}$ ✅')" disabled>判定する</button>
+      <div class="hint-steps" id="ht_g9b"><div class="hint-step" id="ht_g9b_1"><div class="hint-step-label">Step 1　形を直す</div><p style="font-size:13px;line-height:1.8">$a_{n+1}=\dfrac{1}{2}a_n+2$ にします。</p><button class="hint-next-btn" onclick="nextHint('ht_g9b',2)">Step 2 へ ▶</button></div><div class="hint-step" id="ht_g9b_2"><div class="hint-step-label">Step 2　特性方程式</div><p style="font-size:13px;line-height:1.8">$c=\dfrac{1}{2}c+2$ より $c=4$。$\{a_n-4\}$ は初項 $2-4=-2$、公比 $\dfrac{1}{2}$ の等比数列です。</p></div></div>
+      <div class="choices" id="ch_g9b"><button class="choice-btn" onclick="pickChoice('g9b',this,0)">① $4-2\left(\dfrac{1}{2}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,1)">② $4+2\left(\dfrac{1}{2}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,2)">③ $4-\left(\dfrac{1}{2}\right)^{n-1}$</button><button class="choice-btn" onclick="pickChoice('g9b',this,3)">④ $2-\left(\dfrac{1}{2}\right)^{n}$</button></div>
+      <button class="judge-btn" id="jb_g9b" onclick="judgeQ('g9b',0,'$a_n-4=-2\\left(\\dfrac{1}{2}\\right)^{n-1}$ より $a_n=4-2\\left(\\dfrac{1}{2}\\right)^{n-1}$ ✅')" disabled>判定する</button>
       <div class="judge-result" id="jr_g9b"></div>
       <button class="retry-btn" onclick="retryQ('g9b','ht_g9b')">🔄 もう一度やり直す</button>
     </div>

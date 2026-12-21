@@ -199,23 +199,23 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 
     <div class="ex-box">
       <div class="ex-label">📝 例題２（やや複雑）</div>
-      <p style="font-size:14px">$\log_{10} 2 = 0.3010$、$\log_{10} 3 = 0.4771$ として、$18^{50}$ の桁数を求めよ。　〈群馬大〉</p>
+      <p style="font-size:14px">$\log_{10} 2 = 0.3010$、$\log_{10} 3 = 0.4771$ として、$12^{40}$ の桁数を求めよ。　〈群馬大学類題〉</p>
       <div class="step-wrap">
         <button class="step-btn" onclick="toggleStep('sol2')">解答を見る</button>
         <div class="step-body" id="sol2">
           <div class="calc-step">
-            <div class="cs-label">① $18 = 2 \times 3^2$ に分解して常用対数をとる</div>
-            <p style="margin-bottom:4px">$\log_{10} 18^{50} = 50\log_{10} 18$</p>
-            <p style="margin-bottom:4px">$= 50\log_{10}(2 \times 3^2)$</p>
-            <p style="margin-bottom:4px">$= 50(\log_{10} 2 + 2\log_{10} 3)$</p>
-            <p style="margin-bottom:4px">$= 50(0.3010 + 2 \times 0.4771)$</p>
-            <p>$= 50 \times 1.2552 = 62.76$</p>
+            <div class="cs-label">① $12 = 2^2 \times 3$ に分解して常用対数をとる</div>
+            <p style="margin-bottom:4px">$\log_{10} 12^{40} = 40\log_{10} 12$</p>
+            <p style="margin-bottom:4px">$= 40\log_{10}(2^2 \times 3)$</p>
+            <p style="margin-bottom:4px">$= 40(2\log_{10} 2 + \log_{10} 3)$</p>
+            <p style="margin-bottom:4px">$= 40(2 \times 0.3010 + 0.4771)$</p>
+            <p>$= 40 \times 1.0791 = 43.164$</p>
           </div>
           <div class="calc-step">
             <div class="cs-label">② はさんで桁数を決める</div>
-            <p style="margin-bottom:4px">$62 \leqq 62.76 < 63$ なので</p>
-            <p style="margin-bottom:4px">$10^{62} \leqq 18^{50} < 10^{63}$</p>
-            <p style="margin-top:8px;font-weight:700;color:#1b5e20">$\therefore\ 18^{50}$ は <strong>63桁</strong> の数</p>
+            <p style="margin-bottom:4px">$43 \leqq 43.164 < 44$ なので</p>
+            <p style="margin-bottom:4px">$10^{43} \leqq 12^{40} < 10^{44}$</p>
+            <p style="margin-top:8px;font-weight:700;color:#1b5e20">$\therefore\ 12^{40}$ は <strong>44桁</strong> の数</p>
           </div>
         </div>
       </div>
@@ -285,13 +285,13 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
     </div>
 
     <div class="pr-q">
-      <div class="pr-label">問2　$\log_{10} 2 = 0.3010$、$\log_{10} 3 = 0.4771$ として $18^{50}$ の桁数を求めよ。　〈群馬大〉</div>
+      <div class="pr-label">問2　$\log_{10} 2 = 0.3010$、$\log_{10} 3 = 0.4771$ として $12^{40}$ の桁数を求めよ。　〈群馬大学類題〉</div>
       <button class="toggle-ans-btn" onclick="toggleAns('pa2')">答えを見る</button>
       <div class="ans-body" id="pa2">
-        $\log_{10} 18^{50} = 50\log_{10}(2 \times 3^2)$<br>
-        $= 50(\log_{10} 2 + 2\log_{10} 3)$<br>
-        $= 50(0.3010 + 0.9542) = 50 \times 1.2552 = 62.76$<br>
-        $62 \leqq 62.76 < 63$ → <strong>63桁</strong>
+        $\log_{10} 12^{40} = 40\log_{10}(2^2 \times 3)$<br>
+        $= 40(2\log_{10} 2 + \log_{10} 3)$<br>
+        $= 40(0.6020 + 0.4771) = 40 \times 1.0791 = 43.164$<br>
+        $43 \leqq 43.164 < 44$ → <strong>44桁</strong>
       </div>
     </div>
   </div>
@@ -455,32 +455,32 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f5f5;color:#333;font-si
 
     <div class="pr-q">
       <div class="pr-label">問1　次の数は小数第何位に初めて0でない数字が現れるか求めなさい。</div>
-      <p style="font-size:14px;margin-top:8px">(1) $\left(\dfrac{1}{2}\right)^{10}$　　ただし $\log_{10} 2 = 0.3010$　〈西南学院大〉</p>
+      <p style="font-size:14px;margin-top:8px">(1) $\left(\dfrac{1}{2}\right)^{20}$　　ただし $\log_{10} 2 = 0.3010$　〈西南学院大学類題〉</p>
       <p style="font-size:14px;margin-top:6px">(2) $\left(\dfrac{1}{5}\right)^{30}$　　ただし $\log_{10} 2 = 0.301$</p>
-      <p style="font-size:14px;margin-top:6px">(3) $\left(\dfrac{2}{3}\right)^{100}$　ただし $\log_{10} 2 = 0.3010$、$\log_{10} 3 = 0.4771$　〈京都教育大〉</p>
+      <p style="font-size:14px;margin-top:6px">(3) $\left(\dfrac{2}{3}\right)^{50}$　ただし $\log_{10} 2 = 0.3010$、$\log_{10} 3 = 0.4771$　〈京都教育大学類題〉</p>
       <button class="toggle-ans-btn" onclick="toggleAns('pb1')">答えを見る</button>
       <div class="ans-body" id="pb1">
-        (1) $\log_{10}\!\left(\frac{1}{2}\right)^{10} = -10\log_{10} 2 = -10 \times 0.3010 = -3.010$<br>
-        $-4 \leqq -3.010 < -3$ より　小数第 <strong>4位</strong><br><br>
+        (1) $\log_{10}\!\left(\frac{1}{2}\right)^{20} = -20\log_{10} 2 = -20 \times 0.3010 = -6.020$<br>
+        $-7 \leqq -6.020 < -6$ より　小数第 <strong>7位</strong><br><br>
         (2) $\log_{10} 5 = 1 - 0.301 = 0.699$<br>
         $\log_{10}\!\left(\frac{1}{5}\right)^{30} = -30\log_{10} 5 = -30 \times 0.699 = -20.97$<br>
         $-21 \leqq -20.97 < -20$ より　小数第 <strong>21位</strong><br><br>
-        (3) $\log_{10}\!\left(\frac{2}{3}\right)^{100} = 100(\log_{10} 2 - \log_{10} 3)$<br>
-        $= 100(0.3010 - 0.4771) = 100 \times (-0.1761) = -17.61$<br>
-        $-18 \leqq -17.61 < -17$ より　小数第 <strong>18位</strong>
+        (3) $\log_{10}\!\left(\frac{2}{3}\right)^{50} = 50(\log_{10} 2 - \log_{10} 3)$<br>
+        $= 50(0.3010 - 0.4771) = 50 \times (-0.1761) = -8.805$<br>
+        $-9 \leqq -8.805 < -8$ より　小数第 <strong>9位</strong>
       </div>
     </div>
 
     <div class="pr-q">
-      <div class="pr-label">問2（入試）　$\log_{10} 2 = 0.3010$、$\log_{10} 3 = 0.4771$ として次の問いに答えよ。　〈京都教育大〉</div>
-      <p style="font-size:14px;margin-top:8px">(1) $\log_{10} 4$ の値を求めよ。</p>
-      <p style="font-size:14px;margin-top:6px">(2) $\log_{10} 5$ の値を求めよ。</p>
-      <p style="font-size:14px;margin-top:6px">(3) $\left(\dfrac{2}{3}\right)^{100}$ を小数で表したとき、小数第何位に初めて0でない数字が現れるか。</p>
+      <div class="pr-label">問2（入試類題）　$\log_{10} 2 = 0.3010$、$\log_{10} 3 = 0.4771$ として次の問いに答えよ。　〈京都教育大学類題〉</div>
+      <p style="font-size:14px;margin-top:8px">(1) $\log_{10} 8$ の値を求めよ。</p>
+      <p style="font-size:14px;margin-top:6px">(2) $\log_{10} 15$ の値を求めよ。</p>
+      <p style="font-size:14px;margin-top:6px">(3) $\left(\dfrac{2}{3}\right)^{50}$ を小数で表したとき、小数第何位に初めて0でない数字が現れるか。</p>
       <button class="toggle-ans-btn" onclick="toggleAns('pb2')">答えを見る</button>
       <div class="ans-body" id="pb2">
-        (1) $\log_{10} 4 = \log_{10} 2^2 = 2\log_{10} 2 = 2 \times 0.3010 = 0.6020$<br><br>
-        (2) $\log_{10} 5 = \log_{10} \dfrac{10}{2} = \log_{10} 10 - \log_{10} 2 = 1 - 0.3010 = 0.6990$<br><br>
-        (3) 問1(3)と同様：$-17.61$ → 小数第 <strong>18位</strong>
+        (1) $\log_{10} 8 = \log_{10} 2^3 = 3\log_{10} 2 = 3 \times 0.3010 = 0.9030$<br><br>
+        (2) $\log_{10} 5 = \log_{10} \dfrac{10}{2} = 1 - 0.3010 = 0.6990$ なので、$\log_{10} 15 = \log_{10} 3 + \log_{10} 5 = 0.4771 + 0.6990 = 1.1761$<br><br>
+        (3) 問1(3)と同じです：$-8.805$ → 小数第 <strong>9位</strong>
       </div>
     </div>
   </div>
