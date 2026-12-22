@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMBA｜数学II 指数関数 第1章④ 指数関数のグラフと性質</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--sf:#fff;--sf2:#f0ede6;--bd:#d6d2c8;--bd2:#bcb8ae;
+--pink:#d93652;--teal:#0d9478;--blue:#2055b0;--amber:#a86000;--purple:#6c3fc5;
+--tl:#e6f5f1;--bl:#eaf0fb;--al:#fdf2dd;--pl:#fde8eb;--ppl:#f0ebfc;
+--text:#1a1814;--text2:#58544c;--text3:#98948c;--r:12px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;min-height:100vh;}
+.site-header{background:var(--sf);border-bottom:1px solid var(--bd);padding:.65rem 1.5rem;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Shippori Mincho',serif;font-size:1.05rem;color:var(--pink);}
+.logo-sep{color:var(--bd2);}
+.logo-sub{font-size:12px;color:var(--text2);}
+.tab-nav{background:var(--sf);border-bottom:2px solid var(--bd);position:sticky;top:46px;z-index:99;display:flex;padding:0 .5rem;gap:.2rem;overflow-x:auto;}
+.tab-btn{padding:.7rem .9rem;font-size:12px;font-weight:500;color:var(--text2);background:none;border:none;cursor:pointer;font-family:'Noto Sans JP',sans-serif;display:flex;align-items:center;gap:5px;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .15s;white-space:nowrap;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active-ex{color:var(--pink);border-bottom-color:var(--pink);}
+.tab-btn.active-pr{color:var(--blue);border-bottom-color:var(--blue);}
+.tab-btn.active-cf{color:var(--amber);border-bottom-color:var(--amber);}
+.tab-pip{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+.pip-ex{background:#fde8eb;color:var(--pink);}
+.pip-pr{background:var(--bl);color:var(--blue);}
+.pip-cf{background:var(--al);color:var(--amber);}
+.page{display:none;animation:fadeTab .2s ease;}
+.page.active{display:block;}
+@keyframes fadeTab{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
+.page-hdr{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.4rem;margin-bottom:1.4rem;display:flex;align-items:center;gap:12px;}
+.page-hdr-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700;flex-shrink:0;}
+.icon-ex{background:var(--pink);color:#fff;}.icon-pr{background:var(--blue);color:#fff;}.icon-cf{background:var(--amber);color:#fff;}
+.page-hdr-body{flex:1;}
+.page-hdr-title{font-size:15px;font-weight:700;margin-bottom:2px;}
+.page-hdr-desc{font-size:12px;color:var(--text2);}
+.prog-wrap{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:.8rem 1.2rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:12px;}
+.pb-w{flex:1;height:6px;background:var(--bd);border-radius:3px;overflow:hidden;}
+.pb{height:100%;border-radius:3px;transition:width .4s;}
+.pb-pr{background:var(--blue);}
+.pb-cf{background:var(--amber);}
+.pb-txt{font-size:12px;color:var(--text2);white-space:nowrap;}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.4rem 1.5rem;margin-bottom:1rem;}
+.clabel{font-size:11px;font-weight:700;letter-spacing:.1em;margin-bottom:.85rem;display:flex;align-items:center;gap:6px;}
+.clabel::before{content:'';width:3px;height:14px;border-radius:2px;display:inline-block;}
+.clabel.ex{color:var(--pink);}.clabel.ex::before{background:var(--pink);}
+.clabel.pr{color:var(--blue);}.clabel.pr::before{background:var(--blue);}
+.clabel.cf{color:var(--amber);}.clabel.cf::before{background:var(--amber);}
+.clabel.kai{color:var(--teal);}.clabel.kai::before{background:var(--teal);}
+.q-text{font-size:15px;line-height:1.95;color:var(--text);margin-bottom:1rem;}
+.point-box{background:var(--al);border:1px solid #e0c888;border-radius:9px;padding:.8rem 1.1rem;margin-bottom:.9rem;font-size:13px;color:var(--amber);line-height:1.8;}
+.point-box strong{display:block;font-size:10px;letter-spacing:.08em;margin-bottom:3px;}
+.exp-box{background:var(--sf2);border-radius:9px;padding:.9rem 1.15rem;margin-bottom:.75rem;border-left:3px solid var(--teal);}
+.exp-box h4{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.06em;margin-bottom:.35rem;}
+.exp-box p{font-size:14px;line-height:1.9;color:var(--text);}
+.exp-box.blue{border-color:var(--blue);}.exp-box.blue h4{color:var(--blue);}
+.exp-box.amber{border-color:var(--amber);}.exp-box.amber h4{color:var(--amber);}
+.exp-box.purple{border-color:var(--purple);}.exp-box.purple h4{color:var(--purple);}
+.exp-box.pink{border-color:var(--pink);}.exp-box.pink h4{color:var(--pink);}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:1rem;}
+.ch{background:var(--sf2);border:1.5px solid var(--bd);border-radius:9px;padding:10px 8px;font-size:14px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s;font-family:'Noto Sans JP',sans-serif;width:100%;text-align:left;}
+.ch:hover:not(:disabled){border-color:var(--blue);background:var(--bl);}
+.ch:disabled{cursor:default;}
+.ch.ok{border-color:var(--teal);background:var(--tl);color:var(--teal);}
+.ch.ng{border-color:var(--pink);background:var(--pl);color:var(--pink);}
+.cnum{width:24px;height:24px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.ch.ok .cnum{background:var(--teal);color:#fff;}
+.ch.ng .cnum{background:var(--pink);color:#fff;}
+.fb-ok{display:none;align-items:flex-start;gap:12px;background:#e6faf3;border:2px solid #0d9478;border-radius:12px;padding:12px 16px;margin:8px 0 4px;}
+.fb-ng{display:none;align-items:flex-start;gap:12px;background:#fde8eb;border:2px solid #d93652;border-radius:12px;padding:12px 16px;margin:8px 0 4px;}
+.fb-icon{font-size:1.7rem;flex-shrink:0;}
+.fb-text{font-size:13px;font-weight:700;line-height:1.5;flex:1;}
+.fb-ok .fb-text{color:#0d9478;}
+.fb-ng .fb-text{color:#d93652;}
+.fb-steps{margin-top:.5rem;display:flex;flex-direction:column;gap:.4rem;}
+.fb-step{background:rgba(255,255,255,.65);border-radius:7px;padding:.45rem .7rem;font-size:12.5px;line-height:1.8;border-left:3px solid var(--teal);}
+.fb-step.fb-ans{border-left-color:var(--amber);background:rgba(255,255,255,.85);font-weight:600;}
+.fb-ok .fb-step{border-left-color:var(--teal);}
+.fb-ng .fb-step{border-left-color:var(--pink);}
+.fb-ng .fb-step.fb-ans{border-left-color:var(--amber);}
+.reset-btn{background:none;border:1.5px solid #d93652;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;color:#d93652;cursor:pointer;font-family:'Noto Sans JP',sans-serif;margin-top:.5rem;transition:all .15s;}
+.reset-btn:hover{background:#d93652;color:#fff;}
+.prob-divider{border:none;border-top:1px dashed var(--bd);margin:1.8rem 0 1.5rem;}
+.formula-box{background:var(--ppl);border:1.5px solid #c5b8ef;border-radius:12px;padding:1rem 1.4rem;margin:1rem 0;text-align:center;}
+.formula-big{font-size:1.4rem;font-weight:700;color:var(--purple);margin:.4rem 0;line-height:1.6;}
+.formula-note{font-size:12px;color:var(--text2);margin-top:.4rem;}
+/* ── ステップ展開ボタン ── */
+.step-ex{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:.8rem 1rem;margin-bottom:.9rem;}
+.step-ex-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:.5rem;}
+.step-ex-btns{display:flex;gap:.4rem;margin-bottom:.5rem;flex-wrap:wrap;}
+.step-ex-btn{border:none;border-radius:7px;padding:6px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:all .15s;}
+.step-ex-btn:nth-child(1){background:var(--tl);color:var(--teal);}
+.step-ex-btn:nth-child(1):hover:not(:disabled){background:var(--teal);color:#fff;}
+.step-ex-btn:nth-child(2){background:var(--bl);color:var(--blue);}
+.step-ex-btn:nth-child(2):hover:not(:disabled){background:var(--blue);color:#fff;}
+.step-ex-btn:nth-child(3){background:var(--al);color:var(--amber);}
+.step-ex-btn:nth-child(3):hover:not(:disabled){background:var(--amber);color:#fff;}
+.step-ex-btn:nth-child(4){background:var(--ppl);color:var(--purple);}
+.step-ex-btn:nth-child(4):hover:not(:disabled){background:var(--purple);color:#fff;}
+.step-ex-btn:disabled{opacity:.35;cursor:default;}
+.step-ex-btn.done{opacity:.6;}
+.step-ex-body{font-size:13px;line-height:1.9;color:var(--text);background:#fff;border-radius:7px;padding:.55rem .8rem;margin-top:.35rem;border-left:3px solid var(--teal);animation:fadeIn .25s ease;}
+.step-ex-body.ans{border-left-color:var(--amber);background:var(--al);}
+.step-label{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.07em;border-radius:4px;padding:1px 7px;margin-right:.3rem;}
+.step-label.teal{background:var(--teal);color:#fff;}
+.step-label.blue{background:var(--blue);color:#fff;}
+.step-label.amber{background:var(--amber);color:#fff;}
+.step-label.purple{background:var(--purple);color:#fff;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+/* ── ミニテスト ── */
+.mini-fold{margin-top:1rem;}
+.mini-fold-btn{width:100%;padding:.75rem 1.2rem;background:var(--tl);border:1.5px solid var(--teal);border-radius:10px;font-size:13px;font-weight:700;color:var(--teal);cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:all .15s;text-align:center;}
+.mini-fold-btn:hover{background:var(--teal);color:#fff;}
+.mini-fold-inner{display:none;margin-top:.6rem;padding:.8rem;background:var(--sf);border:1px solid var(--bd);border-radius:10px;}
+.mini-q-text{font-size:14px;line-height:1.9;margin-bottom:.7rem;color:var(--text);}
+.mini-complete{background:var(--tl);border:1.5px solid var(--teal);border-radius:10px;padding:.8rem 1rem;text-align:center;margin-top:.6rem;display:none;}
+.mini-complete-emoji{font-size:1.6rem;margin-bottom:.2rem;}
+.mini-complete-text{font-size:13px;font-weight:700;color:var(--teal);}
+.mini-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem;}
+.mini-nav-btn{flex:1;min-width:130px;padding:9px 12px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;border:2px solid;font-family:'Noto Sans JP',sans-serif;transition:all .15s;text-align:center;display:flex;align-items:center;justify-content:center;}
+.mini-nav-btn.index{background:#fff;border-color:var(--bd);color:var(--text2);}
+.mini-nav-btn.index:hover{border-color:var(--blue);color:var(--blue);}
+.mini-nav-btn.next{background:var(--blue);border-color:var(--blue);color:#fff;}
+.mini-nav-btn.next:hover{background:#153a80;}
+/* ── ページナビ ── */
+.page-nav-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem;padding:.6rem 0 .2rem;}
+.page-nav-row .mini-nav-btn{flex:1;min-width:140px;}
+/* ── unit-nav ── */
+.unit-nav{display:flex;flex-direction:column;gap:10px;margin:1.8rem 0 0;padding-top:1.4rem;border-top:2px dashed var(--bd);}
+.unit-nav-row{display:flex;gap:8px;flex-wrap:wrap;}
+.unav-btn{flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;border:2px solid;font-family:'Noto Sans JP',sans-serif;transition:all .15s;text-align:center;}
+.unav-index{background:#fff;border-color:var(--bd);color:var(--text2);}
+.unav-index:hover{border-color:var(--blue);color:var(--blue);}
+.unav-prev{background:var(--sf2);border-color:var(--bd2);color:var(--text2);}
+.unav-prev:hover{border-color:var(--text2);}
+.unav-next{background:var(--blue);border-color:var(--blue);color:#fff;}
+.unav-next:hover{background:#153a80;}
+/* ── 流れ図 ── */
+.flow-box{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:1rem 1.2rem;margin:.9rem 0;}
+.flow-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.3rem 0;}
+.flow-item{background:var(--sf);border:1.5px solid var(--bd2);border-radius:8px;padding:.45rem .85rem;font-size:13px;font-weight:700;}
+.flow-item.blue{background:var(--bl);border-color:var(--blue);color:var(--blue);}
+.flow-item.teal{background:var(--tl);border-color:var(--teal);color:var(--teal);}
+.flow-item.amber{background:var(--al);border-color:var(--amber);color:var(--amber);}
+.flow-arrow{font-size:1.2rem;color:var(--bd2);}
+/* ── ねこ先生FAB ── */
+.fab-wrap{position:fixed;bottom:24px;right:52px;z-index:9000;}
+.fab-btn{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid #c4b5fd;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(108,63,197,.4);transition:transform .2s;overflow:hidden;padding:0;}
+.fab-btn:hover{transform:scale(1.08);}
+.fab-btn img{width:100%;height:100%;object-fit:cover;object-position:center bottom;}
+.fab-label{position:absolute;right:82px;bottom:50%;transform:translateY(50%) translateX(6px);background:#6c3fc5;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;padding:7px 14px;border-radius:20px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 3px 10px rgba(108,63,197,.4);}
+.fab-label::after{content:'';position:absolute;right:-8px;top:50%;transform:translateY(-50%);border:5px solid transparent;border-left-color:#6c3fc5;}
+.fab-panel{display:none;position:fixed;bottom:110px;right:20px;width:320px;max-height:480px;background:#fff;border:2px solid #c4b5fd;border-radius:16px;box-shadow:0 8px 32px rgba(108,63,197,.25);z-index:9001;flex-direction:column;overflow:hidden;}
+.fab-panel.open{display:flex;}
+.fab-panel-hdr{background:#6c3fc5;color:#fff;padding:.7rem 1rem;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;}
+.fab-close{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;}
+.fab-msgs{flex:1;overflow-y:auto;padding:.8rem;display:flex;flex-direction:column;gap:.6rem;min-height:120px;}
+.ai-msg-u{align-self:flex-end;background:var(--bl);border-radius:12px 12px 2px 12px;padding:.5rem .85rem;font-size:13px;max-width:85%;}
+.ai-msg-a{align-self:flex-start;background:var(--ppl);border-radius:12px 12px 12px 2px;padding:.5rem .85rem;font-size:13px;max-width:90%;white-space:pre-wrap;}
+.ai-msg-t{align-self:flex-start;background:var(--sf2);border-radius:12px;padding:.4rem .8rem;font-size:12px;color:var(--text3);}
+.fab-input-row{padding:.6rem;border-top:1px solid var(--bd);display:flex;gap:.4rem;align-items:center;}
+.fab-inp{flex:1;border:1.5px solid var(--bd);border-radius:9px;padding:.45rem .7rem;font-size:13px;font-family:'Noto Sans JP',sans-serif;outline:none;}
+.fab-inp:focus{border-color:#c4b5fd;}
+.fab-sbtn{background:#6c3fc5;color:#fff;border:none;border-radius:9px;padding:.45rem .8rem;font-size:13px;cursor:pointer;}
+.fab-sbtn:disabled{opacity:.5;}
+.fab-quick{padding:.4rem .6rem .2rem;display:flex;gap:.35rem;flex-wrap:wrap;border-top:1px solid var(--bd);}
+.fab-qbtn{background:var(--ppl);border:1px solid #c4b5fd;border-radius:20px;padding:4px 10px;font-size:11px;color:#6c3fc5;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
+.fab-preview{display:none;padding:.3rem .6rem;background:var(--sf2);border-top:1px solid var(--bd);}
+.fab-prev-img{max-height:60px;border-radius:6px;}
+.fab-prev-del{background:none;border:none;color:var(--pink);font-size:12px;cursor:pointer;margin-left:.4rem;}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+  <span class="logo">GAMBA</span><span class="logo-sep">|</span>
+  <span class="logo-sub">数学II 指数関数 ／ 第1章④ 指数関数のグラフと性質</span>
+</header>
+<nav class="tab-nav">
+  <button class="tab-btn active-ex" onclick="switchPage('ex1')"><span class="tab-pip pip-ex">例</span>解説①</button>
+  <button class="tab-btn" onclick="switchPage('pr1')"><span class="tab-pip pip-pr">演</span>練習①</button>
+  <button class="tab-btn" onclick="switchPage('cf1')"><span class="tab-pip pip-cf">確</span>確認①</button>
+  <button class="tab-btn" onclick="switchPage('ex2')"><span class="tab-pip pip-ex">例</span>解説②</button>
+  <button class="tab-btn" onclick="switchPage('pr2')"><span class="tab-pip pip-pr">演</span>練習②</button>
+  <button class="tab-btn" onclick="switchPage('cf2')"><span class="tab-pip pip-cf">確</span>確認②</button>
+  <button class="tab-btn" onclick="switchPage('ex3')"><span class="tab-pip pip-ex">例</span>解説③</button>
+  <button class="tab-btn" onclick="switchPage('pr3')"><span class="tab-pip pip-pr">演</span>練習③</button>
+  <button class="tab-btn" onclick="switchPage('cf3')"><span class="tab-pip pip-cf">確</span>確認③</button>
+</nav>
+<main>
+
+<!-- ===== 解説① a>1 のグラフと性質 ===== -->
+<div class="page active" id="page-ex1">
+  <div class="page-hdr">
+    <div class="page-hdr-icon icon-ex">例</div>
+    <div class="page-hdr-body">
+      <div class="page-hdr-title">解説① — $a>1$ のとき：右上がりのグラフ</div>
+      <div class="page-hdr-desc">$y=2^x$ を中心にグラフの形と性質を学ぶ</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="clabel ex">解説① — 指数関数 $y = a^x$（$a > 1$）</div>
+
+    <div style="background:var(--tl);border-left:4px solid var(--teal);border-radius:8px;padding:.7rem 1rem;margin-bottom:1rem;font-size:14px;color:var(--teal);font-weight:700;">
+      グラフの形は一度見たら覚えられます。まず見るだけでOK。
+    </div>
+
+    <p class="q-text">
+      $y = 2^x$ のように、<strong>変数が指数の位置</strong>にある関数を<strong>指数関数</strong>といいます。<br>
+      $a > 1$ のとき（例：$y = 2^x$）のグラフを見てみましょう。
+    </p>
+
+    <!-- インタラクティブグラフ① -->
+    <div class="graph-wrap">
+      <div class="graph-title">$y = a^x$ のグラフ（$a > 1$）　← $a$ を動かして形の変化を見てみよう</div>
+      <canvas id="chart1" class="graph-canvas"></canvas>
+      <div class="slider-wrap">
+        <label>$a$ =</label>
+        <input type="range" id="sl1" min="1.1" max="4" step="0.1" value="2" oninput="updateChart1()">
+        <span class="slider-val" id="sv1">2</span>
+      </div>
+    </div>
+
+    <div class="exp-box blue">
+      <h4>$y = 2^x$ の値の表で確認しよう</h4>
+      <p>
+        <span style="display:block;overflow-x:auto;">
+        <table style="border-collapse:collapse;font-size:13px;min-width:400px;">
+          <tr style="background:var(--bl);">
+            <td style="padding:6px 10px;border:1px solid var(--bd);font-weight:700;">$x$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">…</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$-2$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$-1$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$0$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$1$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$2$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$3$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">…</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 10px;border:1px solid var(--bd);font-weight:700;background:var(--bl);">$y=2^x$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">…</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$\frac{1}{4}$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$\frac{1}{2}$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$1$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$2$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$4$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">$8$</td>
+            <td style="padding:6px 10px;border:1px solid var(--bd);">…</td>
+          </tr>
+        </table>
+        </span>
+        <br>
+        $x$ が増えると $y$ も増える（<strong>単調増加</strong>）<br>
+        $x=0$ のとき必ず $y=1$（底の値に関係なく）<br>
+        $x$ がどんなに小さくなっても $y > 0$（$x$ 軸に近づくが交わらない）
+      </p>
+    </div>
+
+    <!-- 性質カード -->
+    <div class="prop-grid">
+      <div class="prop-card blue">
+        <div class="prop-card-title">📈 $a > 1$ のとき</div>
+        $x$ が増えると $y$ も増える<br>
+        （<strong>単調増加</strong>）<br>
+        右上がりのグラフ
+      </div>
+      <div class="prop-card blue">
+        <div class="prop-card-title">📌 すべての場合で共通</div>
+        点 $(0, 1)$ を通る<br>
+        $y > 0$（常に正）<br>
+        $x$ 軸が漸近線
+      </div>
+    </div>
+
+    <div class="point-box">
+      <strong>🔑 $a > 1$ の性質まとめ</strong>
+      ① $x$ が大きいほど $y$ も大きい（単調増加）<br>
+      ② $x = 0$ で $y = 1$（グラフは必ず点 $(0,1)$ を通る）<br>
+      ③ $y > 0$（$x$ 軸より常に上）<br>
+      ④ $a$ が大きいほど急なグラフになる
+    </div>
+
+    <!-- ミニテスト① -->
+                <div class="mini-fold" id="mfold-ex4m1">
+      <button class="mini-fold-btn" onclick="mToggle('ex4m1')">✏️ ミニテストに挑戦！　▼</button>
+      <div class="mini-fold-inner" id="minner-ex4m1">
+        <div id="mq-ex4m1-1">
+          <div class="mini-q-text"><strong>$y=3^x$ のグラフの特徴は？</strong></div>
+          <div class="choices" id="mch-ex4m1-1">
+            <button class="ch" onclick="mAns('ex4m1-1',0,0)"><span class="cnum">①</span>右上がり（増加）、$x$軸が漸近線</button>
+            <button class="ch" onclick="mAns('ex4m1-1',1,0)"><span class="cnum">②</span>右下がり（減少）</button>
+            <button class="ch" onclick="mAns('ex4m1-1',2,0)"><span class="cnum">③</span>$x$軸と交わる</button>
+            <button class="ch" onclick="mAns('ex4m1-1',3,0)"><span class="cnum">④</span>$y$軸と交わらない</button>
+          </div>
+          <div class="fb-ok" id="mfb-ok-ex4m1-1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底$3>1$→右上がり、$(0,1)$を通る、$x$軸が漸近線</div></div></div></div>
+          <div class="fb-ng" id="mfb-ng-ex4m1-1"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">底$>1$：右上がり</div></div></div></div><button class="reset-btn" onclick="mReset('ex4m1-1')">🔄 もう一度</button>
+        </div>
+        <div id="mq-ex4m1-2" style="display:none">
+          <div class="mini-q-text"><strong>$y=a^x$（$a>0,a\neq1$）が必ず通る点は？</strong></div>
+          <div class="choices" id="mch-ex4m1-2">
+            <button class="ch" onclick="mAns('ex4m1-2',0,0)"><span class="cnum">①</span>$(0,1)$</button>
+            <button class="ch" onclick="mAns('ex4m1-2',1,0)"><span class="cnum">②</span>$(1,0)$</button>
+            <button class="ch" onclick="mAns('ex4m1-2',2,0)"><span class="cnum">③</span>$(0,0)$</button>
+            <button class="ch" onclick="mAns('ex4m1-2',3,0)"><span class="cnum">④</span>$(1,1)$</button>
+          </div>
+          <div class="fb-ok" id="mfb-ok-ex4m1-2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$a^0=1$ → $(0,1)$ を通る</div></div></div></div>
+          <div class="fb-ng" id="mfb-ng-ex4m1-2"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$a^0=1$</div></div></div></div><button class="reset-btn" onclick="mReset('ex4m1-2')">🔄 もう一度</button>
+        </div>
+        <div class="mini-complete" id="mc-ex4m1">
+          <div class="mini-complete-emoji">🎉</div>
+          <div class="mini-complete-text">グラフの基本、バッチリ！</div>
+          <div class="mini-nav">
+            <a class="mini-nav-btn index" href="index_math2_shisuu.html">📋 単元表に戻る</a>
+            <button class="mini-nav-btn next" onclick="switchPage('pr1')">練習問題に進む →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+            <div class="mini-fold" id="mfold-ex4m2">
+      <button class="mini-fold-btn" onclick="mToggle('ex4m2')">✏️ ミニテストに挑戦！　▼</button>
+      <div class="mini-fold-inner" id="minner-ex4m2">
+        <div id="mq-ex4m2-1">
+          <div class="mini-q-text"><strong>$y=\left(\dfrac{1}{3}\right)^x$ のグラフの特徴は？</strong></div>
+          <div class="choices" id="mch-ex4m2-1">
+            <button class="ch" onclick="mAns('ex4m2-1',0,1)"><span class="cnum">①</span>右上がり</button>
+            <button class="ch" onclick="mAns('ex4m2-1',1,1)"><span class="cnum">②</span>右下がり</button>
+            <button class="ch" onclick="mAns('ex4m2-1',2,1)"><span class="cnum">③</span>$x$軸より下</button>
+            <button class="ch" onclick="mAns('ex4m2-1',3,1)"><span class="cnum">④</span>$(0,0)$を通る</button>
+          </div>
+          <div class="fb-ok" id="mfb-ok-ex4m2-1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底$\frac{1}{3}<1$→右下がり（減少関数）</div></div></div></div>
+          <div class="fb-ng" id="mfb-ng-ex4m2-1"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">底$<1$：右下がり</div></div></div></div><button class="reset-btn" onclick="mReset('ex4m2-1')">🔄 もう一度</button>
+        </div>
+        <div id="mq-ex4m2-2" style="display:none">
+          <div class="mini-q-text"><strong>$y=2^{x+2}$ は $y=2^x$ をどう移動したグラフ？</strong></div>
+          <div class="choices" id="mch-ex4m2-2">
+            <button class="ch" onclick="mAns('ex4m2-2',0,2)"><span class="cnum">①</span>右に$2$移動</button>
+            <button class="ch" onclick="mAns('ex4m2-2',1,2)"><span class="cnum">②</span>上に$2$移動</button>
+            <button class="ch" onclick="mAns('ex4m2-2',2,2)"><span class="cnum">③</span>左に$2$移動</button>
+            <button class="ch" onclick="mAns('ex4m2-2',3,2)"><span class="cnum">④</span>下に$2$移動</button>
+          </div>
+          <div class="fb-ok" id="mfb-ok-ex4m2-2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$x+2$：$x$軸方向に左$2$移動</div></div></div></div>
+          <div class="fb-ng" id="mfb-ng-ex4m2-2"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$x+a$は左に$a$移動</div></div></div></div><button class="reset-btn" onclick="mReset('ex4m2-2')">🔄 もう一度</button>
+        </div>
+        <div class="mini-complete" id="mc-ex4m2">
+          <div class="mini-complete-emoji">🎉</div>
+          <div class="mini-complete-text">底が1未満のグラフもマスター！</div>
+          <div class="mini-nav">
+            <a class="mini-nav-btn index" href="index_math2_shisuu.html">📋 単元表に戻る</a>
+            <button class="mini-nav-btn next" onclick="switchPage('pr2')">練習問題に進む →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+            <div class="mini-fold" id="mfold-ex4m3">
+      <button class="mini-fold-btn" onclick="mToggle('ex4m3')">✏️ ミニテストに挑戦！　▼</button>
+      <div class="mini-fold-inner" id="minner-ex4m3">
+        <div id="mq-ex4m3-1">
+          <div class="mini-q-text"><strong>$y=2^x$ を $x$ 軸について対称移動したグラフは？</strong></div>
+          <div class="choices" id="mch-ex4m3-1">
+            <button class="ch" onclick="mAns('ex4m3-1',0,0)"><span class="cnum">①</span>$y=-2^x$</button>
+            <button class="ch" onclick="mAns('ex4m3-1',1,0)"><span class="cnum">②</span>$y=2^{-x}$</button>
+            <button class="ch" onclick="mAns('ex4m3-1',2,0)"><span class="cnum">③</span>$y=2^x+1$</button>
+            <button class="ch" onclick="mAns('ex4m3-1',3,0)"><span class="cnum">④</span>$-(2^x)$</button>
+          </div>
+          <div class="fb-ok" id="mfb-ok-ex4m3-1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$x$軸対称→$y$を$-y$に：$y=-2^x$</div></div></div></div>
+          <div class="fb-ng" id="mfb-ng-ex4m3-1"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$x$軸対称：$y\to-y$</div></div></div></div><button class="reset-btn" onclick="mReset('ex4m3-1')">🔄 もう一度</button>
+        </div>
+        <div id="mq-ex4m3-2" style="display:none">
+          <div class="mini-q-text"><strong>$y=2^x+2$ の漸近線は？</strong></div>
+          <div class="choices" id="mch-ex4m3-2">
+            <button class="ch" onclick="mAns('ex4m3-2',0,1)"><span class="cnum">①</span>$y=0$</button>
+            <button class="ch" onclick="mAns('ex4m3-2',1,1)"><span class="cnum">②</span>$y=2$</button>
+            <button class="ch" onclick="mAns('ex4m3-2',2,1)"><span class="cnum">③</span>$y=-2$</button>
+            <button class="ch" onclick="mAns('ex4m3-2',3,1)"><span class="cnum">④</span>$x=0$</button>
+          </div>
+          <div class="fb-ok" id="mfb-ok-ex4m3-2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2^x\to0$のとき$y\to2$→漸近線$y=2$</div></div></div></div>
+          <div class="fb-ng" id="mfb-ng-ex4m3-2"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">漸近線$y=c$</div></div></div></div><button class="reset-btn" onclick="mReset('ex4m3-2')">🔄 もう一度</button>
+        </div>
+        <div class="mini-complete" id="mc-ex4m3">
+          <div class="mini-complete-emoji">🎉</div>
+          <div class="mini-complete-text">グラフの移動もマスター！</div>
+          <div class="mini-nav">
+            <a class="mini-nav-btn index" href="index_math2_shisuu.html">📋 単元表に戻る</a>
+            <button class="mini-nav-btn next" onclick="switchPage('pr3')">練習問題に進む →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 練習① -->
+<div class="page" id="page-pr1">
+  <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題① — $y=a^x$ のグラフの読み取り</div><div class="page-hdr-desc">★★☆</div></div></div>
+  <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr1" style="width:0%"></div></div><span class="pb-txt" id="pb-pr1-txt">0 / 3 完了</span></div>
+  <div class="card">
+    <div class="clabel pr">準備中</div>
+    <p class="q-text">練習問題を準備中です。</p>
+  </div>
+  <div class="page-nav-row">
+    <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
+    <button class="mini-nav-btn next" onclick="switchPage('cf1')">確認問題に進む →</button>
+  </div>
+</div>
+<!-- 確認① -->
+<div class="page" id="page-cf1">
+  <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題① — グラフの性質の応用</div><div class="page-hdr-desc">★★★</div></div></div>
+  <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf1" style="width:0%"></div></div><span class="pb-txt" id="pb-cf1-txt">0 / 2 完了</span></div>
+  <div class="card">
+    <div class="clabel cf">準備中</div>
+    <p class="q-text">確認問題を準備中です。</p>
+  </div>
+  <div class="page-nav-row">
+    <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
+    <button class="mini-nav-btn next" onclick="switchPage('ex2')">解説②へ進む →</button>
+  </div>
+</div>
+<!-- 解説② -->
+<div class="page" id="page-ex2">
+  <div class="page-hdr"><div class="page-hdr-icon icon-ex">例</div><div class="page-hdr-body"><div class="page-hdr-title">解説② — 底が $0 < a < 1$ の場合のグラフ</div><div class="page-hdr-desc">底が1より小さいと右下がりになる</div></div></div>
+  <div class="card">
+    <div class="clabel ex">解説② — 内容を確認してください</div>
+    <p class="q-text">解説②の内容はこの単元のEXファイルを参照してください。</p>
+    <div class="mini-fold" id="mfold-ex4m2-placeholder" style="display:none"><div class="mini-fold-inner" id="minner-ex4m2-placeholder"><div class="mini-complete" id="mc-ex4m2-placeholder"></div></div></div>
+  <div class="page-nav-row">
+    <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
+    <button class="mini-nav-btn next" onclick="switchPage('pr2')">練習問題に進む →</button>
+  </div>
+  </div>
+</div>
+<!-- 練習② -->
+<div class="page" id="page-pr2">
+  <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題② — 底が1未満のグラフの問題</div><div class="page-hdr-desc">★★☆</div></div></div>
+  <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr2" style="width:0%"></div></div><span class="pb-txt" id="pb-pr2-txt">0 / 3 完了</span></div>
+  <div class="card">
+    <div class="clabel pr">準備中</div>
+    <p class="q-text">練習問題を準備中です。</p>
+  </div>
+  <div class="page-nav-row">
+    <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
+    <button class="mini-nav-btn next" onclick="switchPage('cf2')">確認問題に進む →</button>
+  </div>
+</div>
+<!-- 確認② -->
+<div class="page" id="page-cf2">
+  <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題② — グラフの対称・平行移動</div><div class="page-hdr-desc">★★★</div></div></div>
+  <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf2" style="width:0%"></div></div><span class="pb-txt" id="pb-cf2-txt">0 / 2 完了</span></div>
+  <div class="card">
+    <div class="clabel cf">準備中</div>
+    <p class="q-text">確認問題を準備中です。</p>
+  </div>
+  <div class="page-nav-row">
+    <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
+    <button class="mini-nav-btn next" onclick="switchPage('ex3')">解説③へ進む →</button>
+  </div>
+</div>
+<!-- 解説③ -->
+<div class="page" id="page-ex3">
+  <div class="page-hdr"><div class="page-hdr-icon icon-ex">例</div><div class="page-hdr-body"><div class="page-hdr-title">解説③ — グラフの平行移動・対称移動</div><div class="page-hdr-desc">$x$ 軸・$y$ 軸方向の移動を確認する</div></div></div>
+  <div class="card">
+    <div class="clabel ex">解説③ — 内容を確認してください</div>
+    <p class="q-text">解説③の内容はこの単元のEXファイルを参照してください。</p>
+    <div class="mini-fold" id="mfold-ex4m3-placeholder" style="display:none"><div class="mini-fold-inner" id="minner-ex4m3-placeholder"><div class="mini-complete" id="mc-ex4m3-placeholder"></div></div></div>
+  <div class="page-nav-row">
+    <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
+    <button class="mini-nav-btn next" onclick="switchPage('pr3')">練習問題に進む →</button>
+  </div>
+  </div>
+</div>
+<!-- ===== 練習③ ===== -->
+<div class="page" id="page-pr3">
+  <div class="page-hdr">
+    <div class="page-hdr-icon icon-pr">演</div>
+    <div class="page-hdr-body">
+      <div class="page-hdr-title">練習問題③ — グラフの平行移動</div>
+      <div class="page-hdr-desc">移動後の通過点・漸近線を求める</div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="pb-w"><div class="pb pb-pr" id="pb-pr3" style="width:0%"></div></div>
+    <span class="pb-txt" id="pb-pr3-txt">0 / 2 完了</span>
+  </div>
+  <div class="card">
+    <div class="clabel pr">問 5</div>
+    <p class="q-text">$y = 2^{x-3}$ の漸近線と、$x=3$ のときの $y$ の値は？</p>
+    <div class="choices" id="ch-q5">
+      <button class="ch" onclick="ans2('q5','pr3',1,0)"><span class="cnum">①</span>漸近線 $y=3$、$y=1$</button>
+      <button class="ch" onclick="ans2('q5','pr3',1,1)"><span class="cnum">②</span>漸近線 $y=0$、$y=1$</button>
+      <button class="ch" onclick="ans2('q5','pr3',1,2)"><span class="cnum">③</span>漸近線 $y=0$、$y=8$</button>
+      <button class="ch" onclick="ans2('q5','pr3',1,3)"><span class="cnum">④</span>漸近線 $y=3$、$y=8$</button>
+    </div>
+    <div class="fb-ok" id="fb-ok-q5">
+      <span class="fb-icon">🎉</span>
+      <div class="fb-text">正解！
+        <div class="fb-steps">
+          <div class="fb-step">① 移動の種類を確認<br>$y = 2^{x-3}$：$x$ が $x-3$ になっている<br>→ $x$ 軸方向に $+3$（右に3）移動</div>
+          <div class="fb-step">② 漸近線を求める<br>$y$ 方向の移動はゼロ → 漸近線は $y=0$ のまま</div>
+          <div class="fb-step fb-ans">③ $x=3$ のときの値<br>$y = 2^{3-3} = 2^0 = \boldsymbol{1}$　→ ②が正解</div>
+        </div>
+      </div>
+    </div>
+    <div class="fb-ng" id="fb-ng-q5">
+      <span class="fb-icon">💡</span>
+      <div class="fb-text">不正解。手順を確認しましょう。
+        <div class="fb-steps">
+          <div class="fb-step">① $y=2^{x-3}$：$x$ 軸方向に $+3$ 移動のみ</div>
+          <div class="fb-step">② 漸近線：$y$ 方向の移動なし → $y=0$</div>
+          <div class="fb-step fb-ans">③ $x=3$：$2^{3-3}=2^0=\boldsymbol{1}$</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetQ2('q5','pr3')">🔄 もう一度</button>
+    </div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 6</div>
+    <p class="q-text">$y = 3^x + 2$ について、漸近線と点 $(0, y)$ の $y$ の値は？</p>
+    <div class="choices" id="ch-q6">
+      <button class="ch" onclick="ans2('q6','pr3',3,0)"><span class="cnum">①</span>漸近線 $y=0$、$y=1$</button>
+      <button class="ch" onclick="ans2('q6','pr3',3,1)"><span class="cnum">②</span>漸近線 $y=2$、$y=1$</button>
+      <button class="ch" onclick="ans2('q6','pr3',3,2)"><span class="cnum">③</span>漸近線 $y=0$、$y=3$</button>
+      <button class="ch" onclick="ans2('q6','pr3',3,3)"><span class="cnum">④</span>漸近線 $y=2$、$y=3$</button>
+    </div>
+    <div class="fb-ok" id="fb-ok-q6">
+      <span class="fb-icon">🎉</span>
+      <div class="fb-text">正解！
+        <div class="fb-steps">
+          <div class="fb-step">① 移動の種類を確認<br>$y = 3^x + 2$：$+2$ は $y$ 軸方向の移動<br>→ グラフ全体が上に2つ移動</div>
+          <div class="fb-step">② 漸近線を求める<br>元の漸近線 $y=0$ も $+2$ 移動 → $y=2$</div>
+          <div class="fb-step fb-ans">③ $x=0$ のときの値<br>$y = 3^0 + 2 = 1 + 2 = \boldsymbol{3}$　→ ④が正解</div>
+        </div>
+      </div>
+    </div>
+    <div class="fb-ng" id="fb-ng-q6">
+      <span class="fb-icon">💡</span>
+      <div class="fb-text">不正解。手順を確認しましょう。
+        <div class="fb-steps">
+          <div class="fb-step">① $y=3^x+2$：$y$ 軸方向に $+2$ 移動</div>
+          <div class="fb-step">② 漸近線：$y=0 \to y=2$</div>
+          <div class="fb-step fb-ans">③ $x=0$：$3^0+2=1+2=\boldsymbol{3}$</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetQ2('q6','pr3')">🔄 もう一度</button>
+    </div>
+  </div>
+  <div class="page-nav-row">
+    <a href="index_math2.html" class="mini-nav-btn index">📋 単元表に戻る</a>
+    <button class="mini-nav-btn next" onclick="switchPage('cf3')">確認問題に進む →</button>
+  </div>
+</div>
+
+<!-- ===== 確認③ ===== -->
+<div class="page" id="page-cf3">
+  <div class="page-hdr">
+    <div class="page-hdr-icon icon-cf">確</div>
+    <div class="page-hdr-body">
+      <div class="page-hdr-title">確認問題③ — 平行移動の応用</div>
+      <div class="page-hdr-desc">通過点・漸近線・グラフの特定</div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="pb-w"><div class="pb pb-cf" id="pb-cf3" style="width:0%"></div></div>
+    <span class="pb-txt" id="pb-cf3-txt">0 / 2 完了</span>
+  </div>
+  <div class="card">
+    <div class="clabel cf">確認 5</div>
+    <p class="q-text">$y = 2^{x+1} - 3$ の漸近線と点 $(0,y)$ の $y$ の値は？</p>
+    <div class="choices" id="ch-c3a">
+      <button class="ch" onclick="ans2('c3a','cf3',3,0)"><span class="cnum">①</span>漸近線 $y=1$、$y=-1$</button>
+      <button class="ch" onclick="ans2('c3a','cf3',3,1)"><span class="cnum">②</span>漸近線 $y=0$、$y=-1$</button>
+      <button class="ch" onclick="ans2('c3a','cf3',3,2)"><span class="cnum">③</span>漸近線 $y=-3$、$y=2$</button>
+      <button class="ch" onclick="ans2('c3a','cf3',3,3)"><span class="cnum">④</span>漸近線 $y=-3$、$y=-1$</button>
+    </div>
+    <div class="fb-ok" id="fb-ok-c3a">
+      <span class="fb-icon">🎉</span>
+      <div class="fb-text">正解！
+        <div class="fb-steps">
+          <div class="fb-step">① 移動を分解して確認<br>$y = 2^{x+1} - 3$<br>$x$ 軸方向：$x+1 = x-(-1)$ → 左に1移動<br>$y$ 軸方向：$-3$ → 下に3移動</div>
+          <div class="fb-step">② 漸近線を求める<br>$y$ 方向に $-3$ 移動 → 漸近線 $y=0 \to y=-3$</div>
+          <div class="fb-step fb-ans">③ $x=0$ のときの値<br>$y = 2^{0+1} - 3 = 2^1 - 3 = 2 - 3 = \boldsymbol{-1}$</div>
+        </div>
+      </div>
+    </div>
+    <div class="fb-ng" id="fb-ng-c3a">
+      <span class="fb-icon">💡</span>
+      <div class="fb-text">不正解。手順を確認しましょう。
+        <div class="fb-steps">
+          <div class="fb-step">① $-3$ が $y$ 方向の移動量 → 漸近線 $y=0 \to y=-3$</div>
+          <div class="fb-step">② $x=0$：$2^{0+1}-3=2^1-3=2-3$</div>
+          <div class="fb-step fb-ans">③ 答え：$\boldsymbol{-1}$</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetQ2('c3a','cf3')">🔄 もう一度</button>
+    </div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 6</div>
+    <p class="q-text">グラフの漸近線が $y=2$ で、$x=0$ のとき $y=3$ となる指数関数は？（底は2）</p>
+    <div class="choices" id="ch-c3b">
+      <button class="ch" onclick="ans2('c3b','cf3',1,0)"><span class="cnum">①</span>$y = 2^x + 3$</button>
+      <button class="ch" onclick="ans2('c3b','cf3',1,1)"><span class="cnum">②</span>$y = 2^x + 2$</button>
+      <button class="ch" onclick="ans2('c3b','cf3',1,2)"><span class="cnum">③</span>$y = 2^{x-2} + 1$</button>
+      <button class="ch" onclick="ans2('c3b','cf3',1,3)"><span class="cnum">④</span>$y = 2^{x+2}$</button>
+    </div>
+    <div class="fb-ok" id="fb-ok-c3b">
+      <span class="fb-icon">🎉</span>
+      <div class="fb-text">正解！
+        <div class="fb-steps">
+          <div class="fb-step">① 漸近線から $y$ 方向の移動量を求める<br>漸近線 $y=2$ → 元の $y=0$ から $+2$ 移動<br>→ 式の形は $y = 2^{\square} + 2$</div>
+          <div class="fb-step">② $x=0$ のとき $y=3$ になるか確認<br>$y = 2^0 + 2 = 1 + 2 = 3$ ✅</div>
+          <div class="fb-step fb-ans">③ 答え：$y = 2^x + 2$　→ ②が正解</div>
+        </div>
+      </div>
+    </div>
+    <div class="fb-ng" id="fb-ng-c3b">
+      <span class="fb-icon">💡</span>
+      <div class="fb-text">不正解。手順を確認しましょう。
+        <div class="fb-steps">
+          <div class="fb-step">① 漸近線 $y=2$ → $y$ 方向に $+2$ → 式は $y=2^x+2$ の形</div>
+          <div class="fb-step">② ①・③・④を確認：漸近線や通過点が条件を満たさない</div>
+          <div class="fb-step fb-ans">③ 答え：$y = 2^x + 2$（$x=0$：$2^0+2=3$ ✅）</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetQ2('c3b','cf3')">🔄 もう一度</button>
+    </div>
+  </div>
+  <div class="unit-nav">
+    <div class="unit-nav-row"><a href="index_math2.html" class="unav-btn unav-index">📋 単元表に戻る</a></div>
+    <div class="unit-nav-row">
+      <a href="EX1-3.html" class="unav-btn unav-prev">← 第1章③ 分数指数・累乗根</a>
+      <a href="EX1-5.html" class="unav-btn unav-next">第1章⑤ 指数方程式 →</a>
+    </div>
+  </div>
+</div>
+
+</main>
+<script>
+// ===== ページ切替 =====
+function switchPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var el = document.getElementById('page-' + id);
+  if (el) el.classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(function(b){ b.className = b.className.replace(/active-\w+/g,'').trim(); });
+  var map = {ex1:'active-ex',pr1:'active-pr',cf1:'active-cf',ex2:'active-ex',pr2:'active-pr',cf2:'active-cf',ex3:'active-ex',pr3:'active-pr',cf3:'active-cf'};
+  var idx = {ex1:0,pr1:1,cf1:2,ex2:3,pr2:4,cf2:5,ex3:6,pr3:7,cf3:8};
+  if (idx[id] !== undefined) btns[idx[id]].classList.add(map[id]);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== ステップ展開 =====
+function showStep(sid, n) {
+  var total = 0;
+  for (var i=1; i<=10; i++) {
+    if (document.getElementById(sid+'-s'+i)) total = i;
+    else break;
+  }
+  for (var j=1; j<=total; j++) {
+    var s = document.getElementById(sid+'-s'+j);
+    if (s) s.style.display = (j <= n) ? 'block' : 'none';
+    var b = document.getElementById(sid+'-btn'+j);
+    if (b) {
+      b.disabled = (j > n);
+      if (j < n) b.classList.add('done');
+    }
+  }
+  var nextBtn = document.getElementById(sid+'-btn'+(n+1));
+  if (nextBtn) nextBtn.disabled = false;
+  if (window.renderMathInElement) renderMathInElement(document.getElementById(sid), {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+}
+
+// ===== 進捗バー =====
+var progress = {};
+function updatePb(section) {
+  var max = {pr1:2, cf1:2, pr2:2, cf2:2, pr3:2, cf3:2};
+  var m = max[section] || 2;
+  var cur = progress[section] || 0;
+  var pb = document.getElementById('pb-' + section);
+  var tx = document.getElementById('pb-' + section + '-txt');
+  if (pb) pb.style.width = Math.round(cur / m * 100) + '%';
+  if (tx) tx.textContent = cur + ' / ' + m + ' 完了';
+}
+
+// ===== 選択肢（練習・確認）=====
+function ans2(qid, section, correct, chosen) {
+  var btns = document.querySelectorAll('#ch-' + qid + ' .ch');
+  btns.forEach(function(b){ b.disabled = true; });
+  btns[chosen].classList.add(chosen === correct ? 'ok' : 'ng');
+  var ok = document.getElementById('fb-ok-' + qid);
+  var ng = document.getElementById('fb-ng-' + qid);
+  if (chosen === correct) {
+    if (ok) ok.style.display = 'flex';
+    if (!progress[section]) progress[section] = 0;
+    progress[section]++;
+    updatePb(section);
+    launchConfetti();
+  } else {
+    if (ng) ng.style.display = 'flex';
+  }
+  if (window.renderMathInElement) {
+    var fb = chosen === correct ? ok : ng;
+    if (fb) renderMathInElement(fb, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  }
+}
+function resetQ2(qid, section) {
+  var btns = document.querySelectorAll('#ch-' + qid + ' .ch');
+  btns.forEach(function(b){ b.disabled = false; b.classList.remove('ok','ng'); });
+  var ok = document.getElementById('fb-ok-' + qid);
+  var ng = document.getElementById('fb-ng-' + qid);
+  if (ok) ok.style.display = 'none';
+  if (ng) ng.style.display = 'none';
+}
+
+// ===== ミニテスト =====
+function mToggle(id) {
+  var el = document.getElementById('minner-' + id);
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+var mProgress = {};
+var mMax = {ex4m1: 2, ex4m2: 2, ex4m3: 2};
+
+function mAns(qid, correct, chosen) {
+  var prefix = qid.replace(/-\d+$/, '');
+  var btns = document.querySelectorAll('#mch-' + qid + ' .ch');
+  btns.forEach(function(b){ b.disabled = true; });
+  btns[chosen].classList.add(chosen === correct ? 'ok' : 'ng');
+  var ok = document.getElementById('mfb-ok-' + qid);
+  var ng = document.getElementById('mfb-ng-' + qid);
+  if (chosen === correct) {
+    if (ok) ok.style.display = 'flex';
+    if (!mProgress[prefix]) mProgress[prefix] = 0;
+    mProgress[prefix]++;
+    launchConfetti();
+    var max = mMax[prefix] || 2;
+    if (mProgress[prefix] >= max) {
+      setTimeout(function(){
+        var mc = document.getElementById('mc-' + prefix);
+        if (mc) mc.style.display = 'block';
+      }, 600);
+    } else {
+      var nextN = mProgress[prefix] + 1;
+      setTimeout(function(){
+        var nq = document.getElementById('mq-' + prefix + '-' + nextN);
+        if (nq) { nq.style.display = 'block'; if (window.renderMathInElement) renderMathInElement(nq, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+      }, 500);
+    }
+  } else {
+    if (ng) ng.style.display = 'flex';
+  }
+  if (window.renderMathInElement) {
+    var fb = chosen === correct ? ok : ng;
+    if (fb) renderMathInElement(fb, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  }
+}
+function mReset(qid, correct) {
+  var btns = document.querySelectorAll('#mch-' + qid + ' .ch');
+  btns.forEach(function(b){ b.disabled = false; b.classList.remove('ok','ng'); });
+  var ok = document.getElementById('mfb-ok-' + qid);
+  var ng = document.getElementById('mfb-ng-' + qid);
+  if (ok) ok.style.display = 'none';
+  if (ng) ng.style.display = 'none';
+}
+
+// ===== コンフェッティ =====
+function launchConfetti() {
+  var colors=['#0d9478','#2055b0','#a86000','#d93652','#6c3fc5'];
+  for (var i=0;i<28;i++) {
+    var el=document.createElement('div');
+    el.style.cssText='position:fixed;width:8px;height:8px;border-radius:50%;z-index:9999;pointer-events:none;';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.left=Math.random()*100+'vw';el.style.top='60px';
+    document.body.appendChild(el);
+    var tx=(Math.random()-0.5)*200;var ty=Math.random()*400+100;
+    el.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+tx+'px,'+ty+'px) scale(0)',opacity:0}],{duration:1200,easing:'ease-out'}).onfinish=function(){this.effect.target.remove();};
+  }
+}
+</script>
+<script>
+window.NEKO_CONFIG = {
+  subject:  '数学II',
+  chapter:  '第1章④',
+  title:    '指数関数のグラフと性質',
+  greeting: '指数関数のグラフと性質について何でも聞いてね🐱',
+  quickBtns: [
+    {label:'グラフの特徴', q:'y=a^xのグラフの特徴を教えて'},
+    {label:'平行移動',     q:'指数関数の平行移動の考え方を教えて'},
+    {label:'対称移動',     q:'y軸対称・x軸対称のグラフの式はどうなる？'}
+  ],
+  pageMap: {
+    'ex1': '解説①「a>1のとき：右上がりのグラフ」を学習中',
+    'pr1': '練習問題①「a>1の性質」に取り組み中',
+    'cf1': '確認問題①「a>1の応用」に取り組み中',
+    'ex2': '解説②「0<a<1のとき：右下がりのグラフ」を学習中',
+    'pr2': '練習問題②「0<a<1の性質」に取り組み中',
+    'cf2': '確認問題②「0<a<1の応用」に取り組み中',
+    'ex3': '解説③「グラフの平行移動・対称移動」を学習中',
+    'pr3': '練習問題③「グラフの平行移動」に取り組み中',
+    'cf3': '確認問題③「平行移動の応用」に取り組み中'
+  }
+};
+</script>
+<script src="neko.js"></script>
+<script>/* これだけは からのジャンプ（URL の #ex2 などで、そのタブを開く） */(function(){function j(){var h=(location.hash||"").slice(1);if(!/^(ex|pr|cf)\d$/.test(h))return;if(typeof switchPage==="function"&&document.getElementById("page-"+h))switchPage(h);else if(typeof showTab==="function"&&document.getElementById(h))showTab(h);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",j);else j();})();</script>
+</body>
+</html>

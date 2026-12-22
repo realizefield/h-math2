@@ -8,6 +8,8 @@ var css=`
 .vxb button,.vxp button{font-family:inherit;font-size:.92em;font-weight:700;border:none;border-radius:999px;padding:7px 14px;cursor:pointer;background:#e64980;color:#fff;box-shadow:0 2px 0 #a61e4d;margin:0}
 .vxb button:active,.vxp button:active{transform:translateY(2px);box-shadow:none}
 .vxb .cr{font-size:10.5px;color:#868e96;margin-left:auto}
+@media(max-width:480px){.vxp .bd table{width:100%;min-width:0!important}.vxp .bd table th,.vxp .bd table td{padding:6px 1px!important;min-width:0!important;font-size:.84em!important;text-align:center}}
+.vxo,.vxo *,.vxb,.vxb *,.vxf{box-sizing:border-box}
 .vxo{position:fixed;inset:0;background:rgba(30,41,59,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:8px;animation:vxfade .2s}
 @keyframes vxfade{from{opacity:0}to{opacity:1}}
 .vxp{background:#fff;border-radius:20px;width:min(880px,100%);max-height:97vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);border:3px solid #f5a3c7;animation:vxin .35s cubic-bezier(.3,1.5,.6,1);color:#1e293b;line-height:1.8}
@@ -23,7 +25,7 @@ var css=`
 .vxp .bd{flex:1 1 55%;min-width:0;min-height:120px;max-height:44vh;overflow:auto;position:relative;padding:8px 10px;border-radius:12px;background:#fffdf6;border:2px solid #e9d8a6}
 .vxp .fg{flex:0 0 330px;max-width:330px;text-align:center}
 .vxp .fg svg{display:block;width:100%;height:auto;max-width:330px;max-height:42vh;margin:0 auto}
-.vxp .fg:empty{display:none}
+.vxp .fg:empty{display:none}.vxp .fg .tw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.vxp .fg .tw svg{width:auto;flex:0 1 160px;max-width:160px;max-height:22vh;margin:0}
 .vxp .bd .st{border-left:5px solid #e07a1f;background:#fffaf0;margin:6px 0;padding:4px 10px;border-radius:0 8px 8px 0;opacity:.5;transition:opacity .3s}
 .vxp .bd .st.now{opacity:1;background:#fff3bf;box-shadow:0 0 0 2px #ffd43b inset;animation:vxpop .45s cubic-bezier(.3,1.7,.6,1)}
 .vxp .bd .st .badge{font-weight:700;color:#e07a1f;margin-right:6px}
@@ -109,9 +111,15 @@ function open(d,no,box){
     };});
   }
   function hasQ(k){return Q&&Q[0]===k;}
+  /* せまい画面で長い式がはみ出すときは、その式だけ小さくして全部見えるようにする */
+  function fit(){P.querySelectorAll('.bd .st.now .katex,.qq .katex').forEach(function(e){var b=e.closest('.st,.qq'),w=0;e.style.fontSize='';
+    var B=e.querySelectorAll('.base,.katex-base');B.forEach(function(x){w=Math.max(w,x.offsetWidth);});
+    var a=b.clientWidth-26,r=a/w;if(!(w>a&&a>0))return;
+    if(r<.7)B.forEach(function(x){if(x.offsetWidth>a){x.style.whiteSpace='normal';x.style.width='auto';}});
+    else e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*r*.98).toFixed(1)+'px';});}
   function go(k,auto){
     if(k<0||k>=n)return;cur=k;waitQ=false;qz.classList.remove('on');
-    dots.forEach(function(e,i){e.classList.toggle('on',i===k);});board(k);show(k,0);bar.style.width='0';
+    dots.forEach(function(e,i){e.classList.toggle('on',i===k);});board(k);fit();show(k,0);bar.style.width='0';
     P.querySelector('.try').classList.toggle('on',k===n-1);
     au.src=A(k);if(k+1<n){var pre=new Audio();pre.preload='auto';pre.src=A(k+1);}
     if(auto){au.play().then(function(){if(cur===k)setPlay(true);}).catch(function(){if(cur!==k)return;show(k,1);setPlay(false);if(hasQ(k))quiz(k);});}
@@ -135,10 +143,10 @@ function open(d,no,box){
   P.querySelector('[data-t]').onclick=function(){close();box.scrollIntoView({behavior:'smooth',block:'start'});};
   go(0,true);
 }
-window.VXH_btn=function(box,no,at){
+window.VXH_btn=function(box,no,at,lb){
   var d=window.VXH&&window.VXH.ex[no];if(!d)return;
   var b=document.createElement('div');b.className='vxb';
-  b.innerHTML='<div class="ava">めたん</div><span class="t">音声で解説</span><button type="button">▶ ポップ解説をひらく</button><span class="cr">VOICEVOX:四国めたん</span>';
+  b.innerHTML='<div class="ava">めたん</div><span class="t">'+(lb?T(lb)+'　':'')+'音声で解説</span><button type="button">▶ ポップ解説をひらく</button><span class="cr">VOICEVOX:四国めたん</span>';
   b.querySelector('button').onclick=function(){open(d,no,box);};
   if(at)at.before(b);else box.appendChild(b);
 };
@@ -156,5 +164,23 @@ window.VXH_page=function(){
     if(d.chk!==null&&(!x||x.textContent.replace(/\s+/g,'')!==d.chk)){console.warn('vx: 例題が変わっています',i);return;}
     VXH_btn(c,i,b);
   });
+};
+// 作りのちがうページ用：差しこみ先 s（build.py の makep を参照）
+window.VXH_sel=function(){
+  if(!window.katex&&document.readyState!=='complete'){window.addEventListener('load',function(){VXH_sel();});return;}
+  var ex=window.VXH.ex,ks=Object.keys(ex);
+  var cs=document.createElement('style');cs.textContent='.vxf{border:1.5px solid #cbd5e1;border-radius:14px;padding:10px 14px;margin:12px 0;background:#fff;line-height:1.9}.vxf .h{font-weight:700;color:#a61e4d}.vxf .q{font-weight:700;margin:4px 0}.vxf details{margin-top:6px}.vxf summary{cursor:pointer;font-weight:700;color:#1a56a0}.vxf .s{border-left:4px solid #f5a3c7;padding:4px 10px;margin:8px 0;overflow-x:auto}.vxf .c{font-size:.96em;color:#334155}.vxf .a{font-weight:700;background:#d3f9d8;border-radius:8px;padding:4px 10px}.vxf svg{display:block;width:100%;max-width:320px;height:auto;margin:6px auto}.vxf .katex svg{max-width:none;height:inherit;margin:0}.vxf .vf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px;font-size:.88em}.vxf .vf i{font-style:normal;padding:0 3px}.vxf .vf i:first-child{border-bottom:1.5px solid currentColor}';document.head.appendChild(cs);
+  [].forEach.call(document.querySelectorAll('[data-vx]'),function(e){var k=e.dataset.vx,d=ex[k];if(!d)return;var g=-1;
+    e.className='vxf';e.innerHTML='<div class="h">✏️ '+T(d.t)+'</div><div class="q">'+T(d.q)+'</div><div class="b"></div><details><summary>解き方を文字で読む</summary>'+d.sc.map(function(s,i){var f=s[2]>=0&&s[2]!==g?d.fs[s[2]]:'';g=s[2];
+      return '<div class="s">'+(s[0]?'<div>'+T(s[0])+'</div>':'')+f+'<div class="c">'+C(s[1]).join('')+'</div></div>';}).join('')+'<div class="a">答え　'+T(d.a)+'</div></details>';
+    VXH_btn(e,k,e.querySelector('details'));});
+  var tc={};function tx(e){return e.textContent.replace(/[\s\u200b]+/g,'');}function tk(t){var d=document.createElement('div');d.innerHTML=katex.renderToString(t,{throwOnError:false});return tx(d.querySelector('.katex-html')||d);}
+  function find(s){
+    if(s[0]==='+')return null;
+    if(s[0]==='@'){var n=s.slice(1).split('#'),n1=n[1]||'',z=n1,r=null;n=n[0];[].some.call(document.querySelectorAll('.card h2'),function(h){if(h.textContent.replace(/\s+/g,'').indexOf(n.replace(/\s+/g,''))===0){var c=h.closest('.card');if(z){var e=c.querySelector('.katex .katex-html');if(!e||tx(e)!==(tc[z]||(tc[z]=tk(n1))))return false;}r=c;return true;}});return r&&[r,r.querySelector('.hints,.hbar')||null];}
+    var p=s.split(';'),b=document.querySelectorAll(p[0])[+p[1]||0];if(!b)return null;
+    return [b,p[2]?b.querySelectorAll(p[2])[+p[3]||0]||null:null];}
+  function scan(){ks.forEach(function(k){var f=find(ex[k].s);if(!f)return;var b=f[0];b._vx=b._vx||{};if(b._vx[k])return;b._vx[k]=1;VXH_btn(b,k,f[1],ex[k].t);});}
+  scan();var w=0;new MutationObserver(function(){if(w)return;w=1;setTimeout(function(){w=0;scan();},30);}).observe(document.body,{childList:true,subtree:true});
 };
 })();
