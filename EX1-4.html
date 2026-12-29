@@ -403,8 +403,38 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題① — $y=a^x$ のグラフの読み取り</div><div class="page-hdr-desc">★★☆</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr1" style="width:0%"></div></div><span class="pb-txt" id="pb-pr1-txt">0 / 3 完了</span></div>
   <div class="card">
-    <div class="clabel pr">準備中</div>
-    <p class="q-text">練習問題を準備中です。</p>
+    <div class="clabel pr">問 1</div>
+    <p class="q-text">$y=3^x$ で、$x=-2$ のときの $y$ の値は？</p>
+    <div class="choices" id="ch-p1q1">
+      <button class="ch" onclick="ans2('p1q1','pr1',2,0)"><span class="cnum">①</span><span>$-9$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',2,1)"><span class="cnum">②</span><span>$-6$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',2,2)"><span class="cnum">③</span><span>$\dfrac{1}{9}$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',2,3)"><span class="cnum">④</span><span>$\dfrac{1}{6}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$x=-2$ を入れます：$y=3^{-2}$</div><div class="fb-step fb-ans">マイナスの指数は逆数です：$\dfrac{1}{3^2}=\dfrac{1}{9}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：指数がマイナスでも、$y$ はいつもプラスです。</div></div><button class="reset-btn" onclick="resetQ2('p1q1','pr1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 2</div>
+    <p class="q-text">$y=5^x$ のグラフについて、正しいものは？</p>
+    <div class="choices" id="ch-p1q2">
+      <button class="ch" onclick="ans2('p1q2','pr1',0,0)"><span class="cnum">①</span><span>点 $(0,1)$ を通り、右上がり</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',0,1)"><span class="cnum">②</span><span>点 $(0,5)$ を通り、右上がり</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',0,2)"><span class="cnum">③</span><span>点 $(0,1)$ を通り、右下がり</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',0,3)"><span class="cnum">④</span><span>点 $(1,0)$ を通り、右上がり</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$x=0$ のとき $y=5^0=1$ なので、点 $(0,1)$ を通ります。</div><div class="fb-step fb-ans">底の $5$ は $1$ より大きいので、右上がりです。</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$0$ 乗は、いつも $1$ です。</div></div><button class="reset-btn" onclick="resetQ2('p1q2','pr1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 3</div>
+    <p class="q-text">$y=a^x$（$a&gt;0,\ a\neq1$）のグラフが、点 $(2,16)$ を通るとき、$a$ の値は？</p>
+    <div class="choices" id="ch-p1q3">
+      <button class="ch" onclick="ans2('p1q3','pr1',3,0)"><span class="cnum">①</span><span>$8$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',3,1)"><span class="cnum">②</span><span>$2$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',3,2)"><span class="cnum">③</span><span>$14$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',3,3)"><span class="cnum">④</span><span>$4$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q3"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$x=2,\ y=16$ を入れます：$a^2=16$</div><div class="fb-step fb-ans">$a&gt;0$ なので $a=4$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q3"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$2$ 乗して $16$ になる数です。$a$ はプラスの数だけを考えます。</div></div><button class="reset-btn" onclick="resetQ2('p1q3','pr1')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -416,8 +446,27 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題① — グラフの性質の応用</div><div class="page-hdr-desc">★★★</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf1" style="width:0%"></div></div><span class="pb-txt" id="pb-cf1-txt">0 / 2 完了</span></div>
   <div class="card">
-    <div class="clabel cf">準備中</div>
-    <p class="q-text">確認問題を準備中です。</p>
+    <div class="clabel cf">確認 1</div>
+    <p class="q-text">$y=2^x$ と $y=4^x$ のグラフの位置について、正しいものは？</p>
+    <div class="choices" id="ch-d1q1" style="grid-template-columns:1fr">
+      <button class="ch" onclick="ans2('d1q1','cf1',1,0)"><span class="cnum">①</span><span>いつも $y=4^x$ が上</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',1,1)"><span class="cnum">②</span><span>$x&gt;0$ では $y=4^x$ が上、$x&lt;0$ では $y=2^x$ が上</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',1,2)"><span class="cnum">③</span><span>いつも $y=2^x$ が上</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',1,3)"><span class="cnum">④</span><span>$x&gt;0$ では $y=2^x$ が上、$x&lt;0$ では $y=4^x$ が上</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d1q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$x=1$ で比べます：$2^1=2$、$4^1=4$ なので $y=4^x$ が上</div><div class="fb-step">$x=-1$ で比べます：$2^{-1}=\dfrac{1}{2}$、$4^{-1}=\dfrac{1}{4}$ なので $y=2^x$ が上</div><div class="fb-step fb-ans">$x=0$ では、どちらも $1$ で交わります。</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d1q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$x=1$ と $x=-1$ を入れて、値を比べてみましょう。</div></div><button class="reset-btn" onclick="resetQ2('d1q1','cf1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 2</div>
+    <p class="q-text">$y=2^x$ で、$-1\leqq x\leqq3$ のときの $y$ の値の範囲は？</p>
+    <div class="choices" id="ch-d1q2">
+      <button class="ch" onclick="ans2('d1q2','cf1',1,0)"><span class="cnum">①</span><span>$-2\leqq y\leqq8$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',1,1)"><span class="cnum">②</span><span>$\dfrac{1}{2}\leqq y\leqq8$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',1,2)"><span class="cnum">③</span><span>$1\leqq y\leqq8$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',1,3)"><span class="cnum">④</span><span>$-2\leqq y\leqq6$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d1q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底 $2&gt;1$ なので、$x$ が大きいほど $y$ も大きくなります。</div><div class="fb-step">いちばん小さい値：$x=-1$ のとき $2^{-1}=\dfrac{1}{2}$</div><div class="fb-step fb-ans">いちばん大きい値：$x=3$ のとき $2^3=8$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d1q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：両はしの $x$ の値を入れましょう。$2^{-1}$ は $-2$ ではありません。</div></div><button class="reset-btn" onclick="resetQ2('d1q2','cf1')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -442,8 +491,38 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題② — 底が1未満のグラフの問題</div><div class="page-hdr-desc">★★☆</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr2" style="width:0%"></div></div><span class="pb-txt" id="pb-pr2-txt">0 / 3 完了</span></div>
   <div class="card">
-    <div class="clabel pr">準備中</div>
-    <p class="q-text">練習問題を準備中です。</p>
+    <div class="clabel pr">問 1</div>
+    <p class="q-text">$y=\left(\dfrac{1}{2}\right)^x$ で、$x=-3$ のときの $y$ の値は？</p>
+    <div class="choices" id="ch-p2q1">
+      <button class="ch" onclick="ans2('p2q1','pr2',3,0)"><span class="cnum">①</span><span>$\dfrac{1}{8}$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',3,1)"><span class="cnum">②</span><span>$-8$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',3,2)"><span class="cnum">③</span><span>$\dfrac{3}{2}$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',3,3)"><span class="cnum">④</span><span>$8$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">マイナスの指数なので、ひっくり返します：$\left(\dfrac{1}{2}\right)^{-3}=2^3$</div><div class="fb-step fb-ans">$2^3=8$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$\dfrac{1}{2}$ をひっくり返すと $2$ です。</div></div><button class="reset-btn" onclick="resetQ2('p2q1','pr2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 2</div>
+    <p class="q-text">グラフが右下がりになるのは、どれ？</p>
+    <div class="choices" id="ch-p2q2">
+      <button class="ch" onclick="ans2('p2q2','pr2',0,0)"><span class="cnum">①</span><span>$y=\left(\dfrac{2}{3}\right)^x$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',0,1)"><span class="cnum">②</span><span>$y=\left(\dfrac{3}{2}\right)^x$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',0,2)"><span class="cnum">③</span><span>$y=2^x$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',0,3)"><span class="cnum">④</span><span>$y=1.1^x$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底が $0$ と $1$ の間のとき、右下がりになります。</div><div class="fb-step fb-ans">$\dfrac{2}{3}$ だけが $1$ より小さい数です。</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：底が $1$ より大きいか、小さいかを見ましょう。</div></div><button class="reset-btn" onclick="resetQ2('p2q2','pr2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 3</div>
+    <p class="q-text">$y=\left(\dfrac{1}{3}\right)^x$ で、$-1\leqq x\leqq2$ のときの $y$ の値の範囲は？</p>
+    <div class="choices" id="ch-p2q3">
+      <button class="ch" onclick="ans2('p2q3','pr2',2,0)"><span class="cnum">①</span><span>$3\leqq y\leqq9$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',2,1)"><span class="cnum">②</span><span>$\dfrac{1}{3}\leqq y\leqq9$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',2,2)"><span class="cnum">③</span><span>$\dfrac{1}{9}\leqq y\leqq3$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',2,3)"><span class="cnum">④</span><span>$-3\leqq y\leqq\dfrac{1}{9}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q3"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底が $1$ より小さいので、右下がり。$x$ が大きいほど $y$ は小さくなります。</div><div class="fb-step">いちばん大きい値：$x=-1$ のとき $\left(\dfrac{1}{3}\right)^{-1}=3$</div><div class="fb-step fb-ans">いちばん小さい値：$x=2$ のとき $\left(\dfrac{1}{3}\right)^2=\dfrac{1}{9}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q3"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：右下がりなので、左のはしで最大、右のはしで最小になります。</div></div><button class="reset-btn" onclick="resetQ2('p2q3','pr2')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -455,8 +534,27 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題② — グラフの対称・平行移動</div><div class="page-hdr-desc">★★★</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf2" style="width:0%"></div></div><span class="pb-txt" id="pb-cf2-txt">0 / 2 完了</span></div>
   <div class="card">
-    <div class="clabel cf">準備中</div>
-    <p class="q-text">確認問題を準備中です。</p>
+    <div class="clabel cf">確認 1</div>
+    <p class="q-text">$y=3^x$ のグラフを、$y$ 軸について対称に移動したグラフの式は？</p>
+    <div class="choices" id="ch-d2q1">
+      <button class="ch" onclick="ans2('d2q1','cf2',2,0)"><span class="cnum">①</span><span>$y=-3^x$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',2,1)"><span class="cnum">②</span><span>$y=3^x-1$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',2,2)"><span class="cnum">③</span><span>$y=\left(\dfrac{1}{3}\right)^x$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',2,3)"><span class="cnum">④</span><span>$y=-\left(\dfrac{1}{3}\right)^x$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d2q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$y$ 軸で折り返すときは、$x$ を $-x$ に変えます：$y=3^{-x}$</div><div class="fb-step fb-ans">$3^{-x}=\left(\dfrac{1}{3}\right)^x$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d2q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$y$ 軸対称なら $x$ の符号、$x$ 軸対称なら $y$ の符号を変えます。</div></div><button class="reset-btn" onclick="resetQ2('d2q1','cf2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 2</div>
+    <p class="q-text">$y=2^x$ のグラフを、$x$ 軸方向に $1$、$y$ 軸方向に $-3$ だけ平行移動したグラフの式は？</p>
+    <div class="choices" id="ch-d2q2">
+      <button class="ch" onclick="ans2('d2q2','cf2',0,0)"><span class="cnum">①</span><span>$y=2^{x-1}-3$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',0,1)"><span class="cnum">②</span><span>$y=2^{x+1}-3$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',0,2)"><span class="cnum">③</span><span>$y=2^{x-1}+3$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',0,3)"><span class="cnum">④</span><span>$y=2^{x-3}+1$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d2q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$x$ 軸方向に $1$：$x$ を $x-1$ に変えます。</div><div class="fb-step">$y$ 軸方向に $-3$：全体から $3$ をひきます。</div><div class="fb-step fb-ans">答えは $y=2^{x-1}-3$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d2q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$x$ 軸方向に $p$ 動かすときは、$x$ を $x-p$ に変えます。</div></div><button class="reset-btn" onclick="resetQ2('d2q2','cf2')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>

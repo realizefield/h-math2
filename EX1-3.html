@@ -393,8 +393,38 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題① — 底が同じ場合の大小比較</div><div class="page-hdr-desc">★★☆</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr1" style="width:0%"></div></div><span class="pb-txt" id="pb-pr1-txt">0 / 3 完了</span></div>
   <div class="card">
-    <div class="clabel pr">準備中</div>
-    <p class="q-text">練習問題を準備中です。</p>
+    <div class="clabel pr">問 1</div>
+    <p class="q-text">$2^{1.5}$、$2^{-1}$、$2^{0.7}$ を小さい順に並べると？</p>
+    <div class="choices" id="ch-p1q1">
+      <button class="ch" onclick="ans2('p1q1','pr1',0,0)"><span class="cnum">①</span><span>$2^{-1}&lt;2^{0.7}&lt;2^{1.5}$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',0,1)"><span class="cnum">②</span><span>$2^{1.5}&lt;2^{0.7}&lt;2^{-1}$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',0,2)"><span class="cnum">③</span><span>$2^{0.7}&lt;2^{-1}&lt;2^{1.5}$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',0,3)"><span class="cnum">④</span><span>$2^{-1}&lt;2^{1.5}&lt;2^{0.7}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底の $2$ は $1$ より大きいので、グラフは右上がりです。</div><div class="fb-step">指数を小さい順に並べます：$-1&lt;0.7&lt;1.5$</div><div class="fb-step fb-ans">値も同じ順番です：$2^{-1}&lt;2^{0.7}&lt;2^{1.5}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：底が $1$ より大きいときは、指数の順番が、そのまま値の順番になります。</div></div><button class="reset-btn" onclick="resetQ2('p1q1','pr1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 2</div>
+    <p class="q-text">$\left(\dfrac{1}{2}\right)^{3}$、$\left(\dfrac{1}{2}\right)^{-1}$、$\left(\dfrac{1}{2}\right)^{\frac{1}{2}}$ を小さい順に並べると？</p>
+    <div class="choices" id="ch-p1q2" style="grid-template-columns:1fr">
+      <button class="ch" onclick="ans2('p1q2','pr1',2,0)"><span class="cnum">①</span><span>$\left(\dfrac{1}{2}\right)^{-1}&lt;\left(\dfrac{1}{2}\right)^{\frac{1}{2}}&lt;\left(\dfrac{1}{2}\right)^{3}$</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',2,1)"><span class="cnum">②</span><span>$\left(\dfrac{1}{2}\right)^{\frac{1}{2}}&lt;\left(\dfrac{1}{2}\right)^{3}&lt;\left(\dfrac{1}{2}\right)^{-1}$</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',2,2)"><span class="cnum">③</span><span>$\left(\dfrac{1}{2}\right)^{3}&lt;\left(\dfrac{1}{2}\right)^{\frac{1}{2}}&lt;\left(\dfrac{1}{2}\right)^{-1}$</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',2,3)"><span class="cnum">④</span><span>$\left(\dfrac{1}{2}\right)^{3}&lt;\left(\dfrac{1}{2}\right)^{-1}&lt;\left(\dfrac{1}{2}\right)^{\frac{1}{2}}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底の $\dfrac{1}{2}$ は $1$ より小さいので、グラフは右下がりです。</div><div class="fb-step">指数が大きいほど、値は小さくなります。指数は大きい順に $3,\ \dfrac{1}{2},\ -1$</div><div class="fb-step fb-ans">たしかめ：$\dfrac{1}{8}$、約 $0.71$、$2$ で、たしかにこの順です。</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：底が $1$ より小さいときは、順番が逆になります。</div></div><button class="reset-btn" onclick="resetQ2('p1q2','pr1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 3</div>
+    <p class="q-text">$\sqrt{2}$、$\sqrt[3]{4}$、$\sqrt[5]{8}$ を小さい順に並べると？</p>
+    <div class="choices" id="ch-p1q3">
+      <button class="ch" onclick="ans2('p1q3','pr1',2,0)"><span class="cnum">①</span><span>$\sqrt{2}&lt;\sqrt[3]{4}&lt;\sqrt[5]{8}$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',2,1)"><span class="cnum">②</span><span>$\sqrt[5]{8}&lt;\sqrt[3]{4}&lt;\sqrt{2}$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',2,2)"><span class="cnum">③</span><span>$\sqrt{2}&lt;\sqrt[5]{8}&lt;\sqrt[3]{4}$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',2,3)"><span class="cnum">④</span><span>$\sqrt[3]{4}&lt;\sqrt{2}&lt;\sqrt[5]{8}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q3"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底を $2$ にそろえます：$2^{\frac{1}{2}},\ 2^{\frac{2}{3}},\ 2^{\frac{3}{5}}$</div><div class="fb-step">指数を通分します：$\dfrac{15}{30},\ \dfrac{20}{30},\ \dfrac{18}{30}$</div><div class="fb-step fb-ans">底 $2&gt;1$ なので、指数の順番のまま：$\sqrt{2}&lt;\sqrt[5]{8}&lt;\sqrt[3]{4}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q3"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$4=2^2$、$8=2^3$ と直して、底を $2$ にそろえましょう。</div></div><button class="reset-btn" onclick="resetQ2('p1q3','pr1')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -406,8 +436,27 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題① — 底が同じ大小比較の応用</div><div class="page-hdr-desc">★★★</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf1" style="width:0%"></div></div><span class="pb-txt" id="pb-cf1-txt">0 / 2 完了</span></div>
   <div class="card">
-    <div class="clabel cf">準備中</div>
-    <p class="q-text">確認問題を準備中です。</p>
+    <div class="clabel cf">確認 1</div>
+    <p class="q-text">$\sqrt[3]{9}$、$\sqrt[4]{27}$、$\sqrt[5]{81}$ を小さい順に並べると？</p>
+    <div class="choices" id="ch-d1q1">
+      <button class="ch" onclick="ans2('d1q1','cf1',0,0)"><span class="cnum">①</span><span>$\sqrt[3]{9}&lt;\sqrt[4]{27}&lt;\sqrt[5]{81}$</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',0,1)"><span class="cnum">②</span><span>$\sqrt[5]{81}&lt;\sqrt[4]{27}&lt;\sqrt[3]{9}$</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',0,2)"><span class="cnum">③</span><span>$\sqrt[4]{27}&lt;\sqrt[3]{9}&lt;\sqrt[5]{81}$</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',0,3)"><span class="cnum">④</span><span>$\sqrt[3]{9}&lt;\sqrt[5]{81}&lt;\sqrt[4]{27}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d1q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底を $3$ にそろえます：$3^{\frac{2}{3}},\ 3^{\frac{3}{4}},\ 3^{\frac{4}{5}}$</div><div class="fb-step">通分します：$\dfrac{40}{60},\ \dfrac{45}{60},\ \dfrac{48}{60}$</div><div class="fb-step fb-ans">底 $3&gt;1$ なので、この順のままです。</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d1q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$9=3^2$、$27=3^3$、$81=3^4$ です。</div></div><button class="reset-btn" onclick="resetQ2('d1q1','cf1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 2</div>
+    <p class="q-text">$0&lt;a&lt;1$ のとき、$a^{\frac{1}{2}}$、$a^{\frac{1}{3}}$、$a^{-1}$ を小さい順に並べると？</p>
+    <div class="choices" id="ch-d1q2">
+      <button class="ch" onclick="ans2('d1q2','cf1',3,0)"><span class="cnum">①</span><span>$a^{-1}&lt;a^{\frac{1}{3}}&lt;a^{\frac{1}{2}}$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',3,1)"><span class="cnum">②</span><span>$a^{\frac{1}{3}}&lt;a^{\frac{1}{2}}&lt;a^{-1}$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',3,2)"><span class="cnum">③</span><span>$a^{-1}&lt;a^{\frac{1}{2}}&lt;a^{\frac{1}{3}}$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',3,3)"><span class="cnum">④</span><span>$a^{\frac{1}{2}}&lt;a^{\frac{1}{3}}&lt;a^{-1}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d1q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底が $1$ より小さいので、指数が大きいほど値は小さくなります。</div><div class="fb-step">指数を大きい順に並べます：$\dfrac{1}{2}&gt;\dfrac{1}{3}&gt;-1$</div><div class="fb-step fb-ans">だから $a^{\frac{1}{2}}&lt;a^{\frac{1}{3}}&lt;a^{-1}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d1q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：まず指数だけを並べてから、順番を逆にしましょう。</div></div><button class="reset-btn" onclick="resetQ2('d1q2','cf1')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -432,8 +481,38 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題② — 底が異なる大小比較</div><div class="page-hdr-desc">★★☆</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr2" style="width:0%"></div></div><span class="pb-txt" id="pb-pr2-txt">0 / 3 完了</span></div>
   <div class="card">
-    <div class="clabel pr">準備中</div>
-    <p class="q-text">練習問題を準備中です。</p>
+    <div class="clabel pr">問 1</div>
+    <p class="q-text">$\sqrt{2}$ と $\sqrt[3]{3}$ の大小は？</p>
+    <div class="choices" id="ch-p2q1">
+      <button class="ch" onclick="ans2('p2q1','pr2',1,0)"><span class="cnum">①</span><span>$\sqrt{2}&gt;\sqrt[3]{3}$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',1,1)"><span class="cnum">②</span><span>$\sqrt{2}&lt;\sqrt[3]{3}$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',1,2)"><span class="cnum">③</span><span>$\sqrt{2}=\sqrt[3]{3}$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',1,3)"><span class="cnum">④</span><span>比べられない</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2$ と $3$ の最小公倍数の $6$ を使って、どちらも $6$ 乗します。</div><div class="fb-step">$(\sqrt{2})^6=2^3=8$、$(\sqrt[3]{3})^6=3^2=9$</div><div class="fb-step fb-ans">$8&lt;9$ なので $\sqrt{2}&lt;\sqrt[3]{3}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$6$ 乗すると、どちらもルートがなくなります。</div></div><button class="reset-btn" onclick="resetQ2('p2q1','pr2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 2</div>
+    <p class="q-text">$\sqrt{3}$、$\sqrt[3]{5}$、$\sqrt[6]{20}$ を小さい順に並べると？</p>
+    <div class="choices" id="ch-p2q2">
+      <button class="ch" onclick="ans2('p2q2','pr2',1,0)"><span class="cnum">①</span><span>$\sqrt{3}&lt;\sqrt[3]{5}&lt;\sqrt[6]{20}$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',1,1)"><span class="cnum">②</span><span>$\sqrt[6]{20}&lt;\sqrt[3]{5}&lt;\sqrt{3}$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',1,2)"><span class="cnum">③</span><span>$\sqrt[3]{5}&lt;\sqrt[6]{20}&lt;\sqrt{3}$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',1,3)"><span class="cnum">④</span><span>$\sqrt[6]{20}&lt;\sqrt{3}&lt;\sqrt[3]{5}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2,\ 3,\ 6$ の最小公倍数の $6$ 乗をします。</div><div class="fb-step">$3^3=27$、$5^2=25$、$20$</div><div class="fb-step fb-ans">$20&lt;25&lt;27$ なので $\sqrt[6]{20}&lt;\sqrt[3]{5}&lt;\sqrt{3}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：ルートの中の数だけで比べてはいけません。$6$ 乗してから比べます。</div></div><button class="reset-btn" onclick="resetQ2('p2q2','pr2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 3</div>
+    <p class="q-text">$2^{30}$ と $3^{20}$ の大小は？</p>
+    <div class="choices" id="ch-p2q3">
+      <button class="ch" onclick="ans2('p2q3','pr2',3,0)"><span class="cnum">①</span><span>$2^{30}&gt;3^{20}$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',3,1)"><span class="cnum">②</span><span>$2^{30}=3^{20}$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',3,2)"><span class="cnum">③</span><span>比べられない</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',3,3)"><span class="cnum">④</span><span>$2^{30}&lt;3^{20}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q3"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$30$ と $20$ の最大公約数の $10$ を使って、指数をそろえます。</div><div class="fb-step">$2^{30}=(2^3)^{10}=8^{10}$、$3^{20}=(3^2)^{10}=9^{10}$</div><div class="fb-step fb-ans">$8&lt;9$ なので $2^{30}&lt;3^{20}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q3"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：底をそろえられないときは、指数をそろえます。</div></div><button class="reset-btn" onclick="resetQ2('p2q3','pr2')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -445,8 +524,27 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題② — 底が異なる比較の応用</div><div class="page-hdr-desc">★★★</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf2" style="width:0%"></div></div><span class="pb-txt" id="pb-cf2-txt">0 / 2 完了</span></div>
   <div class="card">
-    <div class="clabel cf">準備中</div>
-    <p class="q-text">確認問題を準備中です。</p>
+    <div class="clabel cf">確認 1</div>
+    <p class="q-text">$\sqrt{2}$、$\sqrt[3]{3}$、$\sqrt[4]{5}$ を小さい順に並べると？</p>
+    <div class="choices" id="ch-d2q1">
+      <button class="ch" onclick="ans2('d2q1','cf2',0,0)"><span class="cnum">①</span><span>$\sqrt{2}&lt;\sqrt[3]{3}&lt;\sqrt[4]{5}$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',0,1)"><span class="cnum">②</span><span>$\sqrt[4]{5}&lt;\sqrt[3]{3}&lt;\sqrt{2}$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',0,2)"><span class="cnum">③</span><span>$\sqrt{2}&lt;\sqrt[4]{5}&lt;\sqrt[3]{3}$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',0,3)"><span class="cnum">④</span><span>$\sqrt[3]{3}&lt;\sqrt{2}&lt;\sqrt[4]{5}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d2q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2,\ 3,\ 4$ の最小公倍数の $12$ 乗をします。</div><div class="fb-step">$2^6=64$、$3^4=81$、$5^3=125$</div><div class="fb-step fb-ans">$64&lt;81&lt;125$ なので $\sqrt{2}&lt;\sqrt[3]{3}&lt;\sqrt[4]{5}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d2q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$12$ 乗すると、どれもふつうの整数になります。</div></div><button class="reset-btn" onclick="resetQ2('d2q1','cf2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 2</div>
+    <p class="q-text">$2^{40}$、$3^{30}$、$5^{20}$ を小さい順に並べると？</p>
+    <div class="choices" id="ch-d2q2">
+      <button class="ch" onclick="ans2('d2q2','cf2',2,0)"><span class="cnum">①</span><span>$5^{20}&lt;3^{30}&lt;2^{40}$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',2,1)"><span class="cnum">②</span><span>$2^{40}&lt;3^{30}&lt;5^{20}$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',2,2)"><span class="cnum">③</span><span>$2^{40}&lt;5^{20}&lt;3^{30}$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',2,3)"><span class="cnum">④</span><span>$3^{30}&lt;5^{20}&lt;2^{40}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d2q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">指数を $10$ にそろえます。</div><div class="fb-step">$2^{40}=16^{10}$、$3^{30}=27^{10}$、$5^{20}=25^{10}$</div><div class="fb-step fb-ans">$16&lt;25&lt;27$ なので $2^{40}&lt;5^{20}&lt;3^{30}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d2q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$40,\ 30,\ 20$ は、どれも $10$ の倍数です。</div></div><button class="reset-btn" onclick="resetQ2('d2q2','cf2')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>

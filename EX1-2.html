@@ -350,8 +350,38 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題① — 分数指数と累乗根の変換</div><div class="page-hdr-desc">★★☆</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr1" style="width:0%"></div></div><span class="pb-txt" id="pb-pr1-txt">0 / 3 完了</span></div>
   <div class="card">
-    <div class="clabel pr">準備中</div>
-    <p class="q-text">練習問題を準備中です。</p>
+    <div class="clabel pr">問 1</div>
+    <p class="q-text">$6^{\frac{1}{4}}$ を、ルートを使って表すと？</p>
+    <div class="choices" id="ch-p1q1">
+      <button class="ch" onclick="ans2('p1q1','pr1',1,0)"><span class="cnum">①</span><span>$\sqrt{6}$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',1,1)"><span class="cnum">②</span><span>$\sqrt[4]{6}$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',1,2)"><span class="cnum">③</span><span>$6^4$</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',1,3)"><span class="cnum">④</span><span>$\sqrt[6]{4}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">分母の $4$ が、何乗根かを表します。</div><div class="fb-step fb-ans">$6^{\frac{1}{4}}=\sqrt[4]{6}$（$4$ 乗すると $6$ になる数）</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$a^{\frac{1}{n}}=\sqrt[n]{a}$。分母の数が、ルートの左上に来ます。</div></div><button class="reset-btn" onclick="resetQ2('p1q1','pr1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 2</div>
+    <p class="q-text">$27^{\frac{1}{3}}$ の値は？</p>
+    <div class="choices" id="ch-p1q2">
+      <button class="ch" onclick="ans2('p1q2','pr1',3,0)"><span class="cnum">①</span><span>$9$</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',3,1)"><span class="cnum">②</span><span>$81$</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',3,2)"><span class="cnum">③</span><span>$\dfrac{1}{3}$</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',3,3)"><span class="cnum">④</span><span>$3$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$27^{\frac{1}{3}}=\sqrt[3]{27}$（$3$ 乗すると $27$ になる数）</div><div class="fb-step fb-ans">$3\times3\times3=27$ なので $3$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$27$ を $3$ でわるのではありません。$3$ 回かけて $27$ になる数をさがします。</div></div><button class="reset-btn" onclick="resetQ2('p1q2','pr1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 3</div>
+    <p class="q-text">$\sqrt[3]{7}$ を、$7$ の何乗の形で表すと？</p>
+    <div class="choices" id="ch-p1q3">
+      <button class="ch" onclick="ans2('p1q3','pr1',0,0)"><span class="cnum">①</span><span>$7^{\frac{1}{3}}$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',0,1)"><span class="cnum">②</span><span>$7^{3}$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',0,2)"><span class="cnum">③</span><span>$7^{-3}$</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',0,3)"><span class="cnum">④</span><span>$3^{\frac{1}{7}}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q3"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$3$ 乗根なので、指数の分母が $3$ になります。</div><div class="fb-step fb-ans">$\sqrt[3]{7}=7^{\frac{1}{3}}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q3"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：ルートの左上の $3$ が、指数の分母になります。</div></div><button class="reset-btn" onclick="resetQ2('p1q3','pr1')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -363,8 +393,27 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題① — 分数指数の計算</div><div class="page-hdr-desc">★★★</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf1" style="width:0%"></div></div><span class="pb-txt" id="pb-cf1-txt">0 / 2 完了</span></div>
   <div class="card">
-    <div class="clabel cf">準備中</div>
-    <p class="q-text">確認問題を準備中です。</p>
+    <div class="clabel cf">確認 1</div>
+    <p class="q-text">$16^{-\frac{1}{2}}$ の値は？</p>
+    <div class="choices" id="ch-d1q1">
+      <button class="ch" onclick="ans2('d1q1','cf1',2,0)"><span class="cnum">①</span><span>$-4$</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',2,1)"><span class="cnum">②</span><span>$4$</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',2,2)"><span class="cnum">③</span><span>$\dfrac{1}{4}$</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',2,3)"><span class="cnum">④</span><span>$-8$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d1q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">マイナスの指数は、逆数にします：$16^{-\frac{1}{2}}=\dfrac{1}{16^{\frac{1}{2}}}$</div><div class="fb-step">$16^{\frac{1}{2}}=\sqrt{16}=4$</div><div class="fb-step fb-ans">答えは $\dfrac{1}{4}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d1q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：マイナスの指数は「逆数」です。答えがマイナスになるわけではありません。</div></div><button class="reset-btn" onclick="resetQ2('d1q1','cf1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 2</div>
+    <p class="q-text">$8^{\frac{2}{3}}$ の値は？</p>
+    <div class="choices" id="ch-d1q2">
+      <button class="ch" onclick="ans2('d1q2','cf1',2,0)"><span class="cnum">①</span><span>$\dfrac{16}{3}$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',2,1)"><span class="cnum">②</span><span>$16$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',2,2)"><span class="cnum">③</span><span>$4$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',2,3)"><span class="cnum">④</span><span>$2$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d1q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">先に $3$ 乗根をとります：$\sqrt[3]{8}=2$</div><div class="fb-step fb-ans">それを $2$ 乗します：$2^2=4$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d1q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：分母の $3$ は $3$ 乗根、分子の $2$ は $2$ 乗です。先に $3$ 乗根をとると、計算が楽になります。</div></div><button class="reset-btn" onclick="resetQ2('d1q2','cf1')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -389,8 +438,38 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題② — 分数指数の変換と計算</div><div class="page-hdr-desc">★★☆</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr2" style="width:0%"></div></div><span class="pb-txt" id="pb-pr2-txt">0 / 3 完了</span></div>
   <div class="card">
-    <div class="clabel pr">準備中</div>
-    <p class="q-text">練習問題を準備中です。</p>
+    <div class="clabel pr">問 1</div>
+    <p class="q-text">$\sqrt[5]{3^2}$ を、$3$ の何乗の形で表すと？</p>
+    <div class="choices" id="ch-p2q1">
+      <button class="ch" onclick="ans2('p2q1','pr2',0,0)"><span class="cnum">①</span><span>$3^{\frac{2}{5}}$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',0,1)"><span class="cnum">②</span><span>$3^{\frac{5}{2}}$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',0,2)"><span class="cnum">③</span><span>$3^{10}$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',0,3)"><span class="cnum">④</span><span>$6^{\frac{1}{5}}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$\sqrt[n]{a^m}=a^{\frac{m}{n}}$ を使います。</div><div class="fb-step fb-ans">$5$ 乗根の $5$ が分母、$2$ 乗の $2$ が分子で、$3^{\frac{2}{5}}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：ルートの左上の数が、分母です。</div></div><button class="reset-btn" onclick="resetQ2('p2q1','pr2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 2</div>
+    <p class="q-text">$25^{\frac{3}{2}}$ の値は？</p>
+    <div class="choices" id="ch-p2q2">
+      <button class="ch" onclick="ans2('p2q2','pr2',3,0)"><span class="cnum">①</span><span>$\dfrac{75}{2}$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',3,1)"><span class="cnum">②</span><span>$15$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',3,2)"><span class="cnum">③</span><span>$25$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',3,3)"><span class="cnum">④</span><span>$125$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">先に平方根をとります：$\sqrt{25}=5$</div><div class="fb-step fb-ans">それを $3$ 乗します：$5^3=125$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$25\times\dfrac{3}{2}$ ではありません。平方根をとってから $3$ 乗します。</div></div><button class="reset-btn" onclick="resetQ2('p2q2','pr2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 3</div>
+    <p class="q-text">$2^{\frac{1}{3}}\times2^{\frac{5}{3}}$ の値は？</p>
+    <div class="choices" id="ch-p2q3">
+      <button class="ch" onclick="ans2('p2q3','pr2',1,0)"><span class="cnum">①</span><span>$2^{\frac{5}{9}}$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',1,1)"><span class="cnum">②</span><span>$4$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',1,2)"><span class="cnum">③</span><span>$16$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',1,3)"><span class="cnum">④</span><span>$2$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q3"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底が同じかけ算なので、指数をたします。</div><div class="fb-step">$\dfrac{1}{3}+\dfrac{5}{3}=\dfrac{6}{3}=2$</div><div class="fb-step fb-ans">$2^2=4$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q3"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：指数が分数でも、指数法則は同じです。かけ算のときは、指数をたします。</div></div><button class="reset-btn" onclick="resetQ2('p2q3','pr2')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -402,8 +481,27 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題② — 分数指数の応用</div><div class="page-hdr-desc">★★★</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf2" style="width:0%"></div></div><span class="pb-txt" id="pb-cf2-txt">0 / 2 完了</span></div>
   <div class="card">
-    <div class="clabel cf">準備中</div>
-    <p class="q-text">確認問題を準備中です。</p>
+    <div class="clabel cf">確認 1</div>
+    <p class="q-text">$\left(\dfrac{8}{27}\right)^{-\frac{2}{3}}$ の値は？</p>
+    <div class="choices" id="ch-d2q1">
+      <button class="ch" onclick="ans2('d2q1','cf2',1,0)"><span class="cnum">①</span><span>$\dfrac{4}{9}$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',1,1)"><span class="cnum">②</span><span>$\dfrac{9}{4}$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',1,2)"><span class="cnum">③</span><span>$\dfrac{3}{2}$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',1,3)"><span class="cnum">④</span><span>$-\dfrac{4}{9}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d2q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">マイナスの指数なので、ひっくり返します：$\left(\dfrac{27}{8}\right)^{\frac{2}{3}}$</div><div class="fb-step">$3$ 乗根をとります：$\dfrac{3}{2}$</div><div class="fb-step fb-ans">$2$ 乗します：$\dfrac{9}{4}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d2q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：①ひっくり返す　②$3$ 乗根　③$2$ 乗、の順に、$1$ つずつ進めましょう。</div></div><button class="reset-btn" onclick="resetQ2('d2q1','cf2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 2</div>
+    <p class="q-text">$\sqrt{a}\times\sqrt[3]{a}$ を $a^n$ の形で表すと？（$a&gt;0$）</p>
+    <div class="choices" id="ch-d2q2">
+      <button class="ch" onclick="ans2('d2q2','cf2',3,0)"><span class="cnum">①</span><span>$a^{\frac{1}{6}}$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',3,1)"><span class="cnum">②</span><span>$a^{\frac{2}{5}}$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',3,2)"><span class="cnum">③</span><span>$a^{\frac{1}{5}}$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',3,3)"><span class="cnum">④</span><span>$a^{\frac{5}{6}}$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d2q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">指数の形に直します：$a^{\frac{1}{2}}\times a^{\frac{1}{3}}$</div><div class="fb-step">指数をたします：$\dfrac{1}{2}+\dfrac{1}{3}=\dfrac{3}{6}+\dfrac{2}{6}=\dfrac{5}{6}$</div><div class="fb-step fb-ans">答えは $a^{\frac{5}{6}}$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d2q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：指数はかけるのではなく、たします。通分も忘れずに。</div></div><button class="reset-btn" onclick="resetQ2('d2q2','cf2')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>

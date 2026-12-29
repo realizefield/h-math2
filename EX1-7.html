@@ -418,8 +418,38 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題① — $t>0$ での最大・最小</div><div class="page-hdr-desc">★★☆</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr1" style="width:0%"></div></div><span class="pb-txt" id="pb-pr1-txt">0 / 3 完了</span></div>
   <div class="card">
-    <div class="clabel pr">準備中</div>
-    <p class="q-text">練習問題を準備中です。</p>
+    <div class="clabel pr">問 1</div>
+    <p class="q-text">$y=4^x-4\cdot2^x+7$ の最小値は？</p>
+    <div class="choices" id="ch-p1q1">
+      <button class="ch" onclick="ans2('p1q1','pr1',0,0)"><span class="cnum">①</span><span>$3$（$x=1$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',0,1)"><span class="cnum">②</span><span>$7$（$x=0$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',0,2)"><span class="cnum">③</span><span>$3$（$x=2$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q1','pr1',0,3)"><span class="cnum">④</span><span>$4$（$x=1$ のとき）</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2^x=t$（$t&gt;0$）とおくと $y=t^2-4t+7=(t-2)^2+3$</div><div class="fb-step">頂点の $t=2$ は $t&gt;0$ に入っているので、最小値は $3$</div><div class="fb-step fb-ans">$2^x=2$ から $x=1$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$t=2$ を $x=2$ とまちがえないように、$x$ にもどしましょう。</div></div><button class="reset-btn" onclick="resetQ2('p1q1','pr1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 2</div>
+    <p class="q-text">$y=-25^x+10\cdot5^x-20$ の最大値は？</p>
+    <div class="choices" id="ch-p1q2">
+      <button class="ch" onclick="ans2('p1q2','pr1',2,0)"><span class="cnum">①</span><span>$5$（$x=5$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',2,1)"><span class="cnum">②</span><span>$-20$（$x=0$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',2,2)"><span class="cnum">③</span><span>$5$（$x=1$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q2','pr1',2,3)"><span class="cnum">④</span><span>$25$（$x=1$ のとき）</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$5^x=t$（$t&gt;0$）とおくと $y=-t^2+10t-20=-(t-5)^2+5$</div><div class="fb-step">頂点の $t=5$ は $t&gt;0$ に入っているので、最大値は $5$</div><div class="fb-step fb-ans">$5^x=5$ から $x=1$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：マイナスでくくってから、平方完成しましょう。</div></div><button class="reset-btn" onclick="resetQ2('p1q2','pr1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 3</div>
+    <p class="q-text">$y=4^x-2^{x+3}+10$ の最小値は？</p>
+    <div class="choices" id="ch-p1q3">
+      <button class="ch" onclick="ans2('p1q3','pr1',2,0)"><span class="cnum">①</span><span>$-6$（$x=4$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',2,1)"><span class="cnum">②</span><span>$10$（$x=0$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',2,2)"><span class="cnum">③</span><span>$-6$（$x=2$ のとき）</span></button>
+      <button class="ch" onclick="ans2('p1q3','pr1',2,3)"><span class="cnum">④</span><span>$-22$（$x=1$ のとき）</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p1q3"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2^{x+3}=8\cdot2^x$ なので、$2^x=t$（$t&gt;0$）とおくと $y=t^2-8t+10$</div><div class="fb-step">$y=(t-4)^2-6$。頂点の $t=4$ は範囲に入っているので、最小値は $-6$</div><div class="fb-step fb-ans">$2^x=4$ から $x=2$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p1q3"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：$2^{x+3}=2^3\times2^x=8t$ です。</div></div><button class="reset-btn" onclick="resetQ2('p1q3','pr1')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -431,8 +461,27 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題① — 最大・最小の読み取り</div><div class="page-hdr-desc">★★★</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf1" style="width:0%"></div></div><span class="pb-txt" id="pb-cf1-txt">0 / 2 完了</span></div>
   <div class="card">
-    <div class="clabel cf">準備中</div>
-    <p class="q-text">確認問題を準備中です。</p>
+    <div class="clabel cf">確認 1</div>
+    <p class="q-text">$y=9^x+2\cdot3^x+2$ の最小値について、正しいものは？</p>
+    <div class="choices" id="ch-d1q1">
+      <button class="ch" onclick="ans2('d1q1','cf1',0,0)"><span class="cnum">①</span><span>最小値はない（$y$ は $2$ より大きい）</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',0,1)"><span class="cnum">②</span><span>最小値は $1$</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',0,2)"><span class="cnum">③</span><span>最小値は $2$</span></button>
+      <button class="ch" onclick="ans2('d1q1','cf1',0,3)"><span class="cnum">④</span><span>最小値は $5$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d1q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$3^x=t$（$t&gt;0$）とおくと $y=(t+1)^2+1$</div><div class="fb-step">頂点の $t=-1$ は $t&gt;0$ に入っていません。</div><div class="fb-step fb-ans">$t$ を $0$ に近づけると $y$ は $2$ に近づきますが、$t=0$ にはならないので、最小値はありません。</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d1q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：頂点が $t&gt;0$ の範囲に入っているかどうかを、たしかめましょう。</div></div><button class="reset-btn" onclick="resetQ2('d1q1','cf1')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 2</div>
+    <p class="q-text">$y=-4^x+2^{x+2}+a$ の最大値が $9$ のとき、$a$ の値は？</p>
+    <div class="choices" id="ch-d1q2">
+      <button class="ch" onclick="ans2('d1q2','cf1',3,0)"><span class="cnum">①</span><span>$9$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',3,1)"><span class="cnum">②</span><span>$13$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',3,2)"><span class="cnum">③</span><span>$1$</span></button>
+      <button class="ch" onclick="ans2('d1q2','cf1',3,3)"><span class="cnum">④</span><span>$5$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d1q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2^x=t$（$t&gt;0$）とおくと $y=-t^2+4t+a=-(t-2)^2+4+a$</div><div class="fb-step">$t=2$ のとき最大値 $4+a$</div><div class="fb-step fb-ans">$4+a=9$ から $a=5$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d1q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：まず最大値を $a$ を使って表してから、$9$ と等しいとおきます。</div></div><button class="reset-btn" onclick="resetQ2('d1q2','cf1')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -457,8 +506,38 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">練習問題② — 定義域制限の最大・最小</div><div class="page-hdr-desc">★★☆</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pb-pr2" style="width:0%"></div></div><span class="pb-txt" id="pb-pr2-txt">0 / 3 完了</span></div>
   <div class="card">
-    <div class="clabel pr">準備中</div>
-    <p class="q-text">練習問題を準備中です。</p>
+    <div class="clabel pr">問 1</div>
+    <p class="q-text">$0\leqq x\leqq3$ のとき、$y=4^x-4\cdot2^x+3$ の最大値と最小値は？</p>
+    <div class="choices" id="ch-p2q1">
+      <button class="ch" onclick="ans2('p2q1','pr2',1,0)"><span class="cnum">①</span><span>最大値 $35$、最小値 $0$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',1,1)"><span class="cnum">②</span><span>最大値 $35$、最小値 $-1$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',1,2)"><span class="cnum">③</span><span>最大値 $3$、最小値 $-1$</span></button>
+      <button class="ch" onclick="ans2('p2q1','pr2',1,3)"><span class="cnum">④</span><span>最大値 $0$、最小値 $-1$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2^x=t$ とおくと、$0\leqq x\leqq3$ から $1\leqq t\leqq8$</div><div class="fb-step">$y=(t-2)^2-1$。$t=2$（$x=1$）で最小値 $-1$</div><div class="fb-step fb-ans">$t=1$ では $0$、$t=8$（$x=3$）では $35$ なので、最大値 $35$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：最大値は、頂点から遠いほうのはしで出ます。</div></div><button class="reset-btn" onclick="resetQ2('p2q1','pr2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 2</div>
+    <p class="q-text">$1\leqq x\leqq2$ のとき、$y=9^x-2\cdot3^x+5$ の最大値と最小値は？</p>
+    <div class="choices" id="ch-p2q2">
+      <button class="ch" onclick="ans2('p2q2','pr2',1,0)"><span class="cnum">①</span><span>最大値 $68$、最小値 $4$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',1,1)"><span class="cnum">②</span><span>最大値 $68$、最小値 $8$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',1,2)"><span class="cnum">③</span><span>最大値 $8$、最小値 $4$</span></button>
+      <button class="ch" onclick="ans2('p2q2','pr2',1,3)"><span class="cnum">④</span><span>最大値 $68$、最小値 $5$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$3^x=t$ とおくと、$1\leqq x\leqq2$ から $3\leqq t\leqq9$</div><div class="fb-step">$y=(t-1)^2+4$。頂点の $t=1$ は、範囲の外です。</div><div class="fb-step fb-ans">$t=3$（$x=1$）で最小値 $8$、$t=9$（$x=2$）で最大値 $68$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：頂点が範囲の外なら、両はしの値を比べます。</div></div><button class="reset-btn" onclick="resetQ2('p2q2','pr2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel pr">問 3</div>
+    <p class="q-text">$-1\leqq x\leqq2$ のとき、$y=-4^x+4\cdot2^x+1$ の最大値と最小値は？</p>
+    <div class="choices" id="ch-p2q3">
+      <button class="ch" onclick="ans2('p2q3','pr2',3,0)"><span class="cnum">①</span><span>最大値 $5$、最小値 $\dfrac{11}{4}$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',3,1)"><span class="cnum">②</span><span>最大値 $\dfrac{11}{4}$、最小値 $1$</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',3,2)"><span class="cnum">③</span><span>最大値 $5$、最小値はない</span></button>
+      <button class="ch" onclick="ans2('p2q3','pr2',3,3)"><span class="cnum">④</span><span>最大値 $5$、最小値 $1$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-p2q3"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2^x=t$ とおくと、$-1\leqq x\leqq2$ から $\dfrac{1}{2}\leqq t\leqq4$</div><div class="fb-step">$y=-(t-2)^2+5$。$t=2$（$x=1$）で最大値 $5$</div><div class="fb-step fb-ans">$t=\dfrac{1}{2}$ では $\dfrac{11}{4}$、$t=4$（$x=2$）では $1$ なので、最小値 $1$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-p2q3"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：両はしの値を、どちらも計算して比べましょう。</div></div><button class="reset-btn" onclick="resetQ2('p2q3','pr2')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
@@ -470,8 +549,27 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
   <div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題② — 変域制限の応用</div><div class="page-hdr-desc">★★★</div></div></div>
   <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf2" style="width:0%"></div></div><span class="pb-txt" id="pb-cf2-txt">0 / 2 完了</span></div>
   <div class="card">
-    <div class="clabel cf">準備中</div>
-    <p class="q-text">確認問題を準備中です。</p>
+    <div class="clabel cf">確認 1</div>
+    <p class="q-text">$-2\leqq x\leqq1$ のとき、$y=\left(\dfrac{1}{4}\right)^x-2\left(\dfrac{1}{2}\right)^x+3$ の最大値と最小値は？</p>
+    <div class="choices" id="ch-d2q1">
+      <button class="ch" onclick="ans2('d2q1','cf2',0,0)"><span class="cnum">①</span><span>最大値 $11$、最小値 $2$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',0,1)"><span class="cnum">②</span><span>最大値 $\dfrac{9}{4}$、最小値 $2$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',0,2)"><span class="cnum">③</span><span>最大値 $11$、最小値 $\dfrac{9}{4}$</span></button>
+      <button class="ch" onclick="ans2('d2q1','cf2',0,3)"><span class="cnum">④</span><span>最大値 $6$、最小値 $2$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d2q1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$\left(\dfrac{1}{2}\right)^x=t$ とおくと、$-2\leqq x\leqq1$ から $\dfrac{1}{2}\leqq t\leqq4$（向きが逆になります）</div><div class="fb-step">$y=(t-1)^2+2$。$t=1$（$x=0$）で最小値 $2$</div><div class="fb-step fb-ans">$t=\dfrac{1}{2}$ では $\dfrac{9}{4}$、$t=4$（$x=-2$）では $11$ なので、最大値 $11$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d2q1"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：底が $1$ より小さいので、$x=-2$ のとき $t$ がいちばん大きくなります。</div></div><button class="reset-btn" onclick="resetQ2('d2q1','cf2')">🔄 もう一度</button></div></div>
+    <hr class="prob-divider">
+    <div class="clabel cf">確認 2</div>
+    <p class="q-text">$0\leqq x\leqq2$ のとき、$y=4^x-2^{x+2}+a$ の最大値が $7$ です。$a$ の値は？</p>
+    <div class="choices" id="ch-d2q2">
+      <button class="ch" onclick="ans2('d2q2','cf2',2,0)"><span class="cnum">①</span><span>$11$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',2,1)"><span class="cnum">②</span><span>$10$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',2,2)"><span class="cnum">③</span><span>$7$</span></button>
+      <button class="ch" onclick="ans2('d2q2','cf2',2,3)"><span class="cnum">④</span><span>$3$</span></button>
+    </div>
+    <div class="fb-ok" id="fb-ok-d2q2"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$2^x=t$ とおくと、$1\leqq t\leqq4$ で $y=(t-2)^2-4+a$</div><div class="fb-step">両はしを比べます：$t=1$ では $a-3$、$t=4$ では $a$</div><div class="fb-step fb-ans">最大値は $a$ なので $a=7$</div></div></div></div>
+    <div class="fb-ng" id="fb-ng-d2q2"><span class="fb-icon">💡</span><div class="fb-text">おしい！ もう一度考えてみましょう。<div class="fb-steps"><div class="fb-step">ヒント：下に凸なので、最大値は頂点ではなく、はしで出ます。</div></div><button class="reset-btn" onclick="resetQ2('d2q2','cf2')">🔄 もう一度</button></div></div>
   </div>
   <div class="page-nav-row">
     <a href="index_math2_shisuu.html" class="mini-nav-btn index">📋 単元表に戻る</a>
