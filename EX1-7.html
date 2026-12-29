@@ -264,7 +264,7 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
         <span class="step-label amber">STEP 3</span>
         $t = 3$ のとき最大値 $12$<br>
         $3^x = 3 = 3^1$ なので $x = 1$<br>
-        最小値：$t \to 0^+$ または $t \to +\infty$ で $y \to -\infty$ → <strong>最小値はない</strong>
+        最小値：$t$ を大きくすると、$y$ はどこまでも小さくなる → <strong>最小値はない</strong>
       </div>
       <div id="se1-s4" style="display:none" class="step-ex-body ans">
         <span class="step-label amber">答え</span>
@@ -289,7 +289,7 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
         <span class="step-label blue">STEP 2</span>
         頂点 $t = 3$（$>0$ なので変域内）<br>
         $t = 3$ のとき最大値 $10$（$x = 1$）<br>
-        $t \to 0^+$ や $t \to +\infty$ で $y \to -\infty$ → <strong>最小値はない</strong>
+        $t$ を大きくすると、$y$ はどこまでも小さくなる → <strong>最小値はない</strong>
       </div>
       <div id="se2-s3" style="display:none" class="step-ex-body ans">
         <span class="step-label amber">答え</span>
@@ -348,7 +348,7 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
             <button class="ch" onclick="mAns('ex7m2-1',0,0)"><span class="cnum">①</span>$\dfrac{1}{2}\leqq t\leqq4$</button>
             <button class="ch" onclick="mAns('ex7m2-1',1,0)"><span class="cnum">②</span>$-1\leqq t\leqq2$</button>
             <button class="ch" onclick="mAns('ex7m2-1',2,0)"><span class="cnum">③</span>$1\leqq t\leqq4$</button>
-            <button class="ch" onclick="mAns('ex7m2-1',3,0)"><span class="cnum">④</span>$0<t\leqq4$</button>
+            <button class="ch" onclick="mAns('ex7m2-1',3,0)"><span class="cnum">④</span>$0&lt;t\leqq4$</button>
           </div>
           <div class="fb-ok" id="mfb-ok-ex7m2-1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">底$2>1$：$2^{-1}=\frac{1}{2}$，$2^2=4$ → $\frac{1}{2}\leqq t\leqq4$</div></div></div></div>
           <div class="fb-ng" id="mfb-ng-ex7m2-1"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$2^{-1}=\frac{1}{2}$，$2^2=4$</div></div></div></div><button class="reset-btn" onclick="mReset('ex7m2-1')">🔄 もう一度</button>
@@ -567,7 +567,7 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
       <button class="ch" onclick="ans2('c3b','cf3',2,3)"><span class="cnum">④</span>最大値 $31$、最小値 $-14$</button>
     </div>
     <div class="fb-ok" id="fb-ok-c3b"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$3^x=t$、$0\leqq x\leqq 2$ → $1\leqq t\leqq 9$</div><div class="fb-step">$y = t^2 - 6t + 4 = (t-3)^2 - 5$、頂点 $t=3$（変域内）</div><div class="fb-step">最小：$t=3$（$x=1$）で $y=-5$</div><div class="fb-step fb-ans">端点：$t=1$：$y=-1$　$t=9$：$y=81-54+4=31$<br>最大値 $31$（$x=2$）、最小値 $-5$（$x=1$）</div></div></div></div>
-    <div class="fb-ng" id="fb-ng-c3b"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$(t-3)^2-5$、変域 $1\leqq t\leqq 9$<br>最小 $t=3$：$y=-5$、端点比較：$t=9$が大 → $y=31$</div><div class="fb-step fb-ans">最大値 $31$（$x=2$）、最小値 $-5$（$x=1$）→ ③が最も近い</div></div></div><button class="reset-btn" onclick="resetQ2('c3b','cf3')">🔄 もう一度</button></div>
+    <div class="fb-ng" id="fb-ng-c3b"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$(t-3)^2-5$、変域 $1\leqq t\leqq 9$<br>最小 $t=3$：$y=-5$、端点比較：$t=9$が大 → $y=31$</div><div class="fb-step fb-ans">最大値 $31$（$x=2$）、最小値 $-5$（$x=1$）</div></div></div><button class="reset-btn" onclick="resetQ2('c3b','cf3')">🔄 もう一度</button></div>
   </div>
 
   <!-- ユニットナビ -->
@@ -632,7 +632,7 @@ function resetQ2(qid, section) {
 }
 function mToggle(id) { var el=document.getElementById('minner-'+id); if(el) el.style.display=el.style.display==='none'?'block':'none'; }
 var mProgress={}; var mMax = {ex7m1: 2, ex7m2: 2, ex7m3: 2};
-function mAns(qid, correct, chosen) {
+function mAns(qid, chosen, correct) {
   var prefix=qid.replace(/-\d+$/,'');
   var btns=document.querySelectorAll('#mch-'+qid+' .ch');
   btns.forEach(function(b){ b.disabled=true; });

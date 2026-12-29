@@ -1044,7 +1044,7 @@ function mToggle(id) {
 var mProgress = {};
 var mMax = {ex1m1: 2, ex1m2: 2, ex1m3: 2};
 
-function mAns(qid, correct, chosen) {
+function mAns(qid, chosen, correct) {
   var prefix = qid.replace(/-\d+$/, '');
   var btns = document.querySelectorAll('#mch-' + qid + ' .ch');
   btns.forEach(function(b){ b.disabled = true; });

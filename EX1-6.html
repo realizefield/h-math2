@@ -275,7 +275,7 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
       </div>
     </div>
 
-    <!-- 例題2 0<a<1 -->
+    <!-- 例題2 0&lt;a<1 -->
     <div class="step-ex" id="se2">
       <div class="step-ex-title">【例題②】$\left(\dfrac{1}{2}\right)^{2x+1} < 8$ を解け。</div>
       <div class="step-ex-btns">
@@ -390,12 +390,12 @@ main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
         <div id="mq-ex6m3-1">
           <div class="mini-q-text"><strong>$(t-2)^2(t-1)<0$（$t>0$）のとき$t$の範囲は？</strong></div>
           <div class="choices" id="mch-ex6m3-1">
-            <button class="ch" onclick="mAns('ex6m3-1',0,0)"><span class="cnum">①</span>$0<t<1$</button>
-            <button class="ch" onclick="mAns('ex6m3-1',1,0)"><span class="cnum">②</span>$0<t<2$</button>
+            <button class="ch" onclick="mAns('ex6m3-1',0,0)"><span class="cnum">①</span>$0&lt;t<1$</button>
+            <button class="ch" onclick="mAns('ex6m3-1',1,0)"><span class="cnum">②</span>$0&lt;t<2$</button>
             <button class="ch" onclick="mAns('ex6m3-1',2,0)"><span class="cnum">③</span>$t>2$</button>
-            <button class="ch" onclick="mAns('ex6m3-1',3,0)"><span class="cnum">④</span>$1<t<2$</button>
+            <button class="ch" onclick="mAns('ex6m3-1',3,0)"><span class="cnum">④</span>$1&lt;t<2$</button>
           </div>
-          <div class="fb-ok" id="mfb-ok-ex6m3-1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$(t-2)^2\geqq0$で$(t-1)<0$→$t<1$，$t>0$と合わせて$0<t<1$</div></div></div></div>
+          <div class="fb-ok" id="mfb-ok-ex6m3-1"><span class="fb-icon">🎉</span><div class="fb-text">正解！<div class="fb-steps"><div class="fb-step">$(t-2)^2\geqq0$で$(t-1)<0$→$t<1$，$t>0$と合わせて$0&lt;t<1$</div></div></div></div>
           <div class="fb-ng" id="mfb-ng-ex6m3-1"><span class="fb-icon">💡</span><div class="fb-text">不正解<div class="fb-steps"><div class="fb-step">$t<1$かつ$t>0$</div></div></div></div><button class="reset-btn" onclick="mReset('ex6m3-1')">🔄 もう一度</button>
         </div>
         <div id="mq-ex6m3-2" style="display:none">
@@ -678,7 +678,7 @@ function mToggle(id) {
 var mProgress = {};
 var mMax = {ex6m1: 2, ex6m2: 2, ex6m3: 2};
 
-function mAns(qid, correct, chosen) {
+function mAns(qid, chosen, correct) {
   var prefix = qid.replace(/-\d+$/, '');
   var btns = document.querySelectorAll('#mch-' + qid + ' .ch');
   btns.forEach(function(b){ b.disabled = true; });
@@ -746,7 +746,7 @@ window.NEKO_CONFIG = {
     {label:'(t-c)²の使い方',q:'(t-c)²≧0を使う問題の解き方を教えて'}
   ],
   pageMap: {
-    'ex1': '解説①「底と不等号の向き（a>1で同向き・0<a<1で逆向き）」を学習中',
+    'ex1': '解説①「底と不等号の向き（a>1で同向き・0&lt;a<1で逆向き）」を学習中',
     'pr1': '練習問題①「基本の指数不等式」に取り組み中',
     'cf1': '確認問題①「不等号の向きの応用」に取り組み中',
     'ex2': '解説②「t置換で2次不等式に変形する方法」を学習中',
